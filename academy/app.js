@@ -41,7 +41,7 @@ function lesson(d,j){
  let top='<div class="between">'+tag('Day '+z(d)+' / 30 · Level '+k+' · '+levels[k])+link('home','All days')+'</div><h1>'+a.title+'</h1><div class="steps row">'+tags.map((t,i)=>link('day/'+d+'/'+i,t,j===i?'active':'lite')).join('')+'</div>'
  if(j===0)main=box('<b>What you must already know</b><p>'+a.pre+'</p>'+tag('From your DevOps work')+a.bridge)+guidePlan(d)+a.c.map(([term,def,ex],i)=>box(tag('Idea '+(i+1)+' / '+a.c.length)+'<h2>'+term+'</h2><p class="big">'+def+'</p>'+tease('Read more · an example in plain English',ex)+tease('Say it back without looking',`Cover the explanation. Give one example of ${term} from your work or a hostel. What observation would you write down? Compare your answer with the example above.`))).join('')+field('recall'+d,'Your version','Explain the hardest idea in two sentences.')
  if(j===1)main=note('Use fictional evidence. All incident actions are written recommendations. No live changes, submissions or messages.')+row(link('tools/'+({4:1,13:2,14:2,15:3,20:1,23:4,26:4}[d]||0),'Tool setup')+link('policy','Shift policy')+link('query','Query desk')+link('library','Defence library'))+packet(fileMap[d])+(d===26?packet(24):d===27?packet(18):d===21?packet(17):'')+box('<h2>Do it step by step</h2><ol>'+a.lab.slice(0,3).map(l=>'<li>'+h(l)+'</li>').join('')+'</ol>'+field('lab'+d,'Your lab record','Tool used • input • observed output • limitation • conclusion',7)+tease('Check your result after trying',a.lab[3]))+row((mapProof[d]||[]).map(i=>link('proof/'+i,'Exam item '+i)).join('')+(d>=14&&d<=26?link('bench','Rule bench'):'')+(d===30?link('mock','Interview'):''))
- if(j===2)main=queueView(d,0)
+ if(j===2)main=queueView(d,Math.max(0,dayQ(d).findIndex(i=>!S['submit'+i])))
  if(j===3)main=box('<h2>End-of-day handover</h2>'+field('rep'+d,'What did you personally verify?','UTC • event IDs • impact • competing explanation • action status • owner • next check',6)+tease('Reviewer guide','Give 0–2 each for evidence, scope, alternative, deadline and supervised action. Target 8 out of 10. Repeat any unsupported claim.')+field('debt'+d,'Debt list · one task to repeat','Clear this after completing the task or mark it resolved on the debt page.',2)+check('done'+d,'I reviewed this day. Missing work stays on my debt list.'))+row(link('debt','Debt list')+link('settings','Save backup')+link('portfolio','Exam record'))
  return '<div class="narrow">'+top+main+'<div class="between">'+link(j?'day/'+d+'/'+(j-1):'home','← Back')+link(j<3?'day/'+d+'/'+(j+1):d===end(k)?'gate/'+k:'day/'+(d+1),j<3?tags[j+1]+' →':d===end(k)?'Take level gate →':'Next day →','')+'</div></div>'}
 function shuffled(a,seed){a=a.slice();for(let i=a.length-1;i>0;i--){seed=(Math.imul(1664525,seed)+1013904223)>>>0;let j=seed%(i+1);[a[j],a[i]]=[a[i],a[j]]}return a}
@@ -97,9 +97,9 @@ function queueView(d,j){
  (final?note('20 decisions. Give one paragraph with evidence IDs and an owner for each. The two-hour clock cannot be paused. Only submissions within time count. Finish to see the key.'):'')
  if(final&&S.finished)head+=note('In-time correct decisions · '+examScore()+'/20. '+(examScore()>=17?'Target reached.':'Target 17. Review before a retake.'))+offer('retake','Archive this attempt and reset exam')
  if(!start)return head+note('Start when ready. The cases will appear here.')
- if(!S['opened'+i]&&shift){S['opened'+i]=activeTime(d)+1;save()}
+ if(!S['opened'+i]&&shift){S['opened'+i]=Math.max(1,activeTime(d));save()}
  let due=shift?'<p id="due" data-i="'+i+'">'+sla(i)+'</p>':''
- return head+'<div class="rail">'+list.map((x,k)=>'<a class="'+(i===x?'current':S['submit'+x]?'solved':'')+'" href="#queue/'+d+'/'+k+'">'+(S['submit'+x]?'✓ ':'')+z(k+1)+'</a>').join('')+'</div>'+
+ return head+(shift?tease('Handover and escalation notes',shiftnotes()):'')+'<div class="rail">'+list.map((x,k)=>'<a class="'+(i===x?'current':S['submit'+x]?'solved':'')+'" href="#queue/'+d+'/'+k+'">'+(S['submit'+x]?'✓ ':'')+z(k+1)+'</a>').join('')+'</div>'+
  box(tag('Ticket '+String(i).padStart(3,'0')+' · '+c.summary)+'<h2>'+c.title+'</h2><p>'+c.rule+'</p>'+due+pre(c.lines.join('\n'))+
  (d<=10?tease('Plain English decision guide','A warning is a claim to check. True positive means the harmful event was confirmed. False positive means the warning got the facts wrong. Benign true positive means the activity was real and allowed. Need more data means the evidence cannot settle the question. A1 is the warning, B2 is the checked record and C3 adds context. Read the rule as “at least”.'):'')+
  (closed?'<p><b>Your decision</b> · '+outcomes[S['answer'+i]]+'</p>'+pre(S['reason'+i]):!graded?'<h3>What do the records establish?</h3>'+outcomes.map((a,k)=>`<label class="option"><input type="radio" name="answer" value="${k}" ${S['answer'+i]===k?'checked':''} data-answer="${i}"> ${a}</label>`).join('')+field('reason'+i,'Your decision note','State the relevant row IDs, scope, competing explanation and who checks next. '+(final?'At least 80 characters.':'At least 24 characters.'))+offer('submit:'+i,'Submit decision'):'Unanswered')+
@@ -115,12 +115,12 @@ function rulesPage(){return '<h1>100 detection scenarios</h1>'+note('The numbers
 function queryDesk(i,lang=0){
  let a=qs[i]
  return '<h1>Query desk</h1>'+row(link('tools/2','Splunk setup')+link('tools/3','Sentinel setup')+link('bench','Rule bench')+link('proof/4','Exam evidence'))+
- note('Write from a blank editor. Each exercise uses a ten-minute practice window. The references are teaching examples. Run them in an authorised compatible console to verify syntax and results. No vendor query runs in this browser.')+
+ note('Write from a blank editor. Each exercise uses a ten-minute practice window. The references are teaching examples. Run them in an authorised compatible console to verify syntax and results. No vendor query runs in this browser. For an executable comparison download training.csv and practice.py into the same folder. Run py -3 practice.py on Windows or python3 practice.py on Linux or macOS. Choose 1 to 15 and compare the SQLite result with your prediction.')+
  box(row(choose('queryNo',qs.map((x,j)=>(j+1)+' · '+x[0]),i)+link('query/'+i+'/0','SPL',lang?'lite':'active')+link('query/'+i+'/1','KQL',lang?'active':'lite'))+
  '<h2>'+a[1]+'</h2><p>Fields in training.csv and Training</p>'+pre(dataLab.training.split('\n')[0])+'<p>ts is seconds since 1 January 1970 UTC. Code, bytes, port and ts are numeric. Each supplied row is unique. The file contains a single window.</p>'+field('q'+lang+'_'+i,lang?'Your KQL':'Your SPL','Type here before opening the key.',6)+
  tease('Compare with a reference',pre(a[2+lang])+'<p>'+a[4]+'</p><p>Expected on the sample — '+['a has 5','gw1 has 3 distinct accounts','a has 2 countries','j added to Admins','a launched the demo path','j has 52,000,000 bytes','B is missing','a has success after a failure','j made one change','web has one block','gw1 has two distinct ports','M14 has two recipients','PC2','two build7 changes','the first minute has five failures'][i]+'.</p>')+
  check('verified'+lang+'_'+i,'I checked the logic and can explain the limitation.')+
- row(offer('download:training','Download training.csv')+link('query/'+((i+1)%15)+'/'+lang,'Next scenario →'))+
+ row(offer('download:training','Download training.csv')+offer('download:practice','Download local query lab')+link('query/'+((i+1)%15)+'/'+lang,'Next scenario →'))+
  tease('KQL inline table · prepend to one answer',pre(dataLab.kql)))+
  box('<h2>Explore the raw data</h2>'+choose('dataset',['Training • 15 scenarios','Original • 104 events','Queue • 260 tickets'],0)+' <input id="searchEvents" placeholder="Search or field=value" aria-label="Filter records"> <select id="by" aria-label="Group counts"></select><div id="rows"></div>')}
 function filterLogs(reset=false){
@@ -150,12 +150,12 @@ function toolsView(j){
 function marketView(){
  const {jobs,tags,starters}=market
  const loc={B:'Bengaluru',P:'Pune',H:'Hyderabad',R:'Remote India'}
- return tag('Job research · 15 December 2026')+'<h1>Market requirements</h1>'+note('28 recent role descriptions across the target markets. Every row was checked on 15 December 2026. Window sought: 15 September–15 December. Company dates are in 2026. Job board ages are relative to the retrieved snapshot, whose crawl age is shown separately. Relative dates are approximate. A visible listing does not guarantee an active vacancy.')+
+ return tag('Job research · 15 December 2026')+'<h1>Market requirements</h1>'+note('23 recent role descriptions across Hyderabad, Bengaluru, Pune and remote India. Every row was checked on 15 December 2026. Window sought: 15 September–15 December. Company dates are in 2026. Job board ages are relative to the retrieved snapshot, whose crawl age is shown separately. Relative dates are approximate. A visible listing does not guarantee an active vacancy.')+
  '<div class="split">'+box('<h2>What an L1 owns</h2>Check the source and customer, acknowledge the alert, preserve evidence, run approved checks and escalate within the agreed time. Hand over unresolved actions.')+box('<h2>What a 3–4 year analyst can own</h2>Lead the investigation, check conflicting sources, scope impact, propose containment, tune a rule, test a hunt, coach L1 and defend the record in an audit. Follow approval boundaries. Employer levels vary.')+'</div>'+
- box('<h2>Skill frequency and lesson map</h2><p>Each row counts listings mentioning that term or a grouped synonym at least once in the retrieved text. Tools and responsibilities overlap. A missing mention is not a missing requirement. This is a convenience sample. One company may have multiple positions.</p>'+table(['Skill group','Mentions','Training'],tags.map(([name,d],i)=>[name,jobs.filter(x=>x[7].includes(i)).length,link('day/'+d+'/1','Day '+d)]).sort((a,b)=>b[1]-a[1])))+
+ box('<h2>Skill frequency and lesson map</h2><p>Each row counts listings mentioning that term or a grouped synonym at least once in the role description or skills section. Recruitment notices, recommended jobs and generic site footers are excluded. Tools and responsibilities overlap. A missing mention is not a missing requirement. This is a convenience sample. One company may have multiple positions.</p>'+table(['Skill group','Mentions','Training'],tags.map(([name,d],i)=>[name,jobs.filter(x=>x[7].includes(i)).length,link('day/'+d+'/1','Day '+d)]).sort((a,b)=>b[1]-a[1])))+
  box('<h2>Read the listings</h2>'+table(['Company and source','Place','Years','Date or age shown','Observed skills and lab days'],jobs.map(([co,title,l,yrs,date,url,crawl,ids])=>['<b>'+h(co)+'</b><br>'+ext(url,title),loc[l],yrs,date+(/Nov|Dec/.test(date)?' 2026':'<br><small>Snapshot '+h(crawl)+'</small>'),ids.map(i=>'<a href="#day/'+tags[i][1]+'/1">'+tags[i][0]+' · '+tags[i][1]+'</a>').join(', ')])))+
  box('<h2>Beyond the institute outline</h2><p>Added Linux and evidence capture on Days 5–6, comparison platforms on Day 16, cloud app and identity review on Day 19, Sigma, YARA and Git on Day 23, AWS and container investigation on Day 25, automation and vulnerability prioritisation on Day 26 and mentoring and compliance on Day 27. See the interview and certification plan on Days 28–30.</p>'+link('tools/6','Costs, certifications and official sources'))+
- box('<h2>Check of the 16 supplied links</h2><p>Expired, undated or inaccessible pages are not counted as recent openings. A separate matching board listing is identified where found.</p>'+table(['Link','Status seen on 15 Dec 2026'],starters.map(([a,b,u])=>[ext(u,a),b])))}
+ tease('Five other listings excluded after rechecking',table(['Listing','Removal notice'],market.closed.map(([co,when,url])=>[ext(url,co),when])))+box('<h2>Check of the 16 supplied links</h2><p>Expired, undated or inaccessible pages are not counted as recent openings. A separate matching board listing is identified where found.</p>'+table(['Link','Status seen on 15 Dec 2026'],starters.map(([a,b,u])=>[ext(u,a),b])))}
 const exams=[
 ['Triage 20 mixed alerts','Start the timed queue. Write one paragraph per ticket. At least 17 correct within 120 minutes. Record a missed assumption and how you would fix it.',30],
 ['Investigate M14','Include trusted header results, delivery scope, click, recorded URL and file observations, approval for mailbox cleanup and scoped blocking, verification and final report.',18],
@@ -196,11 +196,12 @@ function debts(){
  let a=[],limit=Math.max(0,S.last||0,...range(30).filter(i=>S['done'+(i+1)]).map(i=>i+1))
  for(let d=1;d<=limit;d++){
  if(S['debt'+d]?.trim()&&!S['cleared'+d])a.push(['Day '+d+' · '+h(S['debt'+d]),'day/'+d+'/3',d])
- if(!S['done'+d])a.push(['Day '+d+' · review pending','day/'+d+'/3'])
+ if(!good('rep'+d))a.push(['Day '+d+' · handover pending','day/'+d+'/3']);if(!S['done'+d])a.push(['Day '+d+' · review pending','day/'+d+'/3'])
  if(!good('lab'+d))a.push(['Day '+d+' · lab record missing','day/'+d+'/1'])
  let j=dayQ(d).findIndex(i=>!S['submit'+i]);if(j!==-1)a.push(['Day '+d+' · incomplete queue','queue/'+d+'/'+j])
  }
  levels.forEach((l,i)=>{if(!gateOK(i)&&(S['over'+i]||S['grade'+i]!=null||end(i)<=limit))a.push(['Level '+i+' · '+(S['over'+i]?'override':'gate pending'),'gate/'+i])})
+ if(S.extra?.trim())a.push(['Deferred · '+h(S.extra),'debt'])
  if(limit>=28)exams.forEach(([x],k)=>{if(!completedProof(k+1))a.push(['Evidence · '+x,'proof/'+(k+1)])})
  return a}
 function debtView(){
@@ -259,7 +260,7 @@ app.addEventListener('click',async e=>{
  let el=e.target.closest('[data-do]');if(!el)return
  let [a,x]=el.dataset.do.split(':'),i=+x
  if(a==='download'){
-  let opt={events:['events.csv',dataLab.csv],lab:['lab.py',dataLab.py],training:['training.csv',dataLab.training],cap:['lesson-handshake.pcap',Uint8Array.from(atob(dataLab.cap),c=>c.charCodeAt(0))],backup:['shift30.json',JSON.stringify({format:'shift30',state:S})],report:['shift-notes.txt',Object.entries(S).filter(([,v])=>typeof v==='string').map(([k,v])=>k+'\n'+v).join('\n\n')]}
+  let opt={practice:['practice.py',practiceFile],events:['events.csv',dataLab.csv],lab:['lab.py',dataLab.py],training:['training.csv',dataLab.training],cap:['lesson-handshake.pcap',Uint8Array.from(atob(dataLab.cap),c=>c.charCodeAt(0))],backup:['shift30.json',JSON.stringify({format:'shift30',state:S})],report:['shift-notes.txt',Object.entries(S).filter(([,v])=>typeof v==='string').map(([k,v])=>k+'\n'+v).join('\n\n')]}
   return download(...opt[x])}
  if(a==='downloadProof')return download('exam-'+i+'.txt',exams[i-1][0]+'\n'+(S['e'+i]||''))
  if(a==='hash'){let digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('hashInput').value));$('hashOut').innerHTML=pre(Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join(''));return}
@@ -274,7 +275,7 @@ app.addEventListener('click',async e=>{
   if(final&&(S.finished||activeTime(30)>7200000))return alert('Time is up. Submit the final queue to review your result.')
   if(S['answer'+i]==null||!good('reason'+i,final?80:24))return alert('Choose a decision and expand your explanation. Minimum '+(final?80:24)+' characters.')
   S['submit'+i]=true;S['elapsed'+i]=activeTime(d);save()
-  if(getPath()[0]==='day')return navTo('queue/'+d+'/0')
+  if(getPath()[0]==='day')return navTo('queue/'+d+'/'+dayQ(d).indexOf(i))
  }
  if(a==='finish'){if(!confirm('Finish the timed exam? Unanswered tickets count as misses.'))return;S.finished=true;S.spent30=activeTime(30);delete S.start30}
  if(a==='retake'){if(!confirm('Archive the results and repeat these same cases? The retake is revision.'))return;archive('Timed queue',['finished','start30','spent30','ok1',...dayQ(30).flatMap(x=>['submit','elapsed','reason','answer'].map(k=>k+x))])}
