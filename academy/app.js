@@ -84,8 +84,10 @@ function explanation(c){
  let [,m,b,u,w]=c
  return `<p class="meaning">${h(m)}</p><div class="story"><section><b>Before or without it</b><p>${h(b)}</p></section><section><b>How it works</b><p>${h(u)}</p></section><section><b>Why it helps</b><p>${h(w)}</p></section></div>`
 }
-function phone(){
- return '<div class="sum" aria-label="Seven thousand rupees rent plus eight hundred rupees food makes seven thousand eight hundred rupees">'+[['Rent','₹7,000'],['Food','₹800'],['Total','₹7,800']].map(([l,v],i)=>(i?'<span>'+(i===1?'+':'=')+'</span>':'')+'<div><small>'+l+'</small><strong>'+v+'</strong></div>').join('')+'</div>'
+function phone(i=0){
+ const price=[800,900,0][i],total=7000+price
+ const rupees=n=>'₹'+n.toLocaleString('en-IN')
+ return '<div class="sum">'+[['Rent',rupees(7000)],['Food',rupees(price)],['Total',rupees(total)]].map(([l,v],k)=>(k?'<span>'+(k===1?'+':'=')+'</span>':'')+'<div><small>'+l+'</small><strong>'+v+'</strong></div>').join('')+'</div>'
 }
 function lesson(d,j){
  const a=course[d-1],c=a.c[j],n=a.c.length,last=j===n-1
@@ -103,7 +105,7 @@ const nextDay=d=>link(d<30?dest(d+1):'home',d<30?'Go to Day '+(d+1)+' →':'All 
 function activity(d){
  S.last=d;S.atTry=true;save()
  let a=course[d-1],demo=a.demo
- let fill=(d===1?phone():'')+(d===8?'<div id="prints"></div>':'')
+ let fill=(d===1?'<div id="bill" aria-live="polite">'+phone()+'</div>':'')+(d===8?'<div id="prints"></div>':'')
  let extra=({4:['tools/1','View the saved packets'],5:['cases','Look at example records'],8:['prints',''],12:['policy','See the shift policy'],13:['tools/2','See how Splunk works'],14:['query','Open the record viewer'],15:['query/0/1','See the KQL example'],16:['query/6','See the missing device example'],17:['cases','See device records'],18:['query/11','See the mail records'],20:['cases','See firewall records'],21:['library','See more clues'],22:['library','See more examples'],23:['bench','Try the warning rule'],24:['queue/30/0','Choose an answer for a case'],25:['cases','See cloud records'],26:['tools/4','See the counting tools'],28:['policy','See the shift policy'],29:['market','Explore jobs in India'],30:['queue/30/0','More practice cases']})[d]
  return narrow(`${tag('Day '+d+' · Try it yourself')}<h1>${h(demo[0])}</h1><p>${h(demo[1])}</p>
  <div class="box">${fill}<div class="demos">${range(3).map(i=>`<button data-do="demo:${i}" aria-pressed="false">${h(demo[2+2*i])}</button>`).join('')}</div><div id="reveal" class="call" role="status">Tap any button to see what happens.</div>${extra&&d!==8?link(...extra):''}</div>
@@ -112,7 +114,8 @@ function activity(d){
 }
 function question(d,k){
  let a=course[d-1],q=a.q,seed=5011*d+k*37
- if(!k)return {prompt:q[0],options:shuffled(q.slice(1,4),seed),correct:q[1],why:q[4],review:dest(d)}
+ const reviewWord=[5,5,7,3,1,5,1,0,0,4,4,2,2,1,0,0,1,0,2,4,2,1,4,0,4,4,0,1,1,3]
+ if(!k)return {prompt:q[0],options:shuffled(q.slice(1,4),seed),correct:q[1],why:q[4],review:dest(d,reviewWord[d-1])}
  let [name,m,b,u,w]=a.c[k-1],others=shuffled(a.c.filter(c=>c[0]!==name),seed+40).slice(0,2)
  let kind=k%2,keys=kind?[m,...others.map(c=>c[1])]:[name,...others.map(c=>c[0])]
  return {prompt:kind?'What does “'+name+'” mean in this lesson?':'Which idea fits this example?',hint:kind?'':u,options:shuffled(keys,seed),correct:keys[0],why:kind?u+' '+w:name+'. '+m+' '+w,review:dest(d,k-1)}
@@ -271,6 +274,7 @@ app.addEventListener('click',e=>{
   $('why').scrollIntoView?.({block:'nearest'})
  }
  if(a==='demo'){
+  if(d===1)$('bill').innerHTML=phone(i)
   app.querySelectorAll('[data-do^="demo:"]').forEach((b,k)=>b.setAttribute('aria-pressed',k===i?'true':'false'))
   $('reveal').textContent=course[d-1].demo[i*2+3]
  }
