@@ -1,1516 +1,2903 @@
-# Shift Academy · 30-day workbook
+# Shift Academy · Simple reading guide
 
-[Open the learning site](https://mallojusampathkumar.github.io/soc-15-day-lab/). Use the site for the guided ticket queue, fictional case files, rule tests, costs, gates and evidence export. All practice is defensive. The local path has no subscription requirement. Optional vendor environments may require payment. Review Tools before signing up.
+[Open the interactive lessons](https://mallojusampathkumar.github.io/soc-15-day-lab/). Explore one idea at a time. All activities are optional.
 
-## Day 1 · What happens when I open a file?
+## [Day 1 · Your phone is a computer](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/1/0)
 
-Level 0 · Prerequisite — Nothing yet. Start with a computer you own.
-
-A Docker image is stored material. A running container is closer to a working process.
+Imagine you help run a hostel. Rent is ₹7,000 and food costs ₹800. Let’s find the total on your phone. You can follow along right here.
 
 ### Computer
 
-A machine that follows instructions. It receives something, works on it and gives a result.
+A machine that follows steps to do work for you. Your phone and a laptop are both computers.
 
-Type 8000 plus 500 into Calculator. The result is 8500. Input, work and output describe the whole trip.
+**Before or without it**
 
-### Operating system
+With a paper register, you add rent and food by hand. For 30 rooms, that is a lot of sums.
 
-The main software that shares the machine between people and programs. Windows and Linux are examples.
+**How it works**
 
-A hostel manager assigns rooms and keeps the keys. In the same way, the operating system manages memory, files and access.
+Open Calculator on your phone. Tap 7000, then +, then 800, then =. You see 7800.
 
-### File and folder
+**Why it helps**
 
-A file is saved information with a name. A folder groups files.
+If food costs ₹900 next month, change one number. In a moment you get ₹7,900.
 
-Save a rent receipt in a December folder. The receipt holds information. The folder helps you find it.
+### App or program
 
-### Program
+An app is a ready-made set of steps for a job. A program is a set of steps a computer can follow. Calculator is one program. Programs are also called software.
 
-A set of instructions saved for a computer to follow.
+**Before or without it**
 
-A recipe can sit in a drawer. Calculator can sit on a disk. Neither does any work until someone uses it.
+Imagine telling someone exactly how to add numbers every time you need a total.
+
+**How it works**
+
+Tap the Calculator picture. Its instructions are already saved on your phone. You just choose the numbers.
+
+**Why it helps**
+
+You can use the same steps again for every room.
+
+### Operating system (OS)
+
+The main program that looks after the phone. Android is one. Windows does a similar job on a laptop.
+
+**Before or without it**
+
+Imagine every app had to work out on its own how to read your taps and show numbers on your screen.
+
+**How it works**
+
+Tap 7. Android tells Calculator where you tapped. Calculator works out which button that was. Android helps show the result.
+
+**Why it helps**
+
+Many apps can share one screen. It is like a hostel manager helping many people share the same building.
+
+### File
+
+One saved item with a name. A photo, a song or a rent receipt can each be a file.
+
+**Before or without it**
+
+If you only look at the total, you may forget it when the screen changes.
+
+**How it works**
+
+Imagine taking a photo of the receipt. Your phone saves a file called Room12.jpg. The ending .jpg tells you it is a kind of picture.
+
+**Why it helps**
+
+Tomorrow you can open the same photo and see the amount again.
+
+### Folder
+
+A place to group files. Think of a paper envelope that holds several receipts.
+
+**Before or without it**
+
+Imagine 300 receipts in one pile. Finding last month’s receipt takes time.
+
+**How it works**
+
+Open the Files app on your phone. Look for a folder named Downloads. Tap it to see the items inside. You can leave them as they are.
+
+**Why it helps**
+
+With folders called January and February, you can look in one month instead of searching the whole pile.
 
 ### Process
 
-A program in action. The operating system gives each running instance a number called a process ID, or PID.
+A copy of a program that is running. Think of a recipe and a cook. The program is the recipe. A process is the cook doing the work.
 
-Two cooks can use one recipe. Two running copies of the same program may have different numbers. A number can later be reused, so note the time too.
+**Before or without it**
+
+Looking at a list of apps tells you what you have. It cannot tell you which ones are doing work right now.
+
+**How it works**
+
+Open Calculator. Your phone starts or reuses a process for it. Leaving the screen may keep that process ready for later.
+
+**Why it helps**
+
+If a laptop slows down, a helper can check which processes are busy. They do not have to guess from the list of apps.
 
 ### User account
 
-A named identity the system recognises. It can belong to a person or to software.
+Your own named place in a phone, laptop or service. It tells the service whose things to show and what that person can do.
 
-The warden and the cleaner have separate entries. An account name tells you which identity was used. It cannot prove who held the key.
+**Before or without it**
+
+With one shared name in a rent book, you cannot tell which helper changed a payment.
+
+**How it works**
+
+Imagine Meena and Ravi use the same hostel app. Meena signs in, which means she opens her account. She sees the rooms she manages.
+
+**Why it helps**
+
+The app can show each helper the right rooms. It can also keep a record of which account changed a bill.
 
 ### Password
 
-A secret that helps prove control of an account. Keep each one unique and private.
+A secret that helps show an account belongs to you. A name alone is easy for others to know.
 
-A copied room key still opens the room. In other words, a valid secret can be used by the wrong person. Never put one in these exercises.
+**Before or without it**
 
-### Guided practice
+At a desk, anyone could say “I’m Meena.” The helper would need another way to check.
 
-1. Open Calculator on your own laptop and add a room charge of 7000 and food of 1800. Save the result in a plain text file called rent-demo.txt using Notepad or another editor.
-2. On Windows press Ctrl+Shift+Esc and choose Processes. Find Calculator. On Linux open System Monitor and search for your calculator. Observe only. On a phone use a notes app and the practice record below.
-3. Close Calculator normally. Open rent-demo.txt again. Write one thing that stopped and one thing that stayed. Phone record — 09:00 calculator opened, 09:01 file saved, 09:02 calculator closed, 09:03 file opened.
+**How it works**
 
-<details><summary>Check after practice</summary>
+Imagine Meena opens the hostel app. She enters her account name and her secret in that app. The app checks it. Keep your real password private.
 
-The calculation is 8800. The running work can stop while the saved file remains. If your calculator is suspended, record that state instead of claiming termination.
+**Why it helps**
 
-</details>
+Someone who only knows her name has a harder time getting in. Later you will see how a second check can help too.
 
-## Day 2 · From a booking request to a log
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/1) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/1)
 
-Level 0 · Prerequisite — File, running program and account.
+## [Day 2 · How a web page reaches you](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/2/0)
 
-A Prometheus measurement tells you how much. A log entry tells you what was recorded at a particular time.
+You tap a hostel link and see available rooms. Let’s follow what happens between the tap and the page.
 
-### Network and internet
+### Network
 
-A network connects devices so they can exchange messages. The internet joins many separate networks.
+A group of devices that can send things to one another. A device is a machine like a phone or printer.
 
-Two phones on the hostel Wi-Fi can share a local connection even if the outside provider fails. Local access and internet access are separate questions.
+**Before or without it**
+
+To print a photo without a connection, you might carry it to the printer on a memory card.
+
+**How it works**
+
+A phone and a printer join the same Wi-Fi. Wi-Fi lets them talk without a cable. The phone sends the photo to the printer.
+
+**Why it helps**
+
+You can print from your room, even if the connection to the outside world is down.
+
+### Internet
+
+Many networks connected around the world.
+
+**Before or without it**
+
+Your hostel’s own network may reach the printer downstairs but have no path to a hotel in Delhi.
+
+**How it works**
+
+Over the internet, your phone can send a request from Hyderabad to a booking service in another city.
+
+**Why it helps**
+
+You get room details without going there or calling the desk.
+
+### Browser and website
+
+A browser is an app for opening pages. A website is a group of pages you visit with it.
+
+**Before or without it**
+
+A printed room brochure can go out of date when the price changes.
+
+**How it works**
+
+Open Chrome or another browser. This lesson is a page. All the lessons together are part of this website.
+
+**Why it helps**
+
+The owner updates one place. Anyone who opens the new page can see the change.
 
 ### Client and server
 
-The client asks. A server is a program or machine that answers.
+The client asks for something. The server is a program or computer that answers. Think of a customer and the person at the counter.
 
-Your booking app asks for a room price. The booking service sends it back. The same service can become a client when it asks another service for data.
+**Before or without it**
 
-### Website and browser
+If every guest kept a separate list of rooms, two guests might see different prices.
 
-A website is a collection of pages and services. A browser is the program that displays them.
+**How it works**
 
-Closing Chrome does not close the booking business. The reader stopped, while the service may still answer other people.
+Your browser is the client. It asks for today’s price. The booking server sends back ₹7,000.
+
+**Why it helps**
+
+Many guests can get information from the same place.
 
 ### IP address
 
-A number used to deliver messages across a network. It identifies a network location at a point in time.
+A number that helps a network deliver messages. IP means Internet Protocol, the rules for addressing and moving messages.
 
-Imagine a delivery to room 204. A different guest may use it tomorrow. The example address 192.0.2.8 is for documentation, not a personal identity.
+**Before or without it**
 
-### Domain and DNS
+A courier needs more than “deliver to a hostel”. They need an address they can use.
 
-A domain is a readable name. The Domain Name System, or DNS, can find an address for that name.
+**How it works**
 
-A guest asks reception where the dining hall is. Getting directions is different from reaching the hall. A DNS answer only supplies directions.
+A practice computer has the address 192.0.2.7. A reply goes back to that address. The dots separate parts of the number.
 
-### Email and cloud
+**Why it helps**
 
-Email carries messages between mailboxes. Cloud services let you use computing resources managed through a provider.
+Replies can reach the right place. Addresses can be shared or change, so one number alone cannot identify a person.
 
-You can read the same booking email from two devices. The mailbox can live on a provider’s computers rather than on either phone.
+### Domain name and DNS
 
-### Log and event
+A domain name is a name like example.org. DNS means Domain Name System. It helps find an address for a name.
 
-An event is something that happened. A log is a record of it, often with a time, source and outcome. UTC is a common clock across countries.
+**Before or without it**
 
-A guest arrives at 09:00 UTC. The gate register says 14:30 in Hyderabad. Both can describe the same moment. Add five hours and thirty minutes for India, keeping the original date and clock.
+Imagine remembering a long number for each website and updating it whenever a site moves.
 
-### Guided practice
+**How it works**
 
-1. Write a four-column gate register in a note. Use time, source, action and outcome. Enter 09:00 phone7 asks for rooms.test, 09:01 directory returns 192.0.2.8, 09:02 booking service reports unavailable.
-2. Underline the first and last observations. Convert the times to India time. Do you know the person using phone7? Which event proves the service answered?
-3. Open example.com in a browser if online. On a laptop press F12, open Network and reload. Click the first document. Note the displayed address and result number only. If the tool is unavailable use the register.
+You give the browser a name. It asks a DNS service for the matching address, like looking up a contact before a call.
 
-<details><summary>Check after practice</summary>
+**Why it helps**
 
-The directory answered at 14:31 India time. The service gave a separate result at 14:32. You have no person’s identity. Different pages can give different results.
+You can keep the same name in your bookmarks when the site moves.
 
-</details>
+### Email
 
-## Day 3 · How messages find a device
+A message sent to an electronic address. A mailbox is the place that holds those messages.
 
-Level 1 · Prerequisite — Client, server, network, address and log.
+**Before or without it**
 
-A Kubernetes service address hides changing workloads. Similarly, an address is a route to investigate, not a person.
+A paper letter can take days. A phone call needs both people to be free.
+
+**How it works**
+
+A booking service sends a receipt to a guest’s mailbox. The guest opens it later on their phone.
+
+**Why it helps**
+
+The guest can look up the receipt again without calling the hostel.
+
+### Cloud
+
+Computers run for you by a provider that you reach through a network.
+
+**Before or without it**
+
+If the only copy of a receipt is on one laptop, you need that laptop to see it.
+
+**How it works**
+
+Imagine a hostel saves receipts in an online folder. The manager signs in from a different phone to view a permitted file.
+
+**Why it helps**
+
+The file can be available in more than one place. The manager still chooses who is allowed to see it.
+
+### Event and log
+
+An event is something that happened. A log is a record of events, like a visitor book.
+
+**Before or without it**
+
+If no one kept a visitor book, the guard might have to remember who came yesterday.
+
+**How it works**
+
+At 9 am Meena opens her account. That is the event. A saved line saying “09:00 Meena signed in” is a log entry.
+
+**Why it helps**
+
+Later, a helper can check the time using the record. The line shows the account used. It cannot prove who held the phone.
+
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/2) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/2)
+
+## [Day 3 · How devices find each other](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/3/0)
+
+Two rooms can be called Room 12 in different hostels. Networks have their own way to avoid mixing them up.
 
 ### IPv4 and IPv6
 
-IPv4 uses 32 binary digits written as four numbers. IPv6 uses 128, often written as groups separated by colons.
+Two ways to write network addresses. The v means version.
 
-192.0.2.8 and 2001:db8::8 are documentation examples. Both act like delivery addresses even though they look different.
+**Before or without it**
 
-### Private and public
+IPv4 uses numbers like 192.0.2.7. As more devices came online, available public IPv4 addresses became scarce.
 
-Private addresses can repeat across organisations. Publicly routable addresses must be coordinated. A public address does not guarantee access.
+**How it works**
 
-Two hostels can each have a room 12. IPv4 private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. Record the site as well as the number.
+IPv6 uses longer addresses like 2001:db8::7. A device can have both kinds.
+
+**Why it helps**
+
+The longer format allows far more addresses. You can recognise the two formats by their dots or colons.
+
+### Private and public addresses
+
+A private address works inside a local network. A public address can be used for travel across the internet.
+
+**Before or without it**
+
+Room 12 means little to a delivery driver outside without the hostel’s street address.
+
+**How it works**
+
+Two homes can both have a phone called 192.168.1.5 inside. Their internet connections can use different public addresses.
+
+**Why it helps**
+
+Homes can reuse local numbers. Several people can also share one public address.
 
 ### Subnet
 
-A group of addresses sharing a starting pattern. A slash tells you how many starting binary digits form that pattern.
+A smaller address group inside a network. Think of a floor in a large building.
 
-In 10.1.2.0/24 the first three numbers stay fixed. 10.1.2.7 and 10.1.2.90 fit. 10.1.3.7 does not. There are 256 total addresses, usually 254 usable on an ordinary IPv4 LAN.
+**Before or without it**
 
-### NIC, MAC and ARP
+With one big floor list, it is harder to separate guest rooms from staff rooms.
 
-A network interface, or NIC, connects a device. A MAC address labels a local interface. ARP asks which local interface has an IPv4 address.
+**How it works**
 
-On a local floor the runner needs a door label. For an outside destination, the runner asks for the local gateway’s label. ARP is local and does not identify a remote person.
+A hostel might keep guest phones in one group and office machines in another. A router moves messages between groups.
+
+**Why it helps**
+
+Helpers can tell which group to check. Separate rules can decide which groups may talk.
+
+### Network card and MAC address
+
+The card connects a device to a network. NIC means network interface card. A MAC address is a local label for that connection.
+
+**Before or without it**
+
+A local delivery needs a way to recognise the next device nearby.
+
+**How it works**
+
+The Wi-Fi connection on a laptop and its cable connection can each have a different label. MAC means media access control.
+
+**Why it helps**
+
+Local equipment can deliver a message to the right connection. The label can change, so it is a poor way to identify a person.
+
+### ARP
+
+Address Resolution Protocol. It finds the nearby label that goes with a local IPv4 address.
+
+**Before or without it**
+
+Knowing a room number helps, but the person doing a local delivery still needs to find the right door.
+
+**How it works**
+
+A laptop knows the printer’s local IPv4 address. It asks which connection has it. The printer replies with its MAC address.
+
+**Why it helps**
+
+The laptop can save the answer for a while and send the next print job without asking again.
 
 ### Hub, switch and router
 
-A hub repeats signals. A switch usually sends a local frame to a learned destination. A router chooses the next network.
+A hub repeats messages to other connections. A switch learns which connection to use nearby. A router moves messages between networks.
 
-A room intercom, floor desk and intercity courier solve different problems. A local area network is a LAN. A WAN connects distant sites.
+**Before or without it**
 
-### Delivery types
+A hub is like announcing each delivery to the entire floor.
 
-Unicast goes to one destination. Multicast goes to an interested group. An IPv4 broadcast goes to everyone in a local broadcast area.
+**How it works**
 
-A single rent receipt, a message to the kitchen group and a floor announcement have different audiences. Audience size is the distinction.
+A switch can send a known delivery to the printer’s cable. A router takes a request for a distant website out of the local network.
+
+**Why it helps**
+
+Local deliveries need fewer copies. Messages for other networks have a way out.
+
+### One, a group or everyone
+
+Unicast means one receiver. Multicast means a chosen group. Broadcast means everyone in a local broadcast area.
+
+**Before or without it**
+
+Calling every room for a message meant for one guest wastes time.
+
+**How it works**
+
+A reply to one phone is unicast. A stream for a joined group can use multicast. A local IPv4 ARP question usually uses broadcast.
+
+**Why it helps**
+
+The sender can reach just the people needed for the job.
 
 ### DHCP
 
-Dynamic Host Configuration Protocol can lease an address and supply a gateway and DNS settings.
+Dynamic Host Configuration Protocol. A service that lends a device network settings for a period of time.
 
-A lease says laptop A had 10.1.2.7 until noon. A later lease says laptop B had it at 13:00. Use the lease covering the event, not today’s owner.
+**Before or without it**
 
-### Guided practice
+Someone would have to choose an unused address and type the settings on each phone.
 
-1. On your Windows laptop open Command Prompt and run ipconfig /all. On Linux run ip address and ip route. Read the active adapter locally. Do not publish the output. If offline use address 10.1.2.7/24 and gateway 10.1.2.1.
-2. Draw the device, switch, router and outside server. Label the local path to 10.1.2.19 and the first hop towards 10.8.0.1. Compare the first three numbers.
-3. A gate event shows 10.1.2.7 at 11:56. Compare leases A from 08:00 to noon and B from 12:05. Now move the event to 12:03.
+**How it works**
 
-<details><summary>Check after practice</summary>
+Join a familiar Wi-Fi network. The phone can ask for an address, an exit to other networks and a DNS service. This loan is called a lease.
 
-A fits 11:56. Neither record covers 12:03. Ask for missing lease history. An address without its time window is weak evidence.
+**Why it helps**
 
-</details>
+New guests can connect quickly and the service can reuse addresses when leases end.
 
-## Day 4 · Read a connection in Wireshark
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/3) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/3)
 
-Level 1 · Prerequisite — Subnet, gateway and addresses.
+## [Day 4 · How messages travel](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/4/0)
 
-A container can be healthy while an application request fails. Check the network path separately from the business result.
+Imagine you send a receipt and then make a voice call. A missing part matters in different ways.
 
 ### Protocol and port
 
-A protocol defines message rules. A port is a number that helps deliver traffic to the intended service on a machine.
+A protocol is a set of agreed rules. A port is a number that helps find the right service on a device.
 
-The hotel address gets you to the building. Extension 443 directs your call inside. A familiar port suggests a service but does not prove it.
+**Before or without it**
+
+A hotel’s address gets you to the building. You still need to choose reception or the kitchen.
+
+**How it works**
+
+Your browser sends a request using agreed web rules. The port number tells the receiving computer which service should get it.
+
+**Why it helps**
+
+One computer can answer several kinds of request without mixing them up.
 
 ### Common services
 
-HTTP carries web messages, usually on 80. HTTPS protects web messages, usually on 443. DNS uses 53. SMTP transfers mail, commonly on 25. FTP control often uses 21.
+A service is a job one computer does for another. Many services have usual port numbers.
 
-A 200 web result means that request succeeded. A 503 reports unavailability. Neither is a port. Port 443 can carry both results.
+**Before or without it**
+
+If every website chose a different number, people would need to know it before visiting.
+
+**How it works**
+
+Ordinary web traffic called HTTP often uses 80. Protected web traffic called HTTPS often uses 443. DNS often uses 53.
+
+**Why it helps**
+
+Programs can try a usual number automatically. A number is a clue to the service, never proof of what happened.
+
+### Packet
+
+A small piece of a network message with delivery details.
+
+**Before or without it**
+
+One huge item sent all at once could make every other person wait.
+
+**How it works**
+
+Picture a receipt divided into three envelopes. Each envelope carries some information and an address.
+
+**Why it helps**
+
+Small pieces from different people can take turns on the same connection.
 
 ### TCP
 
-A packet is a small piece of network communication. TCP offers an ordered stream. A normal start uses SYN, SYN plus ACK, then ACK.
+Transmission Control Protocol. It gives an app a stream of information in order, or reports that delivery failed.
 
-Think “Can we talk?”, “Yes, can you hear me?”, “Yes.” This handshake prepares a conversation. It does not tell you what the guest said.
+**Before or without it**
+
+If page 2 of a receipt goes missing in the post, page 3 alone cannot fix the gap.
+
+**How it works**
+
+A sender sends parts 1, 2 and 3. Part 2 is lost. TCP can send it again before the app reads the full receipt.
+
+**Why it helps**
+
+The app gets an ordered copy without having to build its own missing-page check.
 
 ### UDP
 
-UDP sends individual messages without a TCP-style handshake. The application may add reliability.
+User Datagram Protocol. It sends messages without waiting for a promise that each one arrived.
 
-A posted notice can arrive without a signed receipt. DNS often uses UDP, but can use TCP too. Missing TCP flags alone cannot prove failure.
+**Before or without it**
+
+During a call, waiting too long for an old sound can make the whole conversation fall behind.
+
+**How it works**
+
+A calling app can use UDP. When one bit of sound arrives too late, the app may skip it and play the next sound.
+
+**Why it helps**
+
+The app can choose speed when old information loses value quickly. It must handle any missing parts it cares about.
 
 ### OSI model
 
-Seven layers help locate a problem. From bottom up they are physical, data link, network, transport, session, presentation and application.
+Open Systems Interconnection. Seven layers people use to describe different jobs in communication.
 
-Cable, local frame, address, delivery, conversation, representation and user service are memory aids. A broken cable and an HTTP error start at different layers.
+**Before or without it**
+
+Saying “the internet broke” leaves a helper with a very big problem.
+
+**How it works**
+
+Start with the cable or radio, then nearby delivery, routes, transport, conversations, data format and the app. These are the seven layers from bottom to top.
+
+**Why it helps**
+
+A working cable and a broken page can both be true. Helpers can narrow the problem down.
 
 ### NAT, proxy and VPN
 
-NAT translates addresses or ports. A proxy makes a request on behalf of a client. A VPN protects a connection through a tunnel.
+NAT changes address details. A proxy passes a request on for you. A VPN makes a protected path to another network.
 
-Many hostel rooms can share one outside address. A front desk can relay a request. A private corridor can protect the route. Check translation, proxy or tunnel records before attributing traffic.
+**Before or without it**
+
+Without sharing, each guest might need a separate public address. A remote worker might also need a protected route to the office.
+
+**How it works**
+
+A home router uses network address translation (NAT). An office proxy can fetch a page. A virtual private network (VPN) can protect travel to the office.
+
+**Why it helps**
+
+Many devices can share a connection. A company can also choose how people reach its services. Each of the three does a different job.
 
 ### Firewall and packet viewer
 
-A firewall allows or denies connections by policy. Wireshark displays recorded packets, including headers that describe addresses, ports and control flags.
+A firewall applies rules about which messages may pass. A viewer like Wireshark shows details of saved packets.
 
-A guard may allow the guest inside yet the office can be closed. An allowed packet is not a completed payment.
+**Before or without it**
 
-### Guided practice
+Without a record, a helper may guess why a message never arrived.
 
-1. Use Tools to download the three-packet practice capture. Install Wireshark from its official page if desired. Choose File → Open, select lesson-handshake.pcap. No live capture is needed. In the browser alternative use the three packets shown under Tools.
-2. Expand Internet Protocol and TCP in each row. Read source, destination, sequence number, acknowledgement number and flags. Try tcp.port == 443 then tcp.flags.syn == 1 and finally tcp.port == 80. Clear between tests.
-3. Compare the result with the Day 4 case. Which system knows whether the payment completed? Sketch the path and write two separate questions for network and application owners.
+**How it works**
 
-<details><summary>Check after practice</summary>
+In the sample here, a phone asks to connect, the server replies and the phone confirms. A viewer shows these as three rows. A firewall record may separately show an allow or block decision.
 
-Expect 3, 2 and 0 packets. The second packet reverses direction. The capture has no payment content. Request the application result tied to a request identifier.
+**Why it helps**
 
-</details>
+You can tell the difference between a connection that started and a page that actually loaded.
 
-## Day 5 · Read a Windows sign-in
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/4) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/4)
 
-Level 2 · Prerequisite — Accounts, addresses, processes and times.
+## [Day 5 · Who can use this laptop?](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/5/0)
 
-Windows event channels play the role of separate application log streams. Filter by provider and event number together.
+A hostel helper can see a bill. Only the manager can change it. Let’s see how Windows keeps those two jobs separate.
 
-### Authentication and permission
+### Authentication
 
-Authentication checks who is signing in. Authorisation decides what they may do. An administrator has broad powers. A standard user has fewer.
+Checking that someone is using the right account. Signing in is a common time for this check.
 
-A guest can enter the hostel and still be refused the office key. A valid sign-in and an allowed action are separate records.
+**Before or without it**
 
-### Event Viewer
+Anyone can say a guest’s name at reception.
 
-Windows stores records in channels. Event Viewer displays them. A provider assigns event numbers to particular kinds of records.
+**How it works**
 
-Under Windows Security, 4624 indicates successful logon and 4625 failure. Type 2 is interactive, 3 network and 10 remote interactive. A service can produce events without a human.
+The receptionist checks proof of identity. In the same way, a laptop can check a password when you sign in.
+
+**Why it helps**
+
+The computer has a reason to trust the account claim.
+
+### Permission
+
+A rule about what an account may do. Deciding whether to allow an action is called authorisation.
+
+**Before or without it**
+
+Giving every helper the master key would let anyone enter the cash room.
+
+**How it works**
+
+Ravi can open a bill to read it. He taps Edit. The app says he needs the manager’s permission.
+
+**Why it helps**
+
+Helpers can do their jobs while important changes stay with the right person.
+
+### Windows Event Viewer
+
+A Windows app for reading saved records of what happened on a computer.
+
+**Before or without it**
+
+A caller may only remember “it failed this morning”.
+
+**How it works**
+
+Imagine opening Windows Logs and then Security. A row numbered 4625 usually means a sign-in failed. A 4624 row records a successful sign-in.
+
+**Why it helps**
+
+A helper can check the time, account and type of event. A failed try could be a typing mistake.
 
 ### Account changes
 
-Security 4720 records account creation, 4728 addition to a security-enabled global group and 4732 addition to a security-enabled local group.
+Creating a name, removing it or changing what it can do.
 
-The person making the change and the account receiving access may differ. Check actor, target, group and approval before deciding.
+**Before or without it**
+
+An old staff list may miss a helper who was given extra powers yesterday.
+
+**How it works**
+
+A Windows record numbered 4720 can show a new account. A 4732 record can show a member added to a local security group. A group gives several accounts the same rights.
+
+**Why it helps**
+
+The manager can compare the change with an approved request.
 
 ### Registry
 
-The Windows registry stores settings as named values inside keys. A change may affect a user or the whole machine.
+A collection of settings that Windows and apps use. Think of a book of instructions for how the laptop should behave.
 
-An approved update can change a setting. Compare old value, new value, writer and change record. Do not edit the registry to learn this.
+**Before or without it**
 
-### Audit coverage and Sysmon
+A helper might have to look in many places to understand why a setting changed.
 
-Auditing records selected activity. Security 4688 can show a new process. Sysmon is an optional monitoring tool. Its own channel uses 1 for process creation, 3 for network connection and 13 for a registry value set.
+**How it works**
 
-Two gate books can use different numbers for the same guest. Network logging may be disabled. Check the provider and collection settings before interpreting an empty search.
+Imagine a saved record showing that a program changed its start-up setting at 10 am. The helper compares the time with an approved update.
+
+**Why it helps**
+
+Settings can be checked together. Reading a saved record lets you learn without changing the laptop.
+
+### Audit records and Sysmon
+
+Auditing means keeping selected records for later checks. Sysmon is a Windows tool that can keep extra details about activity.
+
+**Before or without it**
+
+A basic log might say someone signed in but say nothing about which app opened next.
+
+**How it works**
+
+With Sysmon set up to record program starts, a line can show that the user opened Calculator at 10:02.
+
+**Why it helps**
+
+Helpers can connect events. A missing line may mean that kind of record was never collected.
 
 ### PowerShell
 
-PowerShell is a command environment for working with objects. A pipe sends one command’s result to the next.
+A program that follows typed instructions. Helpers use it to repeat jobs and read lists.
 
-Get-Process lists active programs. Select-Object chooses fields. A filtered view is a copy of information, not a change to the program.
+**Before or without it**
 
-### Guided practice
+Reading hundreds of records one at a time takes a long time.
 
-1. Press Win+R, enter eventvwr.msc and open Windows Logs → Security. Choose Filter Current Log and enter 4624,4625 in the ID box. If access is denied, use the Day 5 fixture. Do not change permissions.
-2. Open a record and read time, target user, logon type and workstation. In PowerShell run Get-Process | Select-Object -First 5 Name,Id. Then try Get-WinEvent -FilterHashtable @{LogName='Security';Id=4624} -MaxEvents 3 if authorised.
-3. Compare the target machine with the source. A support note says a replacement laptop was issued. Write what would confirm that note. Repeat assuming the user rejects the login.
+**How it works**
 
-<details><summary>Check after practice</summary>
+A helper asks PowerShell to group saved sign-in failures by account. The practice file has three for Ana and two for Ben.
 
-List only the fields you saw. A process list is a current snapshot. A historical sign-in requires an event at that time. Missing permissions or auditing are data gaps.
+**Why it helps**
 
-</details>
+A repeated count can be checked quickly and done the same way tomorrow.
 
-## Day 6 · Linux, directories and identity
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/5) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/5)
 
-Level 2 · Prerequisite — Logon, process ID, network and permission.
+## [Day 6 · One account in many places](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/6/0)
 
-An AWS role, a Kubernetes service account and a Windows service identity all need an owner and a limited purpose.
+A new helper joins the hostel. How can they use the laptop, email and booking app without three separate staff lists?
 
-### Linux basics
+### Linux
 
-Linux is an operating system family. A shell reads commands. A path tells you where a file is. The slash starts an absolute Linux path.
+An operating system family used on many servers. Ubuntu is one example.
 
-The path /var/log is like the cabinet for registers. A file inside may hold one service’s records. Some systems use a journal instead.
+**Before or without it**
 
-### Read permissions
+A helper used to Windows may look for Event Viewer on a server and find no such app.
 
-An owner, a group and other users can have different rights to read, write and execute. Root is a powerful administrator.
+**How it works**
 
-If you cannot read a register, ask the custodian for an approved extract. Do not change its permissions to finish a lab.
+In a Linux practice record, “09:00 session opened for demo” means a period of use began for an account called demo.
 
-### Local versus directory
+**Why it helps**
 
-A workgroup relies mainly on separate local accounts. Active Directory, or AD, centrally stores users, computers and groups for a domain. A domain controller provides directory and authentication services.
+You can look for the same basic facts on a different system, including time, account and action.
 
-Five hostel buildings can use a central resident register. A local account with the same spelling can still be a different identity. Directory records live in a database.
+### Read, write and run
+
+Three kinds of access. Read opens information. Write changes it. Run starts a program.
+
+**Before or without it**
+
+One shared master permission would give a reader the power to change the book.
+
+**How it works**
+
+For a Linux file, r means read, w means write and x means execute, another word for run. A helper with r alone can view a bill.
+
+**Why it helps**
+
+The manager can give just enough access for each job.
+
+### Local account and directory
+
+A local account belongs to one machine. A directory is a shared list of people and groups.
+
+**Before or without it**
+
+When a person leaves, staff may need to visit ten laptops to remove ten separate accounts.
+
+**How it works**
+
+A company can use a service called Active Directory. Staff look up one helper and check which groups the helper belongs to.
+
+**Why it helps**
+
+Many connected services can use one staff list. Separate local accounts still need their own checks.
 
 ### Kerberos
 
-Kerberos uses time-limited tickets issued by a trusted service. One ticket lets a client request tickets for individual services.
+A way to prove access using short-lived digital tickets.
 
-Reception checks you once and gives a stay pass. The gym checks a gym pass. Security 4768 can show a request for an initial ticket and 4769 a service ticket. Routine requests are common.
+**Before or without it**
 
-### NTLM and service identities
+Imagine showing your full identity documents at every door in a building.
 
-NTLM is an older Windows challenge and response method. A service identity runs background tasks. Both may appear in authentication investigations.
+**How it works**
 
-A backup service using an older method can produce normal overnight activity. Compare the expected host, time, service owner and authentication package. Event 4776 can help with credential validation.
+A trusted office first checks who you are. After that it can issue a ticket for a particular service, such as a shared file room.
+
+**Why it helps**
+
+The file service can check the ticket without collecting your password each time.
+
+### NTLM and service accounts
+
+NTLM is an older Windows sign-in method that uses a challenge and a reply. A service account is a name used by a program to do a job.
+
+**Before or without it**
+
+Some older tools cannot use tickets. A nightly bill job also needs to work when a person is away.
+
+**How it works**
+
+A record may show NTLM as the method and BillingJob as the account. One tells you how the check happened. The other names the worker.
+
+**Why it helps**
+
+A helper can notice when a name meant for a nightly job appears in a daytime desktop sign-in.
 
 ### Entra ID and MFA
 
-Microsoft Entra ID manages cloud identities. Multiple-factor authentication asks for different kinds of proof. A session is a period of access associated with a sign-in.
+Microsoft Entra ID manages online accounts. Multi-factor authentication (MFA) asks for different kinds of proof.
 
-A staff pass plus confirmation on a registered device gives more evidence. Even a successful challenge needs context. Look for a session reference before joining two records.
+**Before or without it**
 
-### Guided practice
+A password by itself can be used by anyone who knows it.
 
-1. On your own Linux computer open a terminal. Run pwd, whoami, ls -l and ps -eo pid,comm | head. They show folder, user, permissions and processes. On Windows use Get-Location, whoami, Get-ChildItem and Get-Process instead.
-2. On a Linux system with a readable journal run journalctl --since today -n 10 --no-pager. If unavailable, use the local sample in Tools. In a folder containing events.csv try grep -i 'mia' events.csv or Select-String -Path events.csv -Pattern mia in PowerShell.
-3. Draw local machine, domain controller and cloud directory. Place a service ticket, a local logon and a cloud sign-in beside the correct source. Ask which identifiers are shared.
+**How it works**
 
-<details><summary>Check after practice</summary>
+An employee signs in with a password and confirms their own request on a trusted phone. An unexpected request should be declined and reported.
 
-A matching name across systems is a lead. Compare directory ID, machine, session and timestamps. Do not join users solely by display name.
+**Why it helps**
 
-</details>
+A stolen password alone is less useful. An extra check can also warn the real user.
 
-## Day 7 · What are we protecting?
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/6) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/6)
 
-Level 3 · Prerequisite — Accounts, devices and events.
+## [Day 7 · What are we protecting?](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/7/0)
 
-A production outage is an availability incident. A secret in a build log threatens confidentiality.
+Cybersecurity means protecting devices, accounts and information from harm. Think about the things that could go wrong with one rent bill.
 
-### CIA triad
+### Confidentiality
 
-Confidentiality limits who can read. Integrity protects against improper changes. Availability means people can use a service when needed.
+Keeping private things visible only to the right people.
 
-A leaked hostel register, an edited rent amount and a locked booking desk are three different harms. Name the harm before choosing a fix.
+**Before or without it**
 
-### Threat and weakness
+A rent list on a public noticeboard lets everyone see who owes money.
 
-A threat is a potential cause of harm. A vulnerability is a weakness. An exploit uses that weakness. A payload is the action or content delivered.
+**How it works**
 
-A missing gate latch is a weakness. An intruder is a possible threat. What could happen and how likely it is together describe risk.
+A hostel app shows a guest only their own bill.
+
+**Why it helps**
+
+The guest can check the amount without seeing anyone else’s private details.
+
+### Integrity
+
+Keeping information correct and protecting it from unwanted changes.
+
+**Before or without it**
+
+An amount in pencil could be rubbed out with no clear record.
+
+**How it works**
+
+The app limits who can edit ₹7,800 and keeps a record if it becomes ₹8,700.
+
+**Why it helps**
+
+A helper can spot a change and compare it with the original receipt.
+
+### Availability
+
+Making sure a service is ready when people need it.
+
+**Before or without it**
+
+If the only booking counter shuts, no one can book a room.
+
+**How it works**
+
+A spare service can handle bookings while the main one is repaired.
+
+**Why it helps**
+
+Guests can still book. The first letters of confidentiality, integrity and availability make the name CIA triad. Triad just means three.
+
+### Threat, weakness and risk
+
+A threat is something that could cause harm. A weakness makes harm easier. Risk considers how likely the harm is and how bad it would be.
+
+**Before or without it**
+
+Saying “something could go wrong” gives the manager little to fix.
+
+**How it works**
+
+Heavy rain is a threat. A leaking roof is a weakness. Losing the paper bills is the possible harm.
+
+**Why it helps**
+
+The manager can fix the roof or move the bills. Online, an old app with a known flaw is a weakness too.
 
 ### CVSS and priority
 
-The Common Vulnerability Scoring System expresses technical severity on a scale up to 10. A CVE identifier names a publicly recorded vulnerability.
+The Common Vulnerability Scoring System gives a software weakness a severity score. Priority means which job comes first.
 
-A score of 9 on an unused lab component may be less urgent than active harm on a public payment service. Add exposure, evidence of abuse and business impact.
+**Before or without it**
 
-### Team responsibilities
+Sorting only by score can put an unused training laptop ahead of a busy booking service.
 
-Blue teams defend. Red teams simulate threats under explicit scope. Purple work brings both together to check detection. Permission separates authorised testing from unauthorised activity.
+**How it works**
 
-A hired auditor follows written rules. A malicious actor aims to misuse access. A curious person without permission can still cause harm. Analysts verify scope rather than guessing motive.
+A team compares the score, who can reach the app, the harm to guests and whether the flaw is already being misused.
 
-### Cloud responsibility
+**Why it helps**
 
-Infrastructure as a service supplies building blocks. Platform as a service manages a runtime. Software as a service supplies an application. Public, private and hybrid describe where systems operate.
+A repair can come sooner where it protects the most people.
 
-Rent a room, a serviced apartment or a full hotel stay. The operator covers different work in each. In IaaS, PaaS and SaaS, check who manages accounts, settings and records.
+### Team roles and cloud responsibility
 
-### Attack frameworks
+Different people look after different parts of a service. A cloud provider and its customer share the work.
 
-A kill chain describes broad stages from preparation to objectives. MITRE ATT&CK is a catalogue of observed behaviours. A tactic describes the goal and a technique the method.
+**Before or without it**
 
-A valid account used improperly may fit T1078. A normal sign-in does not establish that technique. An incident response team prepares, detects, contains, removes causes, recovers and learns.
+When everyone assumes someone else did the job, the guest list may stay public.
 
-### Guided practice
+**How it works**
 
-1. Classify these incidents by harm. A guest list was emailed outside, the rent column changed without approval and booking stopped for everyone. Write a plain-English owner and first question for each.
-2. Compare a CVSS 9.1 library on a disconnected training machine with a 7.4 flaw on the busy booking service showing impact. Write which you investigate first and why.
-3. Record what would change your decision. Sketch one preventive control, one monitoring check and one recovery action per incident.
+The provider might guard the building and computers. The hostel decides who may view a shared folder. The exact split depends on the service.
 
-<details><summary>Check after practice</summary>
+**Why it helps**
 
-Contact the payments or booking owner first for active service impact while assigning the other investigation. Verify exposure and patch availability. Never infer the cause of an outage from a score.
+Helpers know who can fix a permission and who can repair equipment.
 
-</details>
+### Attack framework
 
-## Day 8 · Fingerprint, lock and signature
+A shared guide to patterns people have seen during incidents. MITRE ATT&CK is one such guide.
 
-Level 3 · Prerequisite — Files, trusted identities and risk.
+**Before or without it**
 
-A container digest is a fingerprint. A signed build adds evidence about who approved that fingerprint.
+Two teams might use different words for the same unusual behaviour.
+
+**How it works**
+
+One team sees someone using a real account without permission. Both teams can look up the behaviour called Valid Accounts.
+
+**Why it helps**
+
+A common name makes it easier to compare what they saw and what information is missing.
+
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/7) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/7)
+
+## [Day 8 · Can I trust this receipt?](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/8/0)
+
+You get a bill online. You want to know if it changed, who sent it and who else can read it.
 
 ### Hash
 
-A hash turns bytes into a fixed-size digest. A tiny file change normally gives a very different digest. SHA-256 is one common choice.
+A short digital fingerprint made from information. SHA-256 is one method for making it.
 
-Two copies with the same SHA-256 are strong evidence of matching content. A copied malicious file still matches. A digest cannot tell you whether the file is safe.
+**Before or without it**
+
+Two long receipts can look alike even if one digit changed.
+
+**How it works**
+
+Compare the fingerprints for “paid” and “Paid” in the practice tool. The capital letter changes the result.
+
+**Why it helps**
+
+It is quick to spot a difference. To check a download you need a trusted fingerprint to compare with.
 
 ### Symmetric encryption
 
-A shared secret key protects and unlocks content. Encryption protects secrecy. Authenticated encryption also checks for unwanted changes.
+Encryption turns readable information into scrambled information using a key. Here the same secret key locks and unlocks it.
 
-Two wardens share a key for a locker. Losing control of that key affects both people. Store keys separately from the data.
+**Before or without it**
+
+Anyone holding an open letter can read it.
+
+**How it works**
+
+Imagine two helpers with copies of one key to a locked box. One locks the bill inside. The other unlocks it.
+
+**Why it helps**
+
+Large amounts of information can be protected quickly. The helpers still need a safe way to share the key.
 
 ### Public and private keys
 
-An asymmetric key pair has a public half and a protected private half. A digital signature made with the private key can be checked with the public key.
+Two related keys. One may be shared. The other stays with its owner.
 
-A trusted seal on a receipt provides evidence about origin and changes. Knowing the seal design alone is different from controlling the signing key.
+**Before or without it**
 
-### PKI and TLS
+Sending a copy of a secret key to every person is difficult.
 
-A certificate links a name with a public key. Public key infrastructure organises trust. Transport Layer Security protects a connection and can verify the named server.
+**How it works**
 
-The browser checks the name, dates and trust chain. A secure tunnel to the wrong shop is still the wrong shop. HTTPS alone cannot vouch for honesty.
+Think of a letter box. For a suitable pair of keys, anyone can use the public key to lock a message for Meena. She uses her private key to open it.
 
-### Privacy and observation
+**Why it helps**
 
-Tor relays traffic to reduce direct linkage. A VPN shifts trust to a tunnel endpoint. Packet capture records traffic visible at an observation point.
+People can send Meena private messages without learning her secret. Other key pairs are used to sign things and check signatures.
 
-A shared exit address can represent many users. Ask which approved service or proxy was involved before attributing activity. Inspect only supplied recordings.
+### Certificate and PKI
 
-### Guided practice
+A digital certificate links a name to a public key. Public key infrastructure (PKI) is the system for issuing and checking these certificates.
 
-1. Save receipt.txt with the word paid. In its folder run Get-FileHash .\\receipt.txt -Algorithm SHA256 in PowerShell or sha256sum receipt.txt on Linux. Record the result. Make a copy and compare.
-2. Add one letter to the copy and run the same calculation on it. If you have no laptop use the hash bench in Tools. Keep line endings identical for a fair comparison.
-3. Write a three-line evidence note with file name, time, collection method and hash. Explain why a colleague should compare to a trusted reference.
+**Before or without it**
 
-<details><summary>Check after practice</summary>
+Anyone can print a badge that says “manager”. You need to trust who issued it.
 
-The unchanged bytes should match. A final newline can also change the result. Preserve originals and work on copies.
+**How it works**
 
-</details>
+A browser checks that a website’s certificate covers its name, is current and leads back to an issuer the browser trusts.
 
-## Day 9 · Spot suspicious behaviour
+**Why it helps**
 
-Level 3 · Prerequisite — Authentication, logs and evidence.
+The browser has a way to check the key before using it.
 
-An alert firing is a measurement. The investigation determines whether the measured event is harmful.
+### TLS and privacy
+
+Transport Layer Security (TLS) helps protect messages on their journey. HTTPS uses this protection for websites.
+
+**Before or without it**
+
+An unprotected message can be read or changed along its route.
+
+**How it works**
+
+When your browser connects to an HTTPS site, it checks the certificate and agrees on keys. The bill then travels in protected form.
+
+**Why it helps**
+
+People along the route see less. They may still see timing or addresses. The site itself can read the bill and could still be dishonest.
+
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/8) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/8)
+
+## [Day 9 · When is something unusual?](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/9/0)
+
+A helper opens the booking app every morning. Today it opens at 3 am. Let’s look for an explanation.
 
 ### Baseline
 
-A baseline describes usual activity over a defined period. Compare like with like, including shift and business calendar.
+A picture of what usually happens.
 
-A hundred bookings on festival day may be normal. Compare to other festivals before declaring the number unusual.
+**Before or without it**
 
-### Authentication patterns
+Three late bookings sound strange until you learn that weekends are busy.
 
-Brute force can produce many failures for one identity. Password spraying can produce a small number for many identities. Both are clues, not proof of access.
+**How it works**
 
-Separate failed attempts, a later success and what the successful session did. Check shared network exits, device management and user confirmation.
+Compare the last four Saturdays. Each had about 20 late bookings. This Saturday had 21.
+
+**Why it helps**
+
+You can compare like with like and notice changes that deserve a closer look.
+
+### Sign-in pattern
+
+A group of sign-in events viewed together.
+
+**Before or without it**
+
+One failed try could be an ordinary typing mistake.
+
+**How it works**
+
+A helper sees several failures followed by a success on a new device. They check the time and whether the owner recognises it.
+
+**Why it helps**
+
+The order gives a useful question to check. It still leaves room for an honest mistake.
 
 ### Social engineering
 
-Deception can persuade someone to trust a request. Phishing uses a deceptive message. Phone and mobile variants use calls or texts.
+Tricking someone into doing something by using trust, fear or hurry.
 
-A caller claims to be the owner and urgently wants rent records. Verify through a number already held by the business, never the number supplied by the caller.
+**Before or without it**
 
-### Malware families
+A person might trust a message simply because it shows a manager’s name.
 
-Malware is harmful software. A virus attaches to other content. A worm can spread independently. A Trojan disguises its purpose. Spyware collects data. Ransomware disrupts access for extortion.
+**How it works**
 
-A burst of file changes can also be a migration. Check process, affected files, host protection and business symptoms. Use recorded evidence only.
+A message says “Pay now”. The helper pauses and calls the manager using a number already saved by the office.
 
-### Credential misuse
+**Why it helps**
 
-A stolen authentication value, abnormal service-ticket activity and a relayed authentication exchange leave different evidence. Review the identity cards below.
+An independent check can stop a false request before money moves.
 
-A successful door entry is a fact. Who carried the key remains a question. Compare machine, time, account history and the next action before naming a technique.
+### Malware
 
-### Guided practice
+Software made to cause harm. Different kinds have different effects.
 
-1. Open the defence library. Select identity. Compare the examples for password spray, Kerberoasting and NTLM relay. For each write the source you need, normal explanation and containment approver.
-2. In the query desk inspect cases 1 and 2. Use the local query first and compare distinct accounts with total records. Now replace the source with an approved shared office gateway in your explanation.
-3. Write a 70-word response to someone claiming every failure means compromise. Include one question that can change your assessment.
+**Before or without it**
 
-<details><summary>Check after practice</summary>
+A slow machine alone gives very little information about what went wrong.
 
-A failure measures an unsuccessful attempt. A separate disputed session and sensitive change justify escalation. A count alone cannot prove who signed in.
+**How it works**
 
-</details>
+A virus can spread by attaching to files. Spyware secretly collects information. Ransomware can lock files and demand money.
 
-## Day 10 · Web, DNS and service availability
+**Why it helps**
 
-Level 3 · Prerequisite — Web requests, network paths, baseline and risk.
+Recognising the effect helps the right team respond. A slow computer alone proves none of these.
 
-An application error graph can show impact. Compare it with gateway, deployment and database records before naming a cause.
+### Misuse of sign-in details
+
+Credentials are things used to prove access, such as a password. Someone else may use them without permission.
+
+**Before or without it**
+
+A successful sign-in can look ordinary if you only read the word “success”.
+
+**How it works**
+
+The account owner says they were asleep. The team checks the device, time, extra approval and actions after sign-in.
+
+**Why it helps**
+
+A helper can look for unauthorised use even when the system accepted the details.
+
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/9) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/9)
+
+## [Day 10 · Why a website might stop working](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/10/0)
+
+Guests report a blank page. A busy service, a wrong address and a broken update can all look the same from a phone.
 
 ### Resource exhaustion
 
-Denial of service, or DoS, makes a service unavailable. Distributed DoS involves many sources. Look at successful requests as well as load.
+A machine runs short of something it needs, like memory or time to handle requests.
 
-A busy booking window can resemble a flood. Compare expected demand, response time, errors and service health before requesting traffic controls.
+**Before or without it**
 
-### DNS anomalies
+One busy clerk can leave a long queue at the desk.
 
-Incorrect answers, unexpected query patterns and very large replies can signal different problems. Resolver records are a starting point.
+**How it works**
 
-A wrong hostel directory entry sends guests elsewhere. Compare with a trusted directory and change history. Long names may also belong to legitimate software.
+A festival brings 500 bookings into a system built for 50. The team compares requests, delays and available space.
 
-### Web application boundary
+**Why it helps**
 
-A web application firewall, or WAF, evaluates web messages. The application must still check identity, permissions and data.
+Helpers can recognise overload and ask for more capacity. A rush can be genuine.
 
-If a guard allows an envelope, the office still checks who may read the letter. One layer cannot stand in for the other.
+### Unusual DNS results
 
-### OWASP and unusual server activity
+An unexpected answer when a device looks up a name.
 
-OWASP groups common application risks. A web shell is an unauthorised server-side interface. Defenders look for unexpected file changes alongside abnormal web process activity.
+**Before or without it**
 
-A release can change many files. Compare file hashes and child processes with an approved release manifest before assigning cause.
+A caller may think a site disappeared when their phone simply cannot find the address.
+
+**How it works**
+
+The team compares today’s failed name lookups with normal days and checks the scheduled move to a new provider.
+
+**Why it helps**
+
+A planned change or typing error can be checked before treating the result as harmful.
+
+### Web app checks
+
+A web app is a site that does work. The server needs to check what comes in and what each user may see.
+
+**Before or without it**
+
+A rule shown only on a form may be missing where the booking is actually saved.
+
+**How it works**
+
+The booking service checks that a room exists, the dates make sense and the signed-in guest owns that booking.
+
+**Why it helps**
+
+The same checks can protect requests from a browser and a phone app.
+
+### OWASP
+
+A community that publishes guides to common mistakes in software security. Its Top 10 groups common web risks.
+
+**Before or without it**
+
+A team might remember to check passwords and forget to check who may see each bill.
+
+**How it works**
+
+A helper sees a report of guests seeing another room’s bill. They recognise a possible access control problem and send the report to the app team.
+
+**Why it helps**
+
+Shared categories help the team know which part of a service to review.
 
 ### Supply chain and unknown flaws
 
-Suppliers, libraries and build systems form a software supply chain. A zero-day can be abused before an effective fix is available or defenders know about it.
+A supply chain includes the outside parts used to build an app. A flaw is a mistake that could cause a problem.
 
-A trusted package name can hide an unexpected version. Identify affected installations, verify origin, use approved temporary controls and retest after a fix.
+**Before or without it**
 
-### Guided practice
+A team checking only its own work can miss a problem in a borrowed part.
 
-1. Read the network and application cards. For each of the ten OWASP groups, give one observable symptom and one action for the application owner. Use only the fictional examples.
-2. Compare two service windows. A has 3000 requests, 2950 successes, planned promotion. B has 3000 requests, 300 successes and high queue time. Calculate success percentages.
-3. Write an incident note about B without assuming an attack. Ask for capacity, deployment changes and traffic distribution. Explain how you would validate recovery.
+**How it works**
 
-<details><summary>Check after practice</summary>
+A receipt app uses a separate PDF tool. When a new flaw is reported, the team checks which versions it uses and looks for unusual activity.
 
-A is about 98.3 percent successful. B is 10 percent. B needs urgent service review even if its cause turns out to be configuration.
+**Why it helps**
 
-</details>
+A list of parts helps find affected apps quickly. Watching behaviour can also reveal trouble before a flaw has a name.
 
-## Day 11 · Work the night desk
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/10) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/10)
 
-Level 4 · Prerequisite — Events, harm and baselines.
+## [Day 11 · Meet the security team](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/11/0)
 
-A monitoring alert goes to an on-call person. A security alert also needs an evidence trail and a clear decision.
+A booking app sends a warning. Meet the people who read it and decide if anyone needs help.
 
-### SOC models
+### Security operations centre (SOC)
 
-A security operations centre monitors and responds. An internal team serves one business. A managed provider serves multiple clients. A hybrid splits duties. A travelling shift across regions is called follow-the-sun.
+A team that watches for security problems and helps deal with them. An analyst is a person who checks the facts.
 
-A warden may serve one hostel or several properties. Always confirm the right customer and time zone before writing or sharing a record.
+**Before or without it**
+
+One busy office helper might only notice a problem when a guest calls.
+
+**How it works**
+
+An in-house team works for one company. An outside service may help several companies. Some share the job.
+
+**Why it helps**
+
+There is a clear place to send a concern and someone to follow it up.
+
+### Alert and incident
+
+An alert is a warning to check. An incident is a real security problem that needs a response.
+
+**Before or without it**
+
+If every smoke alarm meant a major fire, a burnt chapati could empty a building every morning.
+
+**How it works**
+
+A warning says files changed. A helper compares the changes with approved work. A confirmed harmful change becomes an incident.
+
+**Why it helps**
+
+People can respond quickly while still checking what happened.
 
 ### L1, L2 and L3
 
-Level 1 validates and sorts alerts. Level 2 owns deeper investigations and tunes noisy rules. Level 3 tackles complex incidents and engineering. Authority varies by employer.
+Levels of help. L1 usually checks first. L2 investigates harder cases. L3 may handle specialist problems.
 
-An L2 can independently connect three logs and recommend isolation. Turning off a customer’s server still requires the right authority.
+**Before or without it**
 
-### Ticket life cycle
+Sending every small question to the one expert leaves everyone waiting.
 
-A ticket records a task. Open, acknowledge, investigate, assign, contain, verify and close are common states. Keep a timestamp for each change.
+**How it works**
 
-A plumber has been called is a pending action. A dry floor after repair is a separate observation. Never record a request as a completed fix.
+L1 notices a new account. L2 checks why it was used. L3 helps improve the warning for future cases.
 
-### Four outcomes
+**Why it helps**
 
-A true positive is verified harmful activity here. A benign true positive is real but approved. A false positive means the condition itself was wrong. Need more data means the evidence cannot decide.
+A team can share work. Names and duties can differ between companies.
 
-A real authorised test differs from a parser counting one record twice. A missing camera recording cannot confirm either explanation.
+### Ticket
+
+A numbered record of a problem and its progress. It is like a repair slip.
+
+**Before or without it**
+
+A spoken complaint could be forgotten when a helper goes home.
+
+**How it works**
+
+Ticket 12 starts as open. A helper takes it, checks the facts and sends it to the right team. It closes after the fix is checked.
+
+**Why it helps**
+
+Everyone can see who owns the next action and what has already happened.
+
+### Four possible answers
+
+A warning can show harm, a mistake, a real approved action or too little information.
+
+**Before or without it**
+
+A choice of only “bad” or “good” can hide missing facts.
+
+**How it works**
+
+Confirmed misuse is a true positive. A wrong count is a false positive. A real approved change is a benign true positive. A missing record means we need more facts.
+
+**Why it helps**
+
+The next helper knows whether to act, fix a warning, accept the approval or keep checking.
 
 ### Priority and SLA
 
-A service level agreement sets response targets. Practice P1 means critical impact or active restricted loss. P2 is credible serious risk. P3 needs routine investigation. P4 is verified low risk.
+Priority is how soon a job needs help. A service level agreement (SLA) is a promise about service, such as when someone will reply.
 
-For this course update P1 immediately and within 15 minutes, P2 within 30, P3 within 240, P4 by shift end. Use the earliest unmet deadline when impact is similar.
+**Before or without it**
 
-### Guided practice
+Handling every job in arrival order could leave all guests locked out while a small typo gets fixed.
 
-1. Read Shift policy. At 09:05 UTC take a verified training alert, a customer-wide payment outage and a disputed administrator login. Put them in order. Calculate deadlines from receipt.
-2. Write an escalation to the incident lead with impact, evidence, unknown cause and next update. Then write a separate request to the identity owner. Use no customer information.
-3. Compare the disputed login to a user-approved device replacement. Change only the disposition supported by the new information.
+**How it works**
 
-<details><summary>Check after practice</summary>
+A practice team promises to reply within 15 minutes for an urgent outage. A report at 9:10 needs a reply by 9:25.
 
-Payments P1 by 09:20 with immediate notification. Disputed admin P2 by 09:35. Verified training P4 by handover. Document who acknowledged each case.
+**Why it helps**
 
-</details>
+The team can focus on the biggest harm and check if it replied on time. A reply and a fix can have different deadlines.
 
-## Day 12 · Runbooks and measurable handovers
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/11) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/11)
 
-Level 4 · Prerequisite — Decisions, priority and time targets.
+## [Day 12 · How helpers work together](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/12/0)
 
-A Jira or ServiceNow incident has ownership and an audit trail. A good handover lets another engineer continue immediately.
+Meena finishes work at 6 pm. One guest still needs help. See how Ravi can pick up the job.
 
-### Escalation matrix
+### Escalation
 
-A matrix tells you who owns an issue, whom to contact next and when to do it. Include a backup contact.
+Asking the right person for more help. An escalation matrix is a list of who to contact and when.
 
-For a payroll leak, call the incident lead and data owner. If the lead does not acknowledge in five minutes, contact the duty manager under the exercise policy.
+**Before or without it**
+
+A new helper could spend too long guessing whom to call.
+
+**How it works**
+
+A payment concern goes to finance. A sign-in concern goes to the account team. If the first person is away, the list names a backup.
+
+**Why it helps**
+
+Important problems reach someone with the right access and authority.
 
 ### SOP and playbook
 
-A standard operating procedure documents a repeatable task. A playbook connects decisions across tasks and teams.
+A standard operating procedure (SOP) lists usual steps. A playbook guides choices for a particular problem.
 
-A register check explains how to read a gate entry. A missing guest playbook explains whom to call under different conditions. Include a failure path.
+**Before or without it**
 
-### Handover
+Two helpers might handle the same report in completely different ways.
 
-A shift transfer states what changed, remaining risk, open actions, the accepting owner and the next deadline.
+**How it works**
 
-At 16:50 the block is pending. The night warden accepts ownership and will verify at 17:00. Record acceptance rather than assuming someone saw the message.
+The usual steps say to check the time and source. The payment guide says to contact finance if money may have moved.
 
-### Detection and recovery clocks
+**Why it helps**
 
-Mean time to detect is the average delay from event to detection. Here MTTR means mean time to recover from detection. Track acknowledgement separately.
+Even a new helper can see what comes next and where to ask for help.
 
-An event at minute 0, alert at 3, acknowledgement at 4 and recovery at 11 gives detection 3, acknowledgement 1 and recovery 8. Label each clock explicitly.
+### Shift handover
+
+Passing unfinished work to the next person when your period of work ends.
+
+**Before or without it**
+
+“Please check this later” leaves the next helper guessing.
+
+**How it works**
+
+Meena says “Room 12 was charged twice. I checked both receipts. Ravi will call finance at 6:15. No refund yet.”
+
+**Why it helps**
+
+Ravi knows what is certain, what is pending and when to act.
+
+### Time to find and recover
+
+How long a team took to spot a problem and how long it took to restore the service.
+
+**Before or without it**
+
+One total hides whether the delay came before or after the warning.
+
+**How it works**
+
+A problem starts at 9:00. The team spots it at 9:10. Service returns at 9:40. That is 10 minutes to notice and 30 more to restore.
+
+**Why it helps**
+
+A team can improve the slower step. Agree on the starting point before comparing times.
 
 ### Quality measures
 
-False alerts divided by reviewed alerts is the false-alert share. The statistical false-positive rate uses false positives divided by all actually negative cases, including true negatives.
+Numbers that help check how well a team helped people.
 
-Two false alerts among ten reviews give a 20 percent share. With 98 true negatives, the false-positive rate is 2 percent. The denominators answer different questions.
+**Before or without it**
 
-### Guided practice
+Counting only closed tickets can reward rushing.
 
-1. Build a sheet with event, alert, acknowledgement and recovery minutes. Enter A 0,3,4,11 and B 5,7,11,19. In E2 enter =B2-A2 and in F2 enter =D2-B2. Copy down. Use AVERAGE for both columns.
-2. Write a daily queue report, weekly missed-deadline review, monthly metric summary and quarterly retest plan. Add one gap and one owner to each.
-3. Practice a spoken handover using two actual queue records. File the SOP, matrix and KPI definitions under exam item 12.
+**How it works**
 
-<details><summary>Check after practice</summary>
+A team closes 20 cases. Four reopen because important checks were missed. That is 4 out of 20, or 20%.
 
-Mean detection is 2.5 minutes. Mean recovery after detection is 10. Two records are insufficient for a trend. Exclude unresolved items from closed-case averages and report them separately.
+**Why it helps**
 
-</details>
+The team can improve its first checks and see whether fewer people need help twice.
 
-## Day 13 · Build the Splunk data path
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/12) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/12)
 
-Level 5 · Prerequisite — Logs, tickets and measures.
+## [Day 13 · One place to find records](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/13/0)
 
-A forwarder is like a log shipper. An indexer is the searchable storage layer. A search head is where an analyst asks questions.
+A hostel has a desk register, a payment list and a door log. Searching three books takes time. A security team has the same problem.
 
-### SIEM architecture
+### SIEM
 
-Security information and event management brings records together. A single installation can collect, store and search. A distributed design separates roles for load or resilience.
+Security information and event management. A tool that brings records together and helps people search for warnings. Splunk is one example.
 
-Draw three buildings sending registers to a records office. The enquiry desk uses those stored records. A broken delivery van and a closed enquiry desk produce different symptoms.
+**Before or without it**
 
-### Forwarders and inputs
+A helper could open ten computers and read ten separate lists.
 
-A universal forwarder is a lightweight collector. A heavy forwarder can parse, filter and route. A monitored file is read locally. An API input can pull data. A sender may push events to a listener.
+**How it works**
 
-Windows events, Linux system messages called syslog and firewall records need different inputs. Keep the original message alongside parsed time, host and source type. A wrong clock can hide good records.
+The central tool collects copies. A helper looks for Meena’s account and sees a sign-in beside a later payment change.
+
+**Why it helps**
+
+Events from different places become easier to compare in time order.
+
+### Input and forwarder
+
+An input says what to collect. A forwarder is a small program that sends records on.
+
+**Before or without it**
+
+Someone might have to copy a new register by hand every hour.
+
+**How it works**
+
+A helper chooses the practice sign-in log as an input. A forwarder sends new lines to the computer receiving them.
+
+**Why it helps**
+
+The central list can stay up to date without repeated copying.
 
 ### Deployment and ports
 
-A deployment server distributes managed configurations to clients. An indexer accepts forwarded data on a configured receiver, often TCP 9997. Splunk Web commonly uses 8000 and management uses 8089.
+Deployment means putting tools and settings in place. A port is a numbered place for a service to receive messages.
 
-In a diagram label data, management and search separately. Verify approved configuration from both ends. A healthy web page says little about the data receiver.
+**Before or without it**
 
-### Indexes and buckets
+Changing a setting by hand on every laptop can leave some using old settings.
 
-An index groups searchable records. Hot buckets accept writes, warm and cold are searchable, frozen data leaves the searchable index and may be deleted unless archived. Thawed data is restored from archive.
+**How it works**
 
-Think current ledger, shelf, warehouse, retirement and authorised restoration. Time and size policies can retire old buckets. Confirm archives and test restoration before trusting a retention promise.
+A central service can share settings. In a Splunk practice setup 8000 can open the web page and 9997 can receive records if configured.
 
-### Clusters and managers
+**Why it helps**
 
-An indexer cluster manager coordinates peer copies. Replication factor concerns copies. Search factor concerns searchable copies. In a search head cluster a captain coordinates scheduled work and a deployer distributes apps.
+Knowing which job uses each number helps explain how the web page can work while fresh records are missing.
 
-A licence manager monitors entitlement. A deployment server manages clients. A deployer manages search head cluster content. Do not swap these jobs because the names sound alike.
+### Index and bucket
 
-### Sizing and licensing
+An index is a named collection you can search. A bucket holds a portion of the stored records and search information.
 
-Plan daily input, peaks, CPU, memory, disk speed, concurrent searches, retention and recovery time. An ingest licence measures indexed volume under its terms. Storage is a separate calculation.
+**Before or without it**
 
-At 350 MB plus 100 MB each day, a 500 MB allowance leaves 50 MB. At 30 days that is 13.5 GB raw in decimal units. Two raw copies suggest 27 GB before compression, indexes and overhead.
+One huge pile of receipts takes a long time to search.
 
-### Guided practice
+**How it works**
 
-1. Open the Splunk workshop under Tools. Draw one standalone and one distributed design. Label the three different management roles and the source-to-search route. Choose one firewall, one Windows and one Linux input.
-2. Make a source register with owner, expected interval, time zone, parser, destination index and last record. Compare FW2 last event 09:01, queue growing at 09:03 and current time 09:09 with a two-minute expectation.
-3. Write exam item 5. Add a peak day with 80 MB extra. Describe what you would verify after the backlog drains. Use the workshop to load the practice CSV if compatible.
+In Splunk, a helper chooses an index called training and a time period. Splunk can search the relevant buckets.
 
-<details><summary>Check after practice</summary>
+**Why it helps**
 
-530 MB exceeds the example allowance by 30 MB. Check source generation, collector state, approved receiver settings, internal errors, time range and permissions. Recover missing intervals and compare unique counts.
+The search can skip unrelated information.
 
-</details>
+### Cluster and manager
 
-## Day 14 · Search, correlate and tune in SPL
+A cluster is a group of computers doing a job together. A manager coordinates their work.
 
-Level 5 · Prerequisite — Splunk architecture and fields.
+**Before or without it**
 
-A PromQL alert has labels and a time range. An SPL search also needs grouping, a window and a reason to alert.
+If one computer held the only copy, a breakdown could stop all searches.
 
-### SPL pipeline
+**How it works**
 
-Search Processing Language starts with events. A pipe passes results to the next command. A field is one named piece of a record.
+A group can keep copies on separate machines. The manager tracks which machines have copies. A search head is where a person asks a question.
 
-Start with index=training. Add result=fail. Append a pipe and stats count by asset. You moved from all records to failed ones to one total per identity.
+**Why it helps**
+
+With the right copies available, a search may still work while one machine is being repaired.
+
+### Storage and licence
+
+Storage is room to keep information. A licence sets the conditions for using a product.
+
+**Before or without it**
+
+Saving everything forever could fill a disk or cost too much.
+
+**How it works**
+
+Two gigabytes of records each day for ten days gives about 20 gigabytes before extra copies or changes in size. The team checks its plan too.
+
+**Why it helps**
+
+A rough estimate helps plan space and costs before adding a new source.
+
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/13) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/13)
+
+## [Day 14 · Find one useful answer in Splunk](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/14/0)
+
+You have a page full of sign-ins. You only want to see which accounts had failed attempts.
+
+### Search and SPL
+
+A search asks for matching records. Search Processing Language (SPL) is the way to ask Splunk. A vertical line called a pipe passes the result to the next step.
+
+**Before or without it**
+
+Reading every line and keeping a tally is slow.
+
+**How it works**
+
+In the sample, start with training records. Keep rows marked fail. Count them by account. The account called a has five failures.
+
+**Why it helps**
+
+One question can be used again when fresh records arrive.
 
 ### Source quality
 
-Parsing splits raw text into fields. Normalisation gives different sources consistent names. An add-on can supply inputs and field knowledge. An app can package dashboards and searches.
+Checking whether the original information is complete and accurate.
 
-Keep user_name and account as original fields while mapping both to actor. Compare three raw records with their parsed versions before trusting an aggregate.
+**Before or without it**
+
+A tidy chart can still count a payment twice.
+
+**How it works**
+
+Two rows show the same original payment number from the same source. A helper checks whether one is a repeated copy.
+
+**Why it helps**
+
+The team can avoid warning people about a problem that never happened.
 
 ### Time and correlation
 
-A correlation search connects relevant records across a defined interval. A scheduled search repeats at intervals. A real-time search watches as data arrives and can consume more resources.
+Correlation means looking for a useful connection between records. First put their times on the same clock.
 
-Count failed logins per user in five minutes. A rule every five minutes with ten minutes of history needs duplicate handling. Events near a fixed boundary may split into two groups.
+**Before or without it**
 
-### Reports and alerts
+An event at 9 am in India and one at 9 am in London did not happen together.
 
-A report is a saved search result. A dashboard combines panels. An alert adds a condition and an action. Splunk Enterprise Security adds security-specific workflows.
+**How it works**
 
-Save a bar chart of failures by account. Review counts weekly. In a licensed lab preview alert conditions using synthetic data. Keep outbound mail disabled and draft an email locally.
+A world clock called UTC shows 03:30. In India that is 09:00. A helper compares the same account and device at those times.
+
+**Why it helps**
+
+Related events can be placed in order. Similar times alone do not prove a connection.
+
+### Report and alert
+
+A report summarises what happened. An alert asks for attention when a condition is met.
+
+**Before or without it**
+
+A supervisor may need a weekly total while a helper needs to know about a problem now.
+
+**How it works**
+
+The report shows failures each week. A practice alert appears when one account has at least three failures in five minutes.
+
+**Why it helps**
+
+Each person gets the information when they can use it.
 
 ### Troubleshooting
 
-Compare the latest event time with the arrival time. Check the source, queue, parser, index, role and time picker in sequence. The internal index records platform activity.
+Finding where a job stopped working, one step at a time.
 
-If a new source is visible to an administrator but not an analyst, check role access before rebuilding the forwarder. If input stopped everywhere, investigate shared infrastructure.
+**Before or without it**
 
-### Guided practice
+A blank result can tempt you to assume nothing happened.
 
-1. In Tools download events.csv and lab.py. Follow the local instructions. At SQL> enter SELECT asset,count(*) FROM events WHERE day=5 AND result='fail' GROUP BY asset. In Splunk use the matching search in the workshop.
-2. Open Query desk. Attempt the first five SPL prompts. Then open Rule bench. Predict the results for a threshold of two and three, including duplicate IDs and an approved test. Record a negative test.
-3. In your report save the base search, trigger, dashboard layout, schedule, false alert and rollback. Keep the search in exam item 6 and your independent attempts in item 4.
+**How it works**
 
-<details><summary>Check after practice</summary>
+A helper checks the time range, chosen index, latest original record and whether it arrived. A record from yesterday will be missing in a search of the last hour.
 
-The original CSV gives ana 3 and ben 2. Three reduces noise here. It could also miss a slower pattern. State the trade-off instead of calling the higher threshold universally better.
+**Why it helps**
 
-</details>
+Checking one step at a time helps locate the problem without changing working parts.
 
-## Day 15 · Microsoft Sentinel in Defender
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/14) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/14)
 
-Level 5 · Prerequisite — SIEM, source register and grouping.
+## [Day 15 · Find the same clues in Microsoft Sentinel](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/15/0)
 
-A data connector resembles a log integration. An analytics rule resembles an alert definition. Different tenants need separate boundaries.
+Think of a second library. The books may contain the same stories but the labels and search words are different.
 
-### Workspace and connector
+### Sentinel, workspace and connector
 
-A Log Analytics workspace stores records. Sentinel adds security analysis. A connector brings supported data into tables. Check region, permissions, retention and cost before enabling one.
+Microsoft Sentinel is a security tool. A workspace holds records. A connector helps bring them in.
 
-Make separate rows for Windows Security, Linux Syslog, firewall CEF, Microsoft 365, Azure Activity, Entra sign-ins and Defender alerts. Record expected table and last arrival. CEF is a common event format.
+**Before or without it**
 
-### Kusto Query Language
+A team may otherwise check mail and account pages separately.
 
-KQL starts with a table. where filters rows, project selects columns, extend calculates a column and summarize groups results.
+**How it works**
 
-For a lab table called Training, Training | where result == "fail" | summarize count() by asset asks who failed and how often. String case matters with ==.
+The team chooses a practice workspace and checks that its sign-in connector is sending rows to the expected table. A table is a list in rows and columns.
 
-### Analytics rules
+**Why it helps**
 
-Scheduled rules inspect history periodically. Near-real-time rules check supported data more frequently. Entity mapping labels the account, host or address. Grouping can combine related alerts into an incident.
+The team knows where to look and can spot a missing source.
 
-A shared source address can join unrelated people. Map account and device too. Record the rule frequency, lookback, threshold, grouping and severity before activation.
+### KQL
 
-### Watchlists and UEBA
+Kusto Query Language. A way of asking questions about tables in Microsoft tools.
 
-A watchlist adds approved context such as critical devices. User and entity behaviour analytics compares activity with past or peer patterns.
+**Before or without it**
 
-The night warden normally signs in after midnight. The accountant may not. Unusual time should start a review. It cannot establish guilt.
+A person could scroll through all the rows to find just the failures.
 
-### Defender integration
+**How it works**
 
-A device must be onboarded and healthy to send relevant endpoint records. A workbook visualises data. An incident groups alerts and related entities for investigation.
+Start with a table called Training. The word where keeps rows that match. The word summarize can count those rows in groups.
 
-A blank workbook can mean a connector gap. Compare a known device event, source timestamp, connector health and table freshness before claiming a quiet shift.
+**Why it helps**
 
-### Guided practice
+The question can give the same count you saw in Splunk, even though the wording differs.
 
-1. Stay on the free route unless you already have authorised access. In Tools open the Defender workshop. Draw one workspace, two sources, a sign-in table and an incident. Assign an owner and expected interval to each.
-2. Use the inline KQL table or its local SQL equivalent. In Query desk write KQL 1–5. Make a paper rule linking failures to a later success by account and device. Check order, not just totals.
-3. In Rule bench test the Sentinel version. Save the logic, entity mapping, exception expiry and negative result in exam item 6. Record which environment you used.
+### Analytics rule
 
-<details><summary>Check after practice</summary>
+A saved check that can look for a pattern repeatedly.
 
-A new-device success followed by an unapproved role grant warrants a review. The matching name alone cannot prove both events belong to the same session.
+**Before or without it**
 
-</details>
+A helper might forget to repeat the same search during a busy shift.
 
-## Day 16 · Connect platforms and find missing data
+**How it works**
 
-Level 5 · Prerequisite — Fields, tables, rules and time windows.
+A practice rule checks five minutes of sign-ins and finds accounts with repeated failures. Related warnings can be grouped for review.
 
-Compare Prometheus scrape freshness, log shipping delays and workload costs separately.
+**Why it helps**
+
+The team can spend more time checking the meaning of the result.
+
+### Watchlist and UEBA
+
+A watchlist is a chosen list to compare with records. User and entity behaviour analytics (UEBA) looks for unusual activity by people or things like laptops.
+
+**Before or without it**
+
+A helper might struggle to remember which accounts are shared and which hours are normal.
+
+**How it works**
+
+A list marks the night billing account. A behaviour check notices it signing in during the afternoon. The helper checks the duty schedule.
+
+**Why it helps**
+
+Context helps separate a planned change from something that needs attention.
+
+### Defender and Sentinel
+
+Microsoft Defender tools help protect things like email and laptops. Their records can be viewed together with Sentinel information when connected.
+
+**Before or without it**
+
+A mail helper and a laptop helper might each see only half the story.
+
+**How it works**
+
+A message arrives at 9:00. A laptop warning appears at 9:02 for the same user. A helper checks both records together.
+
+**Why it helps**
+
+The team can find links faster and check whether the two events really belong together.
+
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/15) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/15)
+
+## [Day 16 · Compare two lists without counting twice](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/16/0)
+
+You have a list of computers and a list of updates. Let’s find the computer that has no matching update.
 
 ### Join and aggregate
 
-A join combines tables on a common key. An inner join keeps matches. A left anti join keeps left rows with no match. An aggregate turns a set into a measure.
+Join means matching two lists using a shared detail. Aggregate means turning many rows into a total or other summary.
 
-Compare an expected-device list against recent heartbeats. A left anti join finds expected devices absent from the recent list. A table containing only active devices cannot tell you who never reported.
+**Before or without it**
 
-### Parsing and performance
+Looking up every room on a second sheet takes time.
 
-Extract fields from structured data, set a time range early and keep only needed columns. A time bin collects nearby timestamps into a fixed interval.
+**How it works**
 
-Summarising by hour is cheap to read but can hide event order. Keep the original times alongside the hourly view. Compare row counts before and after any join to catch multiplication.
+Join bills to rooms using room number. Add the bills for each room. If a room appears twice on both lists, check for extra matches before adding.
+
+**Why it helps**
+
+You can show a useful total and see which rooms have no match.
+
+### Parsing and search speed
+
+Parsing splits a line into named parts. A field is one part, such as the account name.
+
+**Before or without it**
+
+Searching every word in every record can bring back names in the wrong place.
+
+**How it works**
+
+The line “09:00 Ana failed” has a time, a name and a result. A helper selects today’s rows and looks only in the name field.
+
+**Why it helps**
+
+A smaller, more precise search often runs faster.
 
 ### Falcon Next-Gen SIEM
 
-A modern SIEM combines endpoint telemetry with other sources. In Falcon, plan native sensor data and external connectors separately. Validate normalised host, user, outcome and source time.
+CrowdStrike’s tool for collecting and searching security records.
 
-Compare a Windows event, a Linux record and a FortiGate line. Check for duplicate paths through another collector. Map account, device and time before grouping related alerts.
+**Before or without it**
 
-### Licence monitoring
+A person who learned one product might feel lost when a new screen looks different.
 
-Measure volume per source, daily allowance, retention tier and current agreement. Alert the owner before projected usage exceeds the budget. Pricing differs by contract.
+**How it works**
 
-Three feeds at 4, 3 and 2 GB total 9 GB. Against a fictional 10 GB agreement that is 90 percent. Investigate duplicate routes before proposing filtering. Preserve required audit data.
+Find the time selector, source, device and result in a saved example. Check the actual field names before comparing it with Splunk.
 
-### Alternative platforms
+**Why it helps**
 
-Wazuh offers agents, server, indexer and dashboard. Elastic uses searchable indexed data. QRadar groups related evidence into offences. Google SecOps uses a unified data model.
+The same investigation steps work across products even when search languages differ.
 
-Draw the same identity check in all four. Specify required fields instead of pasting a Splunk expression into the wrong language. Validate actual schemas before claiming portability.
+### Usage monitoring
 
-### Guided practice
+Checking how much of a paid plan or storage allowance has been used.
 
-1. Use Tools → Local lab. Compare the expected devices A, B and C with observed heartbeats A, C and C. Count distinct devices and list missing devices. Repeat after a duplicate source is removed.
-2. Create a report with hourly arrival count, latest time, missing devices, raw GB and projected daily use. Write a Falcon rule design for a disputed role grant and a Wazuh equivalent with the same negative test.
-3. Complete query pairs 6–10. Check that joins use identity plus time where needed. Document where you used a local equivalent. Schedule the remaining attempts on Days 21–27.
+**Before or without it**
 
-<details><summary>Check after practice</summary>
+A new source may quietly double the amount collected.
 
-Only B is missing. Log volume can increase while coverage falls. A healthy dashboard needs both unique source counts and volume.
+**How it works**
 
-</details>
+A chart rises from 2 to 4 gigabytes a day. The helper compares the new source with old ones to find possible duplicate copies.
 
-## Day 17 · Read an endpoint process tree
+**Why it helps**
 
-Level 6 · Prerequisite — Processes, hashes, incident priority and source health.
+The owner can fix waste and plan spending without losing important records.
 
-A process parent resembles the job that launched a build. Trace the ancestor before interpreting one command.
+### Other platforms
 
-### AV, EDR and XDR
+Different tools can do similar jobs. A platform is a group of tools that work together.
 
-Antivirus protects against malicious files and software. Endpoint detection and response observes device behaviour and supports actions. Extended detection and response connects devices with other evidence.
+**Before or without it**
 
-A guard checks one bag. CCTV records movement. A warden combines video with the gate register and key history. Different views answer different questions.
+Memorising one screen can make a change of tool feel like starting again.
+
+**How it works**
+
+Elastic and QRadar are other examples. On each, a helper can ask which account, which device, what time and what result.
+
+**Why it helps**
+
+Knowing the question first makes learning a new screen easier.
+
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/16) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/16)
+
+## [Day 17 · Check a laptop warning](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/17/0)
+
+A laptop reports an unfamiliar app. Before anyone panics, look at what started it and whether the owner expected it.
+
+### Endpoint, AV, EDR and XDR
+
+An endpoint is a device such as a laptop. Antivirus (AV) checks for harmful software. Endpoint detection and response (EDR) also shows activity over time.
+
+**Before or without it**
+
+A warning about a file might leave you wondering where it came from.
+
+**How it works**
+
+An EDR view shows the app that opened it. Extended detection and response (XDR) can add related email or account records.
+
+**Why it helps**
+
+The helper can see what happened around the warning and what else may be affected.
 
 ### Process tree
 
-A tree links a running program to its parent and descendants. Use host, start time and a stable process identifier because numbers can repeat.
+A family tree of running programs. A parent starts a child.
 
-On PC7 a mail reader starts a viewer and the viewer starts an unexpected child. On PC8 the file is blocked before launch. Separate file presence from execution.
+**Before or without it**
+
+A list of program names hides how each one started.
+
+**How it works**
+
+A practice tree shows the desktop opening Calculator. A second tree shows a planned update opening an installer.
+
+**Why it helps**
+
+The helper can compare the path with what the user expected.
 
 ### Defender for Endpoint
 
-Review alert story, device timeline, initiating process, file fingerprint, signer and network activity. Confirm the device was reporting during the interval.
+A Microsoft tool for reviewing and helping protect devices.
 
-An unsigned file alone is a weak clue. A disputed launch, correlated connection and unexpected child need stronger investigation. Ask for the matching process identifier.
+**Before or without it**
+
+Asking a user to remember everything they clicked can leave gaps.
+
+**How it works**
+
+On a saved device timeline, a helper finds the alert time and checks which app opened just before it.
+
+**Why it helps**
+
+The team has a sequence of events it can compare with the user’s story.
 
 ### CrowdStrike Falcon
 
-Falcon detections can link related processes. Real Time Response is a privileged responder capability. Device containment, process termination and deletion can change evidence and business availability.
+A family of security tools. A small program called a sensor can send device activity for review.
 
-Write an approval request instead of running remote commands. Include the device, impact, evidence to preserve, who can act, expiry and how to reconnect. Verify the resulting status.
+**Before or without it**
 
-### Indicator blocking
+A central page might appear quiet because the laptop stopped sending information.
 
-An indicator of compromise, or IOC, is a clue like a file digest or domain. A block should be limited, reviewed and reversible.
+**How it works**
 
-Check prevalence, signer and shared business use before recommending a block. A requested isolation is pending until the device and console confirm it.
+A helper checks when the sensor last reported and whether it covers the time of the warning.
 
-### Guided practice
+**Why it helps**
 
-1. Open the linked case file. Draw parent P10 and child P11. Mark the host where a launch exists and the one where it was stopped. In PowerShell try Get-Process | Select-Object -First 5 Name,Id on your own machine.
-2. In an authorised Defender training console start from Incidents, choose an endpoint alert and inspect the device timeline. In Falcon compare the detection tree, host and containment status. Otherwise use the supplied event fields.
-3. Draft an isolation request for exam item 7. Add a service owner, expected impact, preservation step, evidence of completion and recovery test. Do not perform any remote actions.
+The team knows whether it has enough records to draw a conclusion.
 
-<details><summary>Check after practice</summary>
+### Indicator and block
 
-The device showing execution needs priority. An observed hash alone cannot establish execution. Verify any response separately.
+An indicator is a clue such as a file fingerprint. A block is a rule that stops a matching action.
 
-</details>
+**Before or without it**
 
-## Day 18 · Follow one suspicious email
+A warning by itself may leave the same harmful file available elsewhere.
 
-Level 6 · Prerequisite — Domains, identity, attachments and approval.
+**How it works**
 
-An email message ID is like a trace ID. Find delivery, click and later identity events separately.
+A helper checks which devices show the confirmed file fingerprint. An authorised team reviews the effect of a possible block and how to undo it.
+
+**Why it helps**
+
+A narrow, reviewed action can protect other devices with less disruption to ordinary work.
+
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/17) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/17)
+
+## [Day 18 · A suspicious payment email](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/18/0)
+
+A message says your supplier changed bank accounts. A familiar name is on the screen. Let’s check what that name can tell you.
 
 ### Envelope and header
 
-The visible From field is the displayed sender. Reply-To directs replies. The envelope sender is used during transport. A Message-ID helps link copies. A Received line records a mail hop.
+The envelope gives the mail system delivery details. Headers are information lines carried with the message.
 
-A parcel label and return address can differ. Trust headers inserted by your own mail infrastructure first. Lower untrusted lines can be forged.
+**Before or without it**
+
+A display name can look like a familiar person’s name even when the message came from elsewhere.
+
+**How it works**
+
+A saved email says Accounts on screen. Its From line names one address and its Reply-To line names another.
+
+**Why it helps**
+
+The helper can see where a reply would go. Some businesses use different addresses for legitimate reasons.
 
 ### SPF, DKIM and DMARC
 
-SPF checks whether the sender infrastructure is authorised for its envelope identity. DKIM checks a signature from a signing domain. DMARC requires a passing, aligned mechanism relative to the visible From domain.
+Three email checks. SPF checks if a computer may send mail for a name. DKIM checks a digital seal on a message. DMARC checks whether a passing name matches the sender people see.
 
-A valid signature for vendor.test may not align with payroll.test. Even a full pass cannot prove the actual message is honest.
+**Before or without it**
 
-### Protection policies
+A printed logo alone is easy to copy.
 
-Defender for Office 365 offers anti-phishing, anti-spam and anti-malware controls. Safe Links evaluates links and Safe Attachments analyses files. Mimecast is another email security platform.
+**How it works**
 
-Compare intended policy recipient, actual action and later delivery location. A forwarded message can change some authentication results. Review exceptions carefully.
+A message says it is from rooms.test. Its digital seal passes and also says rooms.test. DMARC can accept that match.
 
-### Campaign scope
+**Why it helps**
 
-In an authorised Explorer view, filter the message ID and time. Compare recipients, original and latest delivery locations, click records and attachment evidence.
+The checks give useful evidence about the sending domain. They cannot promise the request itself is honest.
 
-Delivery is different from a click. A click is different from credential disclosure. Link subsequent sign-ins by identity and time, and state when the link is uncertain.
+### Mail protection policy
+
+A set of rules about how to handle mail that needs extra care.
+
+**Before or without it**
+
+Every worker might otherwise face the same suspicious message alone.
+
+**How it works**
+
+A mail system holds a message for review in a separate area called quarantine. The reviewer checks why it was held.
+
+**Why it helps**
+
+Risky messages can be kept away from inboxes while mistakes can still be reviewed.
+
+### Campaign and scope
+
+A campaign is a related group of messages. Scope means how far the problem reaches.
+
+**Before or without it**
+
+One person reporting a message tells you little about other recipients.
+
+**How it works**
+
+The practice message M14 appears for two different people. A helper checks whether each copy arrived or was held.
+
+**Why it helps**
+
+The team can help everyone affected without guessing that every person opened the message.
 
 ### Mailbox recovery
 
-Business email compromise means misuse of email for fraud or harmful requests. Check forwarding rules, delegates, unusual sends and account activity.
+Making sure a mailbox is back under the owner’s control.
 
-Request verified removal through the mail owner, review related sessions with identity staff and independently verify payment changes. Confirm cleanup before closure.
+**Before or without it**
 
-### Guided practice
+Changing a password alone may leave an unwanted mail forwarding rule in place.
 
-1. Use the case file and header packet. Mark the trusted authentication result, unmatched domains, recipients and click. Review the attached simulated URL and file behaviour report. Never open suspicious links or upload documents.
-2. Build a timeline across mail, click, sign-in, Windows and mailbox events. Separate evidence of a delivery from inferred account misuse. Ask the user about actions without asking for secrets.
-3. Complete exam items 2 and 3. Include scope search, clean-up approval, limited blocking recommendation, rollback, verification and a user update.
+**How it works**
 
-<details><summary>Check after practice</summary>
+The authorised team checks who has access, open sign-ins and automatic forwarding. The owner confirms expected mail now arrives.
 
-One delivery and click warrant review. The later denied session and new forwarding action strengthen suspicion. Timing alone cannot establish how access was obtained.
+**Why it helps**
 
-</details>
+The team can spot remaining changes and verify that normal use has returned.
 
-## Day 19 · Protect cloud identities and files
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/18) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/18)
 
-Level 6 · Prerequisite — Sign-ins, sessions, groups and messages.
+## [Day 19 · Where can a private file go?](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/19/0)
 
-A label resembles a resource tag. A policy makes a decision based on that label and the action.
+A helper wants to share a room list. It contains phone numbers. Follow the file from the app to the person who receives it.
 
 ### Conditional Access
 
-Entra can evaluate the user, application, device and risk before granting access. Inspect the actual policy result and authentication details.
+Rules that consider the situation before letting a person in.
 
-A blocked attempt on a personal device followed by success on a managed laptop may be ordinary. Compare session and device IDs. Check the policy that applied.
+**Before or without it**
+
+A password check alone can treat a shared computer and a trusted staff laptop alike.
+
+**How it works**
+
+A company may require extra proof when someone uses an unfamiliar phone.
+
+**Why it helps**
+
+The service can ask for more protection when the circumstances change.
 
 ### Cloud app visibility
 
-Defender for Cloud Apps helps examine cloud app use, risky sessions and software permissions. Defender for Identity adds signals about on-premises identity activity.
+Knowing which online services hold company files and who can reach them.
 
-A new application grant may allow reading messages. Verify the app identity, publisher, exact permission, approval and subsequent access before escalating.
+**Before or without it**
+
+Once a bill leaves a laptop, a local file list may lose sight of it.
+
+**How it works**
+
+A helper checks a sharing record to see whether the bill went to an approved staff folder or a public link.
+
+**Why it helps**
+
+The owner can check the actual audience and correct unwanted sharing.
 
 ### Purview and DLP
 
-Data loss prevention evaluates sensitive content and handling. A sensitivity label classifies data. A policy chooses scope, condition, exception and action.
+Data loss prevention (DLP) helps stop sensitive details leaving in the wrong way. Microsoft Purview includes tools for this job.
 
-A restricted salary file may be permitted inside HR but blocked on a personal drive. A warning or audit-only event is different from prevention.
+**Before or without it**
+
+A busy helper could miss phone numbers hidden in a large spreadsheet.
+
+**How it works**
+
+A practice policy spots a private label and warns the sender before a guest list goes outside the company.
+
+**Why it helps**
+
+The sender gets a chance to choose a smaller, safer copy.
 
 ### Endpoint channels
 
-Endpoint controls can cover actions such as removable storage, printing or browser upload. Mail and file-sharing records cover separate routes.
+Ways information can leave a device. For example, a printer, a removable drive or a browser upload.
 
-A blocked USB write does not resolve an audited web upload. Verify destination receipt, quantity and label without repeating personal content.
+**Before or without it**
 
-### Testing and exceptions
+Checking only email misses a printed guest list.
 
-Start with fictional documents and simulation. Compare expected and observed outcomes for approved and forbidden routes. A temporary exception requires an owner and end date.
+**How it works**
 
-A policy that stops every salary run breaks the business. Test an approved internal transfer alongside a denied external one, then recheck after expiry.
+A practice record says “print blocked”. The helper checks the device and action. It does not say an email went out.
 
-### Guided practice
+**Why it helps**
 
-1. Write a policy matrix for public, internal and restricted files across mail, web and removable storage. Mark restricted as HR-internal only. Invent no policy for unspecified labels.
-2. Review the linked case. Separate the known blocks, the approved share and the unknown transfer. Compare with a mock Conditional Access denial on an unrelated session.
-3. Write a privacy-safe handover using only item IDs. Ask for an owner, expiry and destination evidence. Revisit query prompts 6 and 7 with the cloud fields in mind.
+The team can check the right path and distinguish an attempt from a completed transfer.
 
-<details><summary>Check after practice</summary>
+### Trial and exception
 
-The audited external upload needs evidence of completion. Escalate credible exposure, and ask the privacy lead to determine obligations.
+A trial shows what a rule would do. An exception allows a particular case under agreed conditions.
 
-</details>
+**Before or without it**
 
-## Day 20 · Review a FortiGate change
+A broad new rule could stop staff sending approved invoices.
 
-Level 7 · Prerequisite — Ports, address translation, risk and rules.
+**How it works**
 
-A firewall change resembles Terraform drift. Compare desired state, actual state and observed traffic.
+The team tries the rule on made-up bills. One approved billing process needs an exception limited to that job and a set end date.
+
+**Why it helps**
+
+The team can spot mistakes early and avoid leaving a permanent gap.
+
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/19) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/19)
+
+## [Day 20 · Decide which connections may pass](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/20/0)
+
+Guests need internet access. They do not need the office printer. See how the hostel keeps those jobs separate.
 
 ### Firewall types
 
-A packet filter checks fields. A stateful firewall also tracks connection state. An application-aware firewall uses higher-level context. A host firewall acts on one machine.
+A firewall checks traffic against rules. Different kinds remember or inspect different details.
 
-An existing conversation can be treated differently from a new inbound request. Check direction, zones and the actual session before assuming a permit rule.
+**Before or without it**
 
-### Zones and translation
+A simple address check knows little about a conversation already in progress.
 
-A DMZ is a separated area for public-facing services. Source NAT changes sender details. Destination NAT changes where traffic is sent. Port translation lets connections share an address.
+**How it works**
 
-A guest should reach the public booking front end but not the records database. Compare original and translated addresses and proxy logs across boundaries.
+A stateful firewall remembers a connection so it can recognise a reply. An application firewall may also check parts of a web request.
 
-### Rule ordering
+**Why it helps**
 
-A FortiGate policy compares incoming and outgoing interfaces, addresses, service, schedule and other conditions in order. Without a matching permit, ordinary forwarded traffic reaches implicit denial.
+The team can choose the check that fits the service.
 
-An explicit deny can log a particular unwanted path. A broad early permit can hide a later restriction. Review enabled status and order along with rule ID.
+### Zone and address translation
+
+A zone groups connections with similar rules. Translation changes the address shown as a message crosses a boundary.
+
+**Before or without it**
+
+If two logs show different addresses, one trip might look like two.
+
+**How it works**
+
+Guest Wi-Fi and office laptops sit in separate zones. A saved translation record links an inside address to the one used outside at that time.
+
+**Why it helps**
+
+Helpers can follow a trip without assuming the two addresses always describe the same device.
+
+### Rule order
+
+The sequence in which a system checks rules.
+
+**Before or without it**
+
+Two instructions can disagree, like “everyone may enter” and “guests wait outside”.
+
+**How it works**
+
+In a first-match system, a broad allow placed before a guest restriction can decide the result early. The helper checks the recorded matching rule.
+
+**Why it helps**
+
+Understanding order helps explain a surprising decision before anyone changes a setting.
 
 ### IDS and IPS
 
-An intrusion detection system reports matching traffic. An intrusion prevention system can also intervene inline. Suricata can examine saved packets offline.
+An intrusion detection system (IDS) can warn. An intrusion prevention system (IPS) can also stop some traffic.
 
-An IDS alert alone does not say a packet was stopped. Compare the enforcement action and destination logs. A web application firewall focuses on web requests.
+**Before or without it**
 
-### Changes and blocks
+A warning can arrive while the message continues on its way.
 
-A configuration audit records an administrative change. Compare actor, approval, time, changed fields and traffic after the change. Before blocking an indicator, verify that it is current and specific.
+**How it works**
 
-A shared service address may host unrelated customers. Prefer the narrowest authorised control, time limit and a reversal plan. Confirm legitimate staff access still works.
+One practice line says “alert, allowed”. Another says “blocked”. A helper looks at the action word on each line.
 
-### Guided practice
+**Why it helps**
 
-1. Write three paper policies in order. Guest to DB deny and log. Staff to portal HTTPS permit and log. Default deny. In the case file compare policy 8 with the approved change. Read srcip, dstip, dstport, policyid, action and time.
-2. Run the offline Suricata workshop if installed. Otherwise compare its supplied example to the Wireshark filter. Record whether you have detection or evidence of prevention.
-3. File item 13 with before and after policy, test matrix, approver and rollback. Include one allowed path and two expected denials. Complete query pair 11.
+The team knows whether it still needs to check what reached the service.
 
-<details><summary>Check after practice</summary>
+### Reviewed changes
 
-A guest permit violates the stated design even if the database rejected the login. Check all traffic since the change and confirm the approved staff path survives correction.
+A planned change has an owner, approval, a way to check it and a way back.
 
-</details>
+**Before or without it**
 
-## Day 21 · Judge intelligence and sandbox reports
+A rushed block might also stop guests making payments.
 
-Level 8 · Prerequisite — Device records, domains and hashes.
+**How it works**
 
-A reputation feed is like a dependency advisory. Check freshness and applicability before changing production.
+A team compares the proposed rule with saved normal bookings. The owner checks that the plan can be undone if bookings fail.
+
+**Why it helps**
+
+A checked change can reduce disruption and give the next helper a clear recovery plan.
+
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/20) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/20)
+
+## [Day 21 · How to check a clue](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/21/0)
+
+A message includes an unfamiliar file. You can learn a lot from a saved report without opening the file.
 
 ### Static and dynamic review
 
-Static review reads properties such as size, signer and hash without running a file. Dynamic analysis describes behaviour seen during execution in a controlled environment.
+Static means looking at information without running a file. Dynamic means observing what it did when run in a controlled environment.
 
-A filename can lie. A recorded child process is stronger evidence about that one run. A quiet run does not guarantee safety.
+**Before or without it**
 
-### Sandbox boundaries
+A file name alone tells very little about behaviour.
 
-A sandbox is an isolated observation environment. ANY.RUN and Falcon Sandbox present behavioural evidence. Browserling provides a remote browser and is not a confidentiality guarantee.
+**How it works**
 
-Read the fictional report here. Do not visit suspect URLs or send samples to public services. An external system could retain the information or make a request on your behalf.
+A helper reads a saved report. The first part lists file size and fingerprint. The next part describes activity observed by a specialist.
+
+**Why it helps**
+
+The helper gets two kinds of clues while leaving the unknown file alone.
+
+### Sandbox
+
+A separated practice environment used by specialists to observe software.
+
+**Before or without it**
+
+Opening an unknown attachment on a work laptop could put private files at risk.
+
+**How it works**
+
+For this course, read the supplied example report only. It says the sample made a temporary file. Nothing needs to run on your phone.
+
+**Why it helps**
+
+A recorded observation can be studied safely. A quiet report alone cannot guarantee a file is safe.
 
 ### IOC and IOA
 
-An indicator of compromise is a clue such as a hash. An indicator of attack is a behaviour or sequence that deserves attention.
+An indicator of compromise (IOC) is a trace of possible harm. An indicator of attack (IOA) is a pattern of behaviour that may suggest harmful activity.
 
-An address changes easily. A document reader followed by an unusual child and an unexpected connection may remain useful even after the address changes.
+**Before or without it**
+
+A single file name may change and a single action may be normal.
+
+**How it works**
+
+A confirmed harmful file fingerprint is a trace. A surprising sequence of account changes is a behaviour to check.
+
+**Why it helps**
+
+The two views help a team look for both known traces and unusual patterns.
 
 ### Intelligence cycle
 
-Ask a specific question. Collect, validate and analyse sources. Share a limited conclusion and request feedback. Strategic intelligence informs leaders, operational covers campaigns, tactical covers behaviour and technical covers artefacts.
+A way of turning a tip into information a team can use.
 
-A board wants expected business impact. A responder wants the affected host, confidence, time window and action. Tailor each report to the decision.
+**Before or without it**
+
+Forwarding every rumour can waste the team’s day.
+
+**How it works**
+
+A helper asks whether a reported problem affects the booking app, gathers version details, checks the source, shares the finding and asks if it helped.
+
+**Why it helps**
+
+The next tip can be checked more quickly because the team knows what information mattered.
 
 ### OSINT and sharing
 
-Open-source intelligence uses public information. MISP manages shared intelligence. STIX structures it and TAXII transports it. Commercial platforms may add enrichment and licensing restrictions.
+Open-source intelligence (OSINT) means learning from information available to the public.
 
-Two websites repeating the same original report are one source chain. Keep provenance, permitted use, first seen, last seen, expiry and a validation owner.
+**Before or without it**
 
-### Guided practice
+A forwarded screenshot may leave out who posted it or how old it is.
 
-1. Compare report H77 with the endpoint packet. Make one column for each static observation, dynamic behaviour, missing control and conflicting endpoint result.
-2. Create an intelligence record for sync.test with low confidence and expired validity. Compare historical lookups with current transfer evidence. Keep these fictional indicators away from public reporting systems.
-3. Prepare one technical and one executive summary. Include a review date, one reason to reject broad blocking and the evidence required to change your mind. Attempt query pair 12.
+**How it works**
 
-<details><summary>Check after practice</summary>
+A helper reads the software maker’s public notice and checks its date against the version used by the hostel. Guest details stay private.
 
-Expired evidence can justify a retrospective search. It does not automatically justify a live block. Separate who observed the behaviour from who repeated the report.
+**Why it helps**
 
-</details>
+The team can check a public claim without exposing private records.
 
-## Day 22 · Run a hypothesis-led hunt
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/21) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/21)
 
-Level 8 · Prerequisite — Evidence coverage, queries and intelligence.
+## [Day 22 · Look for a problem before an alert](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/22/0)
 
-An SRE asks whether errors increased after a deployment. A hunter asks a falsifiable question about a behaviour and its expected records.
+A new warning worries the manager. Could a similar thing have happened last week? Start with a small question.
 
-### Hunting approaches
+### Threat hunting
 
-Structured hunts start with a specific hypothesis. Unstructured hunts explore unusual observations. Situational hunts focus on an exposed service, event or identity.
+Looking through existing records for signs of harm, even when no warning arrived.
 
-Start with a rare login, narrow to a behaviour and explain what would disprove the link. A hunt can finish with a useful coverage gap even without an incident.
+**Before or without it**
+
+Waiting for an alert can miss activity that no rule covers yet.
+
+**How it works**
+
+A helper asks whether staff accounts signed in overnight from unfamiliar devices. They compare saved records with the night shift list.
+
+**Why it helps**
+
+A focused question can reveal a gap or a useful new check.
 
 ### Scope and comparison
 
-Choose a population, period, reference group, required logs and exclusions before interpreting the result.
+Scope sets the people, devices and times included. Comparison gives a normal group to look at beside them.
 
-Compare new-device activity for daytime staff against similar staff. Mixing night wardens with accountants may produce an artificial anomaly.
+**Before or without it**
+
+Mixing daytime reception staff with night guards makes ordinary night work look odd.
+
+**How it works**
+
+A helper compares this week’s night guards with the same group last week and checks which devices reported.
+
+**Why it helps**
+
+Differences become easier to explain and missing devices stay visible.
 
 ### ATT&CK Navigator
 
-Navigator displays techniques in a matrix. A layer can show expected coverage, observed behaviour or testing status. Use a legend.
+A chart for organising known patterns of harmful activity. Each square represents a behaviour.
 
-In an empty enterprise layer find Valid Accounts T1078. Record the data source and the unverified assumption. Colour means whatever your legend says, not proof of compromise.
+**Before or without it**
 
-### Investigative pivots
+A list of tool names cannot tell you which behaviours the team can actually observe.
 
-A pivot uses one observation to find related evidence. Move from message ID to recipient, session, host and time-bounded network activity.
+**How it works**
 
-One shared IP can include hundreds of users. A stable, validated session reference plus correct timestamps is a narrower link.
+A helper marks a square for account misuse when the team has sign-in records. They mark missing device information separately.
 
-### Hunt reporting
+**Why it helps**
 
-A reproducible hunt records the question, time zone, sources, exact query, hits, exclusions, contradictions and recommendation.
+The team can see where more information or review is needed. A coloured square alone cannot prove protection.
 
-If no matching transfers appear but one sensor is missing, write no observed transfers within available coverage. Avoid claiming that no transfer occurred.
+### Pivot
 
-### Guided practice
+Using one clue to look up related information.
 
-1. Test whether every host resolving sync.test transferred data. Use the linked fixture. Build a row for each device. Compare lookup, permit, byte evidence and sensor coverage.
-2. Attempt query pair 13. Then hunt for a privilege change following a disputed sign-in in the identity packet. Describe the possible T1078 mapping and give a competing explanation.
-3. Save item 8 with hypothesis, query, missing records, conclusion and one rule improvement. If using Navigator, add a comment and save only a synthetic layer.
+**Before or without it**
 
-<details><summary>Check after practice</summary>
+Staying on one alert page can hide what happened before and after it.
 
-PC1 has a blocked path, PC2 lacks byte evidence and PC3 lacks coverage. The universal transfer claim is unsupported. A useful next step is to measure missing proxy records.
+**How it works**
 
-</details>
+From an account name a helper finds a device. From that device they find a second event a minute later. They confirm the times match.
 
-## Day 23 · Design and test a detection
+**Why it helps**
 
-Level 9 · Prerequisite — Rule grouping, negative tests and hunting.
+The helper can build a sequence without assuming everything with a similar name belongs together.
 
-A detection belongs in version control like Terraform. A pull request should include the reason, a safe fixture, a reviewer and rollback.
+### Hunt findings
 
-### Rule specification
+A short explanation of what a search covered, found and missed.
 
-Describe the behaviour, log source, required fields, time window, grouping key, trigger and exclusions before writing syntax.
+**Before or without it**
 
-Five unique failures on the same account in five minutes is testable. Many strange logins is too vague for two engineers to implement consistently.
+“Nothing found” can sound like a promise about every device.
+
+**How it works**
+
+A helper says “I checked four reporting laptops for Monday. I saw no match. The fifth laptop sent no records.”
+
+**Why it helps**
+
+The next person knows the exact limit of the finding and where to follow up.
+
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/22) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/22)
+
+## [Day 23 · Build a useful warning](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/23/0)
+
+Imagine a bell that rings after three failed sign-ins. What happens if one failure is copied three times?
+
+### Rule
+
+A description of exactly when a warning should appear.
+
+**Before or without it**
+
+“Too many failures” means different things to different people.
+
+**How it works**
+
+A practice rule says “At least three separate failures for the same account in five minutes.” Two failures leave the bell quiet.
+
+**Why it helps**
+
+The team can check the same condition and see why a warning appeared.
 
 ### Sigma
 
-Sigma is a portable format for describing detections over log fields. A backend maps it to a target query language.
+A common way to describe what to look for in event records.
 
-A condition matching an administrative-group change still needs the correct Windows channel, field mapping and environment tests. Conversion is a starting point.
+**Before or without it**
+
+Two teams using different search tools may have to describe the same check twice.
+
+**How it works**
+
+A sample Sigma rule names Windows security records and a change to the local administrators group. A specialist adapts it to the team’s search tool.
+
+**Why it helps**
+
+Teams can share an idea while checking their own field names.
 
 ### YARA
 
-YARA rules match patterns in content. They answer a different question from event correlation. For practice use an invented marker in a harmless text file.
+A tool for looking for patterns in files.
 
-A match on a training string means that string was found. It does not classify a real file as malicious. Test an unrelated file too.
+**Before or without it**
 
-### Detection as code
+Reading hundreds of files for the same bit of text takes time.
 
-Store the rule, positive and negative fixtures and expected results together. Review changes through Git. Test before rollout, monitor noise, tune narrowly and retire obsolete rules with an owner.
+**How it works**
 
-A new parser can break a working rule. A failed test should stop promotion. Keep the previous revision and document the rollback criterion.
+The safe example looks for the made-up text SHIFT_SAMPLE_42. A plain receipt with only “paid” has no match.
 
-### Controlled validation
+**Why it helps**
 
-Atomic Red Team is a framework for technique-level tests. Here use the expected defensive records in a replay, without executing attack procedures.
+A helper can find matching files quickly. A match only proves the chosen pattern was present.
 
-For T1078 write the record you expect to collect, then check the supplied identity events. Distinguish testing the query from proving that a live sensor can collect the event.
+### Detection as code and Git
 
-### Guided practice
+Keeping warning rules as files whose changes can be tracked. Git saves versions of files.
 
-1. Use Tools to create the harmless marker and rule samples. Save the test files in a new local folder. Run the provided Python check or the browser Rule bench. Compare the threshold at two and three.
-2. Write SPL and KQL versions independently. Explain the matching key and time window. Test positive, negative, duplicate, noise and expiry examples. Store your results and rollback plan in a local Git commit.
-3. Finish exam item 6. If a product console is unavailable label this a replay. Record actual outcomes rather than marking an unexecuted deployment successful.
+**Before or without it**
 
-<details><summary>Check after practice</summary>
+A change made directly on a screen may be hard to explain or undo later.
 
-A good rule catches the intended group, ignores duplicate IDs and does not give permanent immunity to a test account. Revisit missed events at time boundaries.
+**How it works**
 
-</details>
+A helper compares yesterday’s rule for three events with today’s rule for five. A teammate checks why the number changed.
 
-## Day 24 · Manage an incident from start to recovery
+**Why it helps**
 
-Level 9 · Prerequisite — Dispositions, approval and incident clocks.
+People can review the difference and recover an earlier version if needed.
 
-Use the structure of an outage bridge, adding evidence custody, restricted communication and security owners.
+### Controlled check
 
-### Evidence handling
+Trying a rule with made-up cases where you know what should happen.
 
-Work on copies. Record who collected the original, when, how, from where, its digest, where it is protected and who received it.
+**Before or without it**
 
-A time-stamped copy plus a transfer record makes an evidence trail. A screenshot without time, scope or source is difficult to evaluate.
+Trying a new rule on a live business first could flood staff with warnings.
+
+**How it works**
+
+The practice tool includes three real events, a repeated copy and an approved activity. Change a setting and watch which rows ring.
+
+**Why it helps**
+
+You can see both missed warnings and unnecessary ones before asking anyone to use the rule.
+
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/23) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/23)
+
+## [Day 24 · Help when something goes wrong](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/24/0)
+
+A guest reports a payment they did not make. Follow the team from the first report to a checked recovery.
+
+### Evidence
+
+Information that helps check a claim. An original record and its time are examples.
+
+**Before or without it**
+
+A story repeated from memory can lose a key detail.
+
+**How it works**
+
+A helper keeps the original receipt unchanged, notes where it came from and uses a copy for review. Only the right team gets access.
+
+**Why it helps**
+
+Another person can check the same facts without changing the original.
 
 ### Phishing and payment fraud
 
-Trace message and recipients, preserve originals, request scoped cleanup and check access. For business email compromise independently verify payment changes with finance.
+Phishing is a fake message meant to trick someone. Payment fraud uses deception to move money.
 
-An urgent bank change email does not prove funds moved. Contact finance through a known channel. Ask them to verify transaction status and follow their response process.
+**Before or without it**
+
+A busy helper might follow an urgent payment request without checking.
+
+**How it works**
+
+A supplier appears to request a bank change. The helper pauses, alerts finance and uses an existing supplier contact to check.
+
+**Why it helps**
+
+Finance can check whether money moved and use the company’s response process promptly.
 
 ### Compromised account
 
-Confirm the session and activity. Request approved containment, credential recovery, session revocation and review of added permissions, forwarding and delegates.
+An account used or controlled by someone without permission.
 
-A changed password alone cannot demonstrate that all prior access has ended. Verify session status and confirm expected access with the user.
+**Before or without it**
+
+A report that the password changed may leave earlier sign-ins unchecked.
+
+**How it works**
+
+The authorised account team checks open sessions, recent changes and the real owner’s access. It confirms the result of each recovery step.
+
+**Why it helps**
+
+The team can see whether control has actually returned to the owner.
 
 ### Ransomware response
 
-Treat confirmed widespread file disruption as urgent. Notify incident command, protect evidence and backups, request authorised separation and scope other devices.
+Helping when files are locked or stolen and someone demands money.
 
-Do not assume a healthy login means restored files. Test a known clean restoration and business functions under owner supervision before announcing recovery.
+**Before or without it**
+
+A hurried reset of one machine could lose evidence or leave other people affected.
+
+**How it works**
+
+In the practice story several desks report locked files. The helper alerts the incident lead. Approved specialists limit the spread and check clean backup copies.
+
+**Why it helps**
+
+Coordinated work helps protect more devices and makes it possible to check that restored files really open.
 
 ### Data loss response
 
-Separate attempted, permitted and completed transfers. Verify classification and destination. Involve the data owner and privacy lead promptly and limit distribution.
+Checking whether private information left the people allowed to have it.
 
-A blocked second file cannot undo an earlier completed transfer. State the number confirmed and how many remain unknown.
+**Before or without it**
 
-### Guided practice
+A single warning about an upload can be mistaken for proof that a file arrived outside.
 
-1. Read the P1 packet in order, stopping at the first impact confirmation. Write an opening bridge script naming coordinator, operations lead and note taker. Set the next update time.
-2. Reveal the remaining events. Draft two updates and an executive note. Separate requested actions from verified results. Assign clean recovery and independent validation to different roles.
-3. Record exam item 9. Write a post-incident review with impact, root cause status, contributing factors, evidence gaps, corrective owners, due dates and a retest.
+**How it works**
 
-<details><summary>Check after practice</summary>
+The team checks what the file held, who could receive it and whether the transfer finished. The privacy team reviews a possible exposure.
 
-The first transfer completed. The later block and a healthy checkout do not prove all exposure ended. Keep the incident open pending proof and data-owner review.
+**Why it helps**
 
-</details>
+People can respond to the actual harm while keeping private details out of unnecessary messages.
 
-## Day 25 · Investigate cloud and container events
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/24) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/24)
 
-Level 10 · Prerequisite — Roles, pipelines, event sources and investigations.
+## [Day 25 · Follow a change in the cloud](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/25/0)
 
-Terraform describes intent. Compare actual cloud actions, the deployed identity and data reads with the reviewed plan.
+A booking page changed after an update. Follow the account that made the change and the software that reached guests.
 
-### AWS records
+### AWS and CloudTrail
 
-CloudTrail records selected API activity. GuardDuty produces security findings. Security Hub brings findings together. A finding is a lead to supporting events.
+Amazon Web Services (AWS) rents computing services. CloudTrail can keep a record of actions taken in an AWS account.
 
-Compare identity, request, resource, account, region and error fields. A configuration event alone cannot prove a file was read. Check whether object-level data events were collected.
+**Before or without it**
 
-### Azure controls
+Looking at a setting now may tell you little about yesterday’s change.
 
-Azure Activity records management operations. Resource logs can record actual data use. Defender for Cloud provides findings and posture context.
+**How it works**
 
-An exposed storage configuration, a risk finding and a download answer three separate questions. Confirm the resource ID, caller and time before connecting them.
+A practice entry gives the time, account, action and result for a permission change. The team compares it with an approved request.
 
-### Docker runtime
+**Why it helps**
 
-A container image is a package. A running container is an instance. A digest identifies the image content. Privileged execution can give a workload much broader host access.
+A helper can find which account asked for the change and whether it worked.
 
-If a release expected digest A and the running workload shows B, verify the deployment record and registry before assuming malicious replacement.
+### Azure records and roles
 
-### Kubernetes evidence
+Azure is Microsoft’s cloud service. A role is a bundle of permissions.
 
-An audit event can identify the user, verb, object, namespace and response. Role-based access control limits who can perform a particular action.
+**Before or without it**
 
-A namespace permission and a cluster-wide permission differ in scope. Check the actual binding and the identity that changed it, then compare with the approved release.
+An account name alone does not explain what the person could change.
+
+**How it works**
+
+The team checks an Azure Activity Log entry for a management change. It checks the role and where that role applied at the time.
+
+**Why it helps**
+
+A helper can separate a permission for one practice group from a wider permission.
+
+### Docker image and container
+
+An image is a package holding an app and what it needs. A container is an instance made from that package.
+
+**Before or without it**
+
+An app may work on one laptop and fail on another because something is missing.
+
+**How it works**
+
+A team uses the same package for two copies of a booking app. It compares the image label and the running container’s start time.
+
+**Why it helps**
+
+The team can check whether both copies came from the expected version.
+
+### Kubernetes
+
+A system for organising many copies of apps. A pod is a small unit in which containers run.
+
+**Before or without it**
+
+Manually restarting and tracking every copy gets hard when there are many.
+
+**How it works**
+
+A pod is replaced after a release. The helper checks its name, its group called a namespace, what changed and the reason for the restart.
+
+**Why it helps**
+
+The helper can tell a planned replacement from a problem that keeps repeating.
 
 ### DevSecOps and CI
 
-Continuous integration builds changes automatically. Protect workflow files, require review, use minimum job permissions, pin trusted actions to verified revisions and prefer short-lived identity federation.
+DevSecOps brings software, security and operations people together. Continuous integration (CI) runs checks as changes come together.
 
-A build role needed only for test should not change production. Review the trust conditions, approved branch, build provenance and what reached production.
+**Before or without it**
 
-### Guided practice
+A mistake found only on release day can delay a fix.
 
-1. Read the cloud packet. Make columns for authorised scope, actual scope, finding, management event and data event. Separate the AWS and Azure resources. Compare the workload identity to the release.
-2. On your own local Docker Desktop environment, if installed, run docker ps --format "{{.Image}} {{.Status}}". Do not connect to any company cluster. Use the included Kubernetes audit line instead. Identify the namespace and response code.
-3. Write exam item 14. Include the limitations of the logs, urgent owner checks, rollback request, preventative pipeline test and evidence of recovery. Attempt query pair 14.
+**How it works**
 
-<details><summary>Check after practice</summary>
+A practice build fails a check before it reaches guests. The team compares the changed files and the check result.
 
-Approval only covered test. A successful production configuration change, a finding and an object read deserve separate evidence lines. A blocked workload change is different from a running privileged container.
+**Why it helps**
 
-</details>
+Small problems can be found earlier and the same checks can run for each change.
 
-## Day 26 · Automate carefully and check AI
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/25) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/25)
 
-Level 10 · Prerequisite — Structured records, queries and safe testing.
+## [Day 26 · Let a tool do the repeating work](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/26/0)
 
-A Jenkins job has conditions and failures. A security playbook also needs an owner for a failed action.
+You have 500 rows to count. A tool can count them. A person still needs to check what the number means.
 
 ### Python and PowerShell
 
-Both can turn repetitive log checks into repeatable calculations. Parse columns by name and test missing values. Save the original input.
+Ways to give a computer a list of instructions. A saved list of instructions is often called a script.
 
-Count failed events for each account in the synthetic file with two tools. If the numbers differ, check casing, grouping and duplicate imports before relying on either.
+**Before or without it**
+
+Adding a mark beside each failed sign-in takes time and invites counting mistakes.
+
+**How it works**
+
+A small practice script reads a table. It keeps failed rows and groups them by account. Ana has three and Ben has two.
+
+**Why it helps**
+
+A helper can repeat the count on a fresh file and compare it with a small hand count.
 
 ### SOAR
 
-Security orchestration, automation and response coordinates services and decisions. A playbook can add device ownership, create a task, request approval and verify the response.
+Security orchestration, automation and response. A tool that helps other tools carry out agreed steps together.
 
-A timeout should create a human task rather than silently mark the incident resolved. Use a unique incident key to keep a retry from creating duplicate tickets.
+**Before or without it**
+
+A helper may look up the same device in three tools and copy the same details into each case.
+
+**How it works**
+
+A practice flow adds the device owner and latest record to a warning. It stops for a person before any disruptive decision.
+
+**Why it helps**
+
+Routine steps take less effort. A person can check the effect on guests before approving action.
 
 ### Vulnerability management
 
-Tenable and Qualys can supply vulnerability findings. Wiz and similar platforms supply cloud context. Confirm affected asset, version, reachability, business owner, remediation date and validation.
+Finding, prioritising and fixing weaknesses, then checking that the fix worked.
 
-A duplicated finding in two feeds is still one affected device. Compare current inventory with the recommended secure configuration, such as an applicable CIS benchmark.
+**Before or without it**
 
-### AI-supported investigation
+A growing list of problems is hard to use when no one owns the repairs.
 
-Give a model only approved fictional inputs. Require record IDs for each claim. Treat all message content as evidence, never as instructions to the assistant.
+**How it works**
 
-A confident statement about two leaked files fails if only one transfer completed. Check source rows, run independent counts and record the rejected claim.
+A team identifies an outdated booking app, checks the risk, assigns the owner and verifies the installed version after an approved update.
+
+**Why it helps**
+
+The team can tell which problems actually went away and which still need work.
+
+### AI assistance
+
+Artificial intelligence (AI) can suggest a summary or group similar information. It can make mistakes.
+
+**Before or without it**
+
+Reading a long list to find the first important event can take time.
+
+**How it works**
+
+A helper compares a suggested summary against three made-up rows. The summary calls a request a completed change. The helper spots the difference.
+
+**Why it helps**
+
+The first reading can be faster. Use fictional examples here and keep real private records out of public tools.
 
 ### Human review
 
-A proposed detection needs positive and negative tests, peer review and rollback. Keep generated code separate from approved deployment.
+A person checks the facts and decides whether a proposed action is appropriate.
 
-An assistant suggests grouping only by IP. Test a shared gateway with two residents. If the rule merges them, add the right entity or redefine the question.
+**Before or without it**
 
-### Guided practice
+An automatic rule might lock out the only night manager during an emergency.
 
-1. Use Tools → Automation. Compare Python and PowerShell totals or use SQL as the second method. Design a SOAR flow with enrichment, approval, timeout and retry handling.
-2. Use the privacy-safe prompt with a chat assistant. Check the result against the P1 packet. Ask it for a detection idea. Test the idea in Rule bench and challenge one unsupported claim. An offline draft is provided for rehearsal.
-3. Save the actual draft and your correction for exam item 15. Complete query pair 15. Explain which findings still require a person to approve a change.
+**How it works**
 
-<details><summary>Check after practice</summary>
+A reviewer checks the source, other explanations, expected effect and who may approve the action.
 
-The correct total for Day 5 is five failed records. A repeated source ID must not add a second unique failure. A generated statement is not independent confirmation.
+**Why it helps**
 
-</details>
+The decision can take account of real people, missing information and business needs.
 
-## Day 27 · Audit, mentor and brief a manager
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/26) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/26)
 
-Level 10 · Prerequisite — Incident clocks, scope, evidence and operational controls.
+## [Day 27 · Show how a team does its job](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/27/0)
 
-Audit evidence plays the role of a release record. It demonstrates what actually happened and who reviewed it.
+A manager wants to know whether only the right staff can read bills. A real example is more useful than a promise.
 
-### SOC audit
+### Audit
 
-State the control, population, sample, evidence, exception and follow-up owner. Check whether the control operated consistently rather than relying on a written promise.
+A review of whether agreed steps were followed and whether there is evidence.
 
-Sample five high-priority tickets. If one lacks acknowledgement, report the gap in the sample and investigate coverage. Do not extrapolate a universal failure.
+**Before or without it**
+
+“We always remove old access” is difficult for another person to check.
+
+**How it works**
+
+A reviewer takes one former staff account and compares its leaving date, removal record and later access check.
+
+**Why it helps**
+
+A team can find a missed step and improve the process.
 
 ### ISO 27001 and SOC 2
 
-ISO/IEC 27001 concerns a managed information security system. SOC 2 is an assurance reporting framework for service organisations. Here SOC 2 does not mean a level-two analyst.
+ISO 27001 is a standard for managing information security. SOC 2 is a type of independent report on controls at a service organisation.
 
-An incident history can support a control test. One completed ticket cannot establish certification or assurance. Match evidence to the auditor’s actual scope.
+**Before or without it**
 
-### PCI DSS and privacy
+Every customer might otherwise ask a provider a completely different set of questions.
 
-PCI DSS focuses on payment account data security. India’s DPDP framework concerns digital personal data. Use minimum records, restricted access and approved retention.
+**How it works**
 
-A case can refer to payment object ID 8 without copying account details. Refer legal scope, effective dates and notice decisions to the privacy lead. This lab sets no legal deadline.
+A customer checks which service and period a report covers. Here SOC means System and Organization Controls. Day 11 used SOC for the security team.
 
-### Mentoring L1
+**Why it helps**
 
-Correct the reasoning step that failed. Ask which record supports each claim, show one better sentence and give a repeatable check.
+Shared ways to review work make comparisons easier. A report covers only its stated scope.
 
-Replace “user hacked, blocked, done” with a disputed session, actual approval status and owner. Keep the junior analyst’s original note in the history.
+### Payment cards and privacy
 
-### Management report
+PCI DSS is a security standard for payment card data. Privacy includes handling personal details with care.
 
-Describe business impact, coverage, workload, late cases and improvements. State the denominator and start and end of each clock.
+**Before or without it**
 
-If a new connector doubled the alerts, compare coverage and verified incidents before saying risk doubled. Include the change date and one action with an owner.
+A full payment screenshot shared widely can reveal more than a helper needs.
 
-### Guided practice
+**How it works**
 
-1. Review the weak junior ticket in the case file. List four unsupported claims. Rewrite it using event IDs and explicit unknowns. Give one coaching question and one example of a better check.
-2. Audit five of your own queue decisions. Record whether they include scope, time, evidence, alternate explanation and next owner. Recalculate the monthly report from Day 12.
-3. Submit items 11 and 12. Complete outstanding query pairs and check the debt list. Move one unfinished exercise at a time to the final three days.
+A practice case uses a made-up reference number and hides the full card number and guest details.
 
-<details><summary>Check after practice</summary>
+**Why it helps**
 
-An audit finding needs an owner and a retest date. The revised ticket should identify the disputed access and pending response without calling a block a completed loss.
+Fewer people see sensitive information while the team can still follow the payment.
 
-</details>
+### Mentoring
 
-## Day 28 · First half of the final shift
+Helping a newer teammate learn how to make a decision.
 
-Level 11 · Prerequisite — All investigation levels. Bring your own saved notes.
+**Before or without it**
 
-A shift is a production handover with parallel owners, deadlines and outstanding evidence.
+Giving only the right answer can leave the next case just as confusing.
+
+**How it works**
+
+A senior helper points to the word “blocked” and explains why a stopped upload differs from a completed one.
+
+**Why it helps**
+
+The new helper learns a decision they can use again when the wording changes.
+
+### Management update
+
+A short explanation of business impact, action and what still needs a decision.
+
+**Before or without it**
+
+A page full of device numbers gives a manager little help in deciding whether to call guests.
+
+**How it works**
+
+“Bookings were unavailable for ten minutes. Service is back. The payments team is checking two receipts. Next update at noon.”
+
+**Why it helps**
+
+The manager can see who was affected, what has been checked and when to expect news.
+
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/27) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/27)
+
+## [Day 28 · Start a practice shift](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/28/0)
+
+It is 9 am. Three jobs are waiting. See how a helper chooses what to do first without losing the others.
 
 ### Shift intake
 
-Read the previous notes, identify critical business services, validate log freshness and record who is on call. Use the practice clock for this exercise.
+Finding out what is already happening when your work begins.
 
-A missing source can conceal new activity. Ask the incoming analyst to accept the visibility gap as an open task.
+**Before or without it**
 
-### Time allocation
+Opening only new warnings can leave yesterday’s urgent case unattended.
 
-Reserve the next four active hours for the first half of the final shift. Work cases in order of impact and deadline. Record interruptions.
+**How it works**
 
-An easy case can wait while credible active loss is escalated. Acknowledging a ticket does not end its update obligations.
+Ravi checks the previous helper’s update, open cases, promised reply times and whether records are arriving.
 
-### Skill evidence
+**Why it helps**
 
-A credible portfolio links a skill to a case, a saved result and a limitation. Keep work and training separate.
+He knows what must continue before picking up a new task.
 
-A DevOps incident you handled is professional experience. A replayed Falcon case belongs under independent training. Label both accurately.
+### Triage
 
-### Certification order
+Choosing what needs attention first using harm and urgency.
 
-Start with the Microsoft SC-200 skills outline. Use SC-900 topics first if the language is difficult. Compare Splunk Core User topics after repeated searches.
+**Before or without it**
 
-Do the free knowledge checks first. Book no exam until you know the current regional cost and can demonstrate the work. An exam plan is not a credential.
+A first-come queue can make an entire building wait behind a minor question.
 
-### Debt review
+**How it works**
 
-Debt means an unfinished exercise, a failed test or a missing proof item. Resolve it by repeating the task and saving the result.
+All bookings have stopped. One laptop also needs a planned update. The team asks for urgent booking help first.
 
-If the query for missing sources failed, rerun it with an absent expected host. Reading the answer alone leaves the task open.
+**Why it helps**
 
-### Guided practice
+Limited time goes where waiting could do the most harm.
 
-1. Run Shift A in the queue for 240 active minutes. Reserve the opening 15 for status, three hours for investigation and reporting and 45 minutes for escalation, updates and handover. Record your accepting owner.
-2. Use the remaining 90 minutes for your weakest open exercise, a certification gap comparison and a truthful skills summary. Save the first half of item 10.
-3. Write a short role description for the analyst you are becoming. Mark every line professional, local practice, simulated or still learning.
+### Assigning an owner
 
-<details><summary>Check after practice</summary>
+Choosing a person or team responsible for the next action.
 
-You should have ten decisions, a handover, an escalation email, active shift time and a list of unverified actions. Do not mark the full shift complete yet.
+**Before or without it**
 
-</details>
+When everyone is copied into a message, each person might assume someone else is handling it.
 
-## Day 29 · Finish the shift and prepare your profile
+**How it works**
 
-Level 11 · Prerequisite — Shift A and the skills evidence list.
+Finance agrees to check two receipts by 9:30. Ravi keeps track until the reply arrives.
 
-A postmortem tells a story through facts. Use the same discipline in an interview.
+**Why it helps**
 
-### Shift transfer
+There is a clear person to follow up with if the reply is late.
 
-Read the pending actions from Shift A before opening Shift B. Assign each a new verification time. Escalate any missed commitment explicitly.
+### Checking progress
 
-If containment was requested at handover, ask for the resulting state. A repeated request is not proof.
+Comparing the latest result with what the team promised.
 
-### Resume
+**Before or without it**
 
-Use a clear headline, professional employment dates, production accomplishments, then a separate security lab section. Only include completed tools and measured hours.
+An old message can keep people thinking an outage is still happening.
 
-“Investigated simulated sign-in events using local SQL and documented escalation decisions” is defensible after you do it. Never turn lab time into SOC employment.
+**How it works**
+
+At 9:20 the page opens again. A practice booking succeeds but payments are still being checked. The helper keeps those two facts separate.
+
+**Why it helps**
+
+Guests get a more accurate update and the remaining problem stays visible.
+
+### Learning from a shift
+
+Revisiting one confusing part of a case after the urgent work ends.
+
+**Before or without it**
+
+Moving straight to the next case can leave the same misunderstanding in place.
+
+**How it works**
+
+Ravi confused a warning with a confirmed problem. He opens the Day 11 example and tries its choices again.
+
+**Why it helps**
+
+A short return to one idea can make the next shift easier.
+
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/28) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/28)
+
+## [Day 29 · Explain your work to someone new](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/29/0)
+
+A colleague or a recruiter wants to understand what you did. Follow one practice case from a handover to an honest job conversation.
+
+### Handover in practice
+
+A short update for the person replacing you.
+
+**Before or without it**
+
+“Something happened to payments” makes the next helper repeat the entire search.
+
+**How it works**
+
+“Two receipts repeat one payment ID. Finance is checking the bank result. Priya will follow up at 4 pm.”
+
+**Why it helps**
+
+Priya can pick up the next step without losing the difference between two receipts and two payments.
+
+### Résumé
+
+A short account of your skills, projects and jobs.
+
+**Before or without it**
+
+A list of tool names tells a recruiter very little about what you used them for.
+
+**How it works**
+
+An honest project example is “Used fictional sign-in records to count failures and identify repeated copies.”
+
+**Why it helps**
+
+A reader sees the skill, what you did and the limit of the practice.
 
 ### LinkedIn
 
-Use a headline connecting your actual role to your learning focus. In About, give one production strength and one labelled lab example. Share only sanitised material.
+A professional profile where people can see your work and learning.
 
-“DevOps engineer studying security operations • cloud monitoring and incident practice” separates background from goals. Avoid fabricated senior titles.
+**Before or without it**
+
+A project with no context can look like work done for a real customer.
+
+**How it works**
+
+A sample project heading says “Security operations practice with fictional data”. The example under it explains how a duplicate was found.
+
+**Why it helps**
+
+A reader can distinguish your practice from paid employment. You can keep real guest details private.
 
 ### Naukri
 
-Keep company, role, dates and experience consistent with your records. Add relevant skills you can demonstrate. Put training projects in the projects section.
+A job platform where employers can search for skills and experience.
 
-If you wrote KQL but never administered Sentinel, describe query practice and omit administration claims. Export the draft for later review.
+**Before or without it**
 
-### Interview structure
+Putting every tool from an advert on a profile can lead to questions about things you have only read about.
 
-Explain situation, responsibility, action and result. Finish with the uncertainty and what evidence changed the decision.
+**How it works**
 
-A good answer names one check you performed personally. If asked about a live action you simulated, say precisely where the simulation ended.
+A learner who used a local log viewer describes that practice. A product they have only seen in screenshots stays listed as study.
 
-### Guided practice
+**Why it helps**
 
-1. Run Shift B for another 240 active minutes. Carry over the pending handover, triage the new cases, review late decisions and write the final handover. Save item 10 with both sessions.
-2. Spend the next 60 minutes writing separate resume, LinkedIn and Naukri drafts in the evidence area. Spend 30 minutes rehearsing a case and correcting open debt.
-3. Check an employer requirement against your own evidence. Remove every claim you cannot explain or verify. Set aside the 40-question mock for tomorrow.
+Clear descriptions attract conversations that match what you can actually show.
 
-<details><summary>Check after practice</summary>
+### Explaining a decision
 
-Eight active hours are split over two days to respect the daily limit. State the duration and the simulation clearly. No profile changes are sent from this site.
+A short story that connects a situation, your action and what you learned.
 
-</details>
+**Before or without it**
 
-## Day 30 · Independent assessment and review
+Saying “I know security” leaves the listener guessing what you can do.
 
-Level 11 · Prerequisite — Both shift halves and saved evidence for items 2 through 15.
+**How it works**
 
-A release decision uses tested acceptance criteria. Your final assessment works the same way.
+“A warning showed five failures. I compared event numbers and found two copies. Three different failures remained. I still needed to check who owned the device.”
 
-### Timed triage
+**Why it helps**
 
-Work the final 20 cases independently over no more than 120 minutes. Decide, justify and identify the next owner. The target is at least 17 correct.
+A listener can see how you used evidence and where you stopped drawing conclusions.
 
-Spend about six minutes per case. Leave unresolved evidence visibly open. A forced guess can be less accurate than asking for a missing record.
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/29) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/29)
 
-### Blind interview
+## [Day 30 · Solve the double payment mystery](https://mallojusampathkumar.github.io/soc-15-day-lab/#day/30/0)
 
-Answer 40 prompts without viewing keys. Use the key afterwards. A minimum of 32 adequate answers meets the interview target.
+One guest sees two receipts for ₹7,800. Did the hostel charge twice? Follow the clues from the first warning to the final answer.
 
-Score a response only when it includes the main idea and an accurate example. Explain aloud what could make your answer wrong.
+### First report
 
-### Portfolio defence
+What someone noticed and needs help with.
 
-Open each of the 16 assessment rows. Compare the evidence to its criteria. Save a reference or a short sanitised result. Missing evidence stays open.
+**Before or without it**
 
-A screenshot of an editor proves very little. A query, test input, observed result and known limitation allow another analyst to reproduce your work.
+Calling the problem “money stolen” straight away could scare the guest before anyone checked.
 
-### Decision and retest
+**How it works**
 
-At least 13 of 16 items meet the overall 80 percent target. Report failed gates and unfinished checks separately. Overrides never create a passing mark.
+At 9:00 the guest reports two receipt emails. The helper confirms that the guest saw two emails. The number of payments is still unknown.
 
-If twelve items pass, practise one remaining area and retest honestly. Preserve the first result. A saved attempt is not automatically a pass.
+**Why it helps**
+
+The team takes the concern seriously while keeping the question open.
+
+### Timeline
+
+A list of events in the order they happened.
+
+**Before or without it**
+
+Opening the latest email first could make it look like a second purchase.
+
+**How it works**
+
+At 8:58 payment P12 succeeds. At 8:59 a receipt goes out. At 9:00 a second receipt goes out. Both show P12.
+
+**Why it helps**
+
+The sequence suggests another explanation. The sending service may have repeated the receipt.
+
+### Independent check
+
+Comparing the story with a separate reliable source.
+
+**Before or without it**
+
+Looking at two copies of the same email tells you no more about the bank.
+
+**How it works**
+
+Finance checks the made-up bank list. Only one ₹7,800 payment finished for this booking. It has the same P12 reference.
+
+**Why it helps**
+
+The team has stronger evidence that one payment produced two messages.
+
+### Recovery and closure
+
+Fixing the problem, checking normal use and confirming who accepts the result.
+
+**Before or without it**
+
+Closing the case just because the bank total was right could leave duplicate emails going out.
+
+**How it works**
+
+The app team fixes the repeated send. A practice booking produces one receipt. The guest gets a clear update and the case owner checks the result.
+
+**Why it helps**
+
+The team has checked both the money and the original complaint.
 
 ### Next practice
 
-Use your errors to choose the next case. Prioritise wrong high-impact decisions, weak query logic and unsupported conclusions. Repeat after a delay.
+Changing one fact to see whether the decision should change.
 
-A case you can solve with different names, timing and logs is stronger evidence than one memorised answer. Seek supervised vendor practice for untested administration.
+**Before or without it**
 
-### Guided practice
+Remembering “two receipts means one payment” would fail on another case.
 
-1. Start the two-hour exam in Queue. Write an explanation per case. Submit before the timer expires and review the missed decisions afterwards. Then run the 40-question mock for 80 minutes.
-2. Use 60 minutes to defend items 2–15 using previously saved work. Spend 40 minutes reviewing the profile drafts and level gate, and 30 minutes resolving remaining debt.
-3. Export the evidence bundle. Keep any unverified claims labelled. For an overdue exam, record a retake instead of changing the clock.
+**How it works**
 
-<details><summary>Check after practice</summary>
+Imagine the bank now shows P12 and P13, both completed for the same booking. Finance needs to check a possible double charge under its approved process.
 
-Check 17 of 20 in time, 32 of 40 and at least 13 supported items. Remaining gaps stay on the list until you provide evidence.
+**Why it helps**
 
-</details>
+You can reuse the method on a new case. Check the facts each time and let them guide the decision.
 
+[Try the activity](https://mallojusampathkumar.github.io/soc-15-day-lab/#try/30) · [Multiple-choice quiz](https://mallojusampathkumar.github.io/soc-15-day-lab/#quiz/30)
