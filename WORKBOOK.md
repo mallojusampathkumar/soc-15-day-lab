@@ -1,709 +1,1516 @@
-# The analyst workbook
+# Shift Academy · 30-day workbook
 
-Read [the shift policy](SHIFT.md) and [tool setup](TOOLS.md) first. All records are fictional. Each day starts at 09:00 UTC. The asset column may hold a user, device or service. The detail column supplies context.
+[Open the learning site](https://mallojusampathkumar.github.io/soc-15-day-lab/). Use the site for the guided ticket queue, fictional case files, rule tests, costs, gates and evidence export. All practice is defensive. The local path has no subscription requirement. Optional vendor environments may require payment. Review Tools before signing up.
 
-45 min • read and explain the terms aloud. 60 min • follow the guided steps. 45 min • run the filter and SQL, then change one condition. 60 min • do the second exercise. 60 min • write a ticket and management update. 30 min • grade and redo mistakes. Optional 30 min • oral interview. Day 15 uses its own timed plan.
+## Day 1 · What happens when I open a file?
 
-## Day 1 · Read your first network log
+Level 0 · Prerequisite — Nothing yet. Start with a computer you own.
 
-Modules 1
+A Docker image is stored material. A running container is closer to a working process.
 
-A phone asks a server for a room price. The phone is the client. Its IP address is a network address. A port is a numbered door on a device. DNS translates names to addresses. HTTPS carries encrypted web requests, usually on port 443. A firewall records which traffic it permits. An allowed connection alone cannot tell you whether a booking succeeded.
+### Computer
 
-1. Open the evidence table. Read row 1 aloud as a sentence. Identify who asked which question.
-2. Search for phone7. Follow the returned address into the firewall row. Clear your search.
-3. Find the application result. Compare the other device before deciding whether the service failed for everyone.
-4. On your own laptop open example.com in Chrome, press F12, choose Network, refresh and select the document. Record only the method and status. A cached or redirected request may differ. If offline, use the supplied app row.
+A machine that follows instructions. It receives something, works on it and gives a result.
 
-**Your case** — A guest says the booking page is down. Which layer has evidence of a problem? Count denied connections across both devices.
+Type 8000 plus 500 into Calculator. The result is 8500. Input, work and output describe the whole trip.
 
-|id|utc|asset|source|result|detail|
-|---|---|---|---|---|---|
-|1|09:00|phone7|DNS|query|rooms.test|
-|2|09:01|phone7|DNS|answer|192.0.2.8|
-|3|09:02|phone7|FW|allow|TCP-443-to-192.0.2.8|
-|4|09:03|phone8|FW|deny|TCP-443-to-192.0.2.8|
-|5|09:04|phone7|App|HTTP200|prices-returned|
-|6|09:05|phone7|App|HTTP503|booking-unavailable|
+### Operating system
 
-Use [lab.py](TOOLS.md) to check your count. Add the group totals.
+The main software that shares the machine between people and programs. Windows and Linux are examples.
 
-~~~sql
-SELECT asset,count(*) FROM events WHERE day=1 AND result='deny' GROUP BY asset
-~~~
+A hostel manager assigns rooms and keeps the keys. In the same way, the operating system manages memory, files and access.
 
-### Network detective
+### File and folder
 
-A network interface connects a device. A switch moves local frames using MAC addresses. A router moves packets between networks. ARP helps find a local IPv4 neighbour’s MAC address. DHCP can assign an address and gateway. LAN means a local network. WAN connects distant networks. IPv4 uses 32 bits and IPv6 uses 128. The 192.0.2.x examples here are reserved for documentation. Private examples include 10.0.0.7 and 192.168.1.8.
+A file is saved information with a name. A folder groups files.
 
-Open the training capture using the laptop guide. Read the three TCP flags in order. SYN asks to start, SYN plus ACK replies, ACK confirms. TCP orders bytes. UDP sends datagrams without this handshake. Compare DNS 53, HTTPS 443, SMTP 25 and FTP control 21. These are typical ports, not proof of application identity. Sketch the seven OSI layers from physical, data link, network and transport through session, presentation and application. Place a cable, MAC, IP, TCP and HTTP on the sketch.
+Save a rent receipt in a December folder. The receipt holds information. The folder helps you find it.
 
-**Interview** — If the trace ends after the handshake, what can you say about the price page?
+### Program
 
-**Submit** — Draw the path from phone to app. Explain why an HTTP 503 and a firewall deny lead to different owners.
+A set of instructions saved for a computer to follow.
 
-<details><summary>Review after submitting your ticket</summary>
+A recipe can sit in a drawer. Calculator can sit on a disk. Neither does any work until someone uses it.
 
-The name resolved and traffic passed for phone7. Rows 5 and 6 show different application outcomes. Send the booking error to the app owner and check service metrics. One denial for phone8 is a separate issue. A service-wide outage and an attack are both unproven.
+### Process
 
-Only a transport connection is demonstrated. You need an application record to confirm a price response.
+A program in action. The operating system gives each running instance a number called a process ID, or PID.
 
-</details>
+Two cooks can use one recipe. Two running copies of the same program may have different numbers. A number can later be reused, so note the time too.
 
-## Day 2 · Identity and Windows
+### User account
 
-Modules 1–2
+A named identity the system recognises. It can belong to a person or to software.
 
-Authentication asks who you are. Authorisation asks what you may do. Active Directory is a directory of users and computers. A domain controller can validate identities. Windows Security event 4625 records a failed logon, 4624 a successful one. A service account can log in without a person. MFA means more than one kind of proof.
+The warden and the cleaner have separate entries. An account name tells you which identity was used. It cannot prove who held the key.
 
-1. In Windows press Win+R, type eventvwr.msc and press Enter. Open Windows Logs then Security. Choose Filter Current Log and enter 4624,4625 in Event IDs. Use only authorised access. If empty or denied use our records.
-2. Find the target account and source machine. Separate service and human activity.
-3. Search mia and order results by time. Check which device succeeded.
-4. Write a question to the identity team that would establish whether the user recognised the device.
+### Password
 
-**Your case** — Did the machine generating repeated failures succeed? Count all 4625 records.
+A secret that helps prove control of an account. Keep each one unique and private.
 
-|id|utc|asset|source|result|detail|
-|---|---|---|---|---|---|
-|1|09:00|mia|WIN|4625|K3|
-|2|09:01|mia|WIN|4625|K3|
-|3|09:02|backup|WIN|4624|server2|
-|4|09:03|mia|WIN|4625|K3|
-|5|09:04|mia|WIN|4624|K8|
-|6|09:05|mia|MFA|approved|K8|
-|7|09:06|mia|IT|stale-profile|K3|
+A copied room key still opens the room. In other words, a valid secret can be used by the wrong person. Never put one in these exercises.
 
-Use [lab.py](TOOLS.md) to check your count. Add the group totals.
+### Guided practice
 
-~~~sql
-SELECT asset,count(*) FROM events WHERE day=2 AND result='4625' GROUP BY asset
-~~~
+1. Open Calculator on your own laptop and add a room charge of 7000 and food of 1800. Save the result in a plain text file called rent-demo.txt using Notepad or another editor.
+2. On Windows press Ctrl+Shift+Esc and choose Processes. Find Calculator. On Linux open System Monitor and search for your calculator. Observe only. On a phone use a notes app and the practice record below.
+3. Close Calculator normally. Open rent-demo.txt again. Write one thing that stopped and one thing that stayed. Phone record — 09:00 calculator opened, 09:01 file saved, 09:02 calculator closed, 09:03 file opened.
 
-### Directory review
+<details><summary>Check after practice</summary>
 
-A workgroup keeps accounts locally. A domain centralises identity. Kerberos uses tickets for access. A user account represents a person and a service account represents software. A workstation can produce several successful events for one interactive session. A logon type of 2 indicates interactive logon and 3 indicates network logon.
-
-Create a table with account, source, outcome and confidence. Count failures by machine. Compare K3 and K8. Add a fictional support update saying K8 was an approved replacement. Rewrite the priority. Then reverse the update and assume Mia denies K8. Write what changes. For suspicious ticket or NTLM activity, request domain controller evidence and account history from identity specialists.
-
-**Interview** — Why retain the original note after an update?
-
-**Submit** — Write an identity ticket. Explain why grouping only by user could mislead you.
-
-<details><summary>Review after submitting your ticket</summary>
-
-Rows 1, 2 and 4 failed on K3. Success was on K8. The profile note supports an outdated saved credential. Verify K8 with Mia through a trusted channel and ask IT to fix K3. The MFA record needs its own correlation ID before linking it to a specific session.
-
-It shows what you knew at decision time. Append the new fact, its source and your revised decision so another analyst can reproduce it.
+The calculation is 8800. The running work can stop while the saved file remains. If your calculator is suspended, record that state instead of claiming termination.
 
 </details>
 
-## Day 3 · Triage and risk
+## Day 2 · From a booking request to a log
 
-Modules 2,16
+Level 0 · Prerequisite — File, running program and account.
 
-A threat could cause harm. A vulnerability is a weakness. Risk combines likelihood and impact. Confidentiality protects secrets, integrity protects accuracy and availability keeps services usable. A true alert may describe legitimate activity. A false positive is a wrong detection. A false negative is a missed event.
+A Prometheus measurement tells you how much. A log entry tells you what was recorded at a particular time.
 
-1. List each service and its owner.
-2. Compare the maintenance ticket with the device and window.
-3. Check the health of PAY independently. Distinguish a monitoring fault from failed customer requests.
-4. Use the practice priority table. Write a first update at 09:05 UTC and calculate the next deadline.
+### Network and internet
 
-**Your case** — Three alerts arrive together. Which needs the fastest response? Count PAY errors.
+A network connects devices so they can exchange messages. The internet joins many separate networks.
 
-|id|utc|asset|source|result|detail|
-|---|---|---|---|---|---|
-|1|09:00|lab|IT|approved|restart-09:00-09:15|
-|2|09:01|lab|EDR|offline|planned-restart|
-|3|09:02|PAY|App|error|checkout|
-|4|09:03|guest|FW|deny|policy|
-|5|09:04|PAY|App|error|checkout|
-|6|09:05|PAY|Support|confirmed|all-payments-failing|
+Two phones on the hostel Wi-Fi can share a local connection even if the outside provider fails. Local access and internet access are separate questions.
 
-Use [lab.py](TOOLS.md) to check your count. Add the group totals.
+### Client and server
 
-~~~sql
-SELECT asset,count(*) FROM events WHERE day=3 AND result='error' GROUP BY asset
-~~~
+The client asks. A server is a program or machine that answers.
 
-### Defence in depth
+Your booking app asks for a room price. The booking service sends it back. The same service can become a client when it asks another service for data.
 
-A weakness is a vulnerability. An exploit takes advantage of it. A payload is the action or content delivered. An advisory severity score is only one input. A critical exposed payment component deserves different treatment from a powered-off test machine. A patch changes software. A compensating control reduces exposure while you wait.
+### Website and browser
 
-Compare a high-severity test library on an isolated image and a medium-severity payment library with confirmed service disruption. Record owner, exposure, business impact and fix verification. Explain how a web application firewall, backups and access controls address different risks. Classify password guessing as an identity concern, denial of service as availability and unauthorised file edits as integrity. Use supplied evidence only.
+A website is a collection of pages and services. A browser is the program that displays them.
 
-**Interview** — Does encryption solve unauthorised edits?
+Closing Chrome does not close the booking business. The reader stopped, while the service may still answer other people.
 
-**Submit** — Give a 30-second spoken update. What evidence would justify lowering the priority?
+### IP address
 
-<details><summary>Review after submitting your ticket</summary>
+A number used to deliver messages across a network. It identifies a network location at a point in time.
 
-PAY has two errors plus independent impact confirmation. Use P1 and page the incident lead and payments owner immediately. First update by 09:20. Cause is unknown. Track lab recovery after 09:15 and review the guest denial separately.
+Imagine a delivery to room 204. A different guest may use it tomorrow. The example address 192.0.2.8 is for documentation, not a personal identity.
 
-Encryption can protect confidentiality. Integrity also needs controls such as authenticated encryption, signatures and access checks. A plain hash by itself cannot establish authorship.
+### Domain and DNS
 
-</details>
+A domain is a readable name. The Domain Name System, or DNS, can find an address for that name.
 
-## Day 4 · Splunk and log collection
+A guest asks reception where the dining hall is. Getting directions is different from reaching the hall. A DNS answer only supplies directions.
 
-Modules 3
+### Email and cloud
 
-A SIEM brings records from many systems together. In Splunk a forwarder sends data, an indexer stores searchable events and a search head runs searches. SPL is the search language. A pipe sends one result to the next command. A quiet dashboard can mean the collector stopped.
+Email carries messages between mailboxes. Cloud services let you use computing resources managed through a provider.
 
-1. Filter FW2 and note the last heartbeat, a periodic health message.
-2. Compare FW1 during the same minutes. Check the collector queue and maintenance log.
-3. In the local query box run source=Collector then group by result.
-4. For the supplied schema read this SPL aloud and predict its output before grouping all rows by asset. In an authorised Splunk lab with the CSV imported to index training use All time and replace the day if needed.
+You can read the same booking email from two devices. The mailbox can live on a provider’s computers rather than on either phone.
 
-**Your case** — Both firewalls should send a heartbeat every two minutes. Which one needs investigation? Count all heartbeat records.
+### Log and event
 
-|id|utc|asset|source|result|detail|
-|---|---|---|---|---|---|
-|1|09:00|FW1|Sensor|heartbeat|healthy|
-|2|09:01|FW2|Sensor|heartbeat|healthy|
-|3|09:02|FW1|Sensor|heartbeat|healthy|
-|4|09:03|FW2|Collector|backlog|queue-growing|
-|5|09:04|FW1|Sensor|heartbeat|healthy|
-|6|09:05|FW2|IT|unknown|no-change-listed|
-|7|09:06|FW1|Sensor|heartbeat|healthy|
+An event is something that happened. A log is a record of it, often with a time, source and outcome. UTC is a common clock across countries.
 
-Use [lab.py](TOOLS.md) to check your count. Add the group totals.
+A guest arrives at 09:00 UTC. The gate register says 14:30 in Hyderabad. Both can describe the same moment. Add five hours and thirty minutes for India, keeping the original date and clock.
 
-~~~sql
-SELECT asset,count(*) FROM events WHERE day=4 AND result='heartbeat' GROUP BY asset
-~~~
+### Guided practice
 
-### SIEM engineering
+1. Write a four-column gate register in a note. Use time, source, action and outcome. Enter 09:00 phone7 asks for rooms.test, 09:01 directory returns 192.0.2.8, 09:02 booking service reports unavailable.
+2. Underline the first and last observations. Convert the times to India time. Do you know the person using phone7? Which event proves the service answered?
+3. Open example.com in a browser if online. On a laptop press F12, open Network and reload. Click the first document. Note the displayed address and result number only. If the tool is unavailable use the register.
 
-A universal forwarder usually transports logs. A heavy forwarder can parse or route them. An index is a logical store. In distributed installations collection, indexing and search may live on different machines. Splunk storage buckets commonly progress from hot to warm to cold and eventually frozen. Thawed data has been restored from archive.
+<details><summary>Check after practice</summary>
 
-Draw one laptop, one firewall, two forwarders, an indexer and a search head. Mark where you would check time zone, source type, parser errors and duplicate delivery. At 2 GB per day for 30 days compute raw volume. Repeat after adding a 500 MB daily source using decimal units. Distinguish this estimate from compressed storage, replicas and vendor billing. Never discard security evidence merely to meet a cost goal.
-
-**Interview** — What is the revised raw volume?
-
-**Submit** — Draw source to dashboard. Write a runbook for silent sources including a recovery test.
-
-<details><summary>Review after submitting your ticket</summary>
-
-FW2 has one heartbeat and a backlog, while FW1 has four. Treat this as reduced visibility. Check last source event versus ingestion time, forwarder health, queue and index routing. After repair verify old data catches up without duplicates.
-
-75 GB instead of 60 GB. Confirm retention requirements, compression, copies and the actual licensing model before budgeting.
+The directory answered at 14:31 India time. The service gave a separate result at 14:32. You have no person’s identity. Different pages can give different results.
 
 </details>
 
-## Day 5 · SPL and alert tuning
+## Day 3 · How messages find a device
 
-Modules 3,5
+Level 1 · Prerequisite — Client, server, network, address and log.
 
-A detection rule turns a pattern into an alert. Grouping sets the unit of analysis. A threshold is the point that triggers review. A baseline describes usual activity. Lower thresholds can create extra work. CrowdStrike Next-Gen SIEM uses different field names and query syntax, but the same grouping decision matters.
+A Kubernetes service address hides changing workloads. Similarly, an address is a route to investigate, not a person.
 
-1. Filter result=fail. Group by asset. Write the counts without viewing the key.
-2. Set a practice rule of three or more failures per account in this ten-minute window.
-3. Repeat with two. Check the support note before calling an alert malicious.
-4. Design a dashboard showing failures by account, successful events and last data time. Write your rule owner and review date.
+### IPv4 and IPv6
 
-**Your case** — How many accounts trigger at three? For the numeric check count all failed events.
+IPv4 uses 32 binary digits written as four numbers. IPv6 uses 128, often written as groups separated by colons.
 
-|id|utc|asset|source|result|detail|
-|---|---|---|---|---|---|
-|1|09:00|ana|Login|fail|D1|
-|2|09:01|ben|Login|fail|D2|
-|3|09:02|ana|Login|fail|D1|
-|4|09:03|ben|Login|fail|D2|
-|5|09:04|ana|Login|fail|D1|
-|6|09:05|ben|Login|success|D2|
-|7|09:06|ana|Helpdesk|reset-request|unverified|
-|8|09:07|cam|Login|success|D3|
+192.0.2.8 and 2001:db8::8 are documentation examples. Both act like delivery addresses even though they look different.
 
-Use [lab.py](TOOLS.md) to check your count. Add the group totals.
+### Private and public
 
-~~~sql
-SELECT asset,count(*) FROM events WHERE day=5 AND result='fail' GROUP BY asset
-~~~
+Private addresses can repeat across organisations. Publicly routable addresses must be coordinated. A public address does not guarantee access.
 
-### Detection lab
+Two hostels can each have a room 12. IPv4 private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. Record the site as well as the number.
 
-Normalisation maps different names to a common field. For example login_user and account can both become asset in a small practice table. Always retain the original values. Correlation combines multiple events. A scheduled rule runs periodically, and overlapping windows can alert twice on the same evidence.
+### Subnet
 
-Create a test sheet. Case A contains 2 failures. B contains 3. C contains 3 failures split across 2 accounts. D contains the same event ID repeated 3 times. Decide whether each should trigger after removing duplicates by source and unique event ID. Define deduplication for repeat alerts and specify who reviews changes. Translate the intended logic to a Falcon Next-Gen SIEM design using event type, identity, time and outcome. Exact fields require tenant validation.
+A group of addresses sharing a starting pattern. A slash tells you how many starting binary digits form that pattern.
 
-**Interview** — Which tests should fire at three unique failures per account?
+In 10.1.2.0/24 the first three numbers stay fixed. 10.1.2.7 and 10.1.2.90 fit. 10.1.3.7 does not. There are 256 total addresses, usually 254 usable on an ordinary IPv4 LAN.
 
-**Submit** — Provide a rule card with purpose, window, threshold, exceptions and test examples. Explain why a permanent exception is risky.
+### NIC, MAC and ARP
 
-<details><summary>Review after submitting your ticket</summary>
+A network interface, or NIC, connects a device. A MAC address labels a local interface. ARP asks which local interface has an IPv4 address.
 
-Five failures. Ana has three and Ben two. Only Ana triggers at three. Both trigger at two. An unverified reset request deserves review. Check the requester through the approved help desk process. A successful login is not proof of misuse.
+On a local floor the runner needs a door label. For an outside destination, the runner asks for the local gateway’s label. ARP is local and does not identify a remote person.
 
-Only B. If an approved reset also triggers, investigate the context before designing a narrowly scoped exception.
+### Hub, switch and router
 
-</details>
+A hub repeats signals. A switch usually sends a local frame to a learned destination. A router chooses the next network.
 
-## Day 6 · Sentinel and KQL
+A room intercom, floor desk and intercity courier solve different problems. A local area network is a LAN. A WAN connects distant sites.
 
-Modules 4,9
+### Delivery types
 
-Microsoft Sentinel is a SIEM. Kusto Query Language uses where to keep matching rows, project to select columns and summarize to calculate totals. Entra ID records cloud sign-ins. A session ID connects events more reliably than an IP shared by many people.
+Unicast goes to one destination. Multicast goes to an interested group. An IPv4 broadcast goes to everyone in a local broadcast area.
 
-1. Filter result=success and group by asset.
-2. Clear the filter. Search S7 and compare the device with S8.
-3. Use the KQL example in the guide. Explain each line. In the browser use the equivalent local filter.
-4. Ask the identity owner for session, device registration, MFA detail and user confirmation. Record what would change the severity.
+A single rent receipt, a message to the kitchen group and a floor announcement have different audiences. Audience size is the distinction.
 
-**Your case** — Which session deserves priority? Count successful sign-ins.
+### DHCP
 
-|id|utc|asset|source|result|detail|
-|---|---|---|---|---|---|
-|1|09:00|lee|Entra|success|S8-managed|
-|2|09:01|lee|Entra|fail|S7-new|
-|3|09:02|sam|Entra|success|S4-managed|
-|4|09:03|lee|Entra|success|S7-new|
-|5|09:04|lee|Audit|role-added|S7-Owner|
-|6|09:05|lee|IT|unverified|no-change-record|
+Dynamic Host Configuration Protocol can lease an address and supply a gateway and DNS settings.
 
-Use [lab.py](TOOLS.md) to check your count. Add the group totals.
+A lease says laptop A had 10.1.2.7 until noon. A later lease says laptop B had it at 13:00. Use the lease covering the event, not today’s owner.
 
-~~~sql
-SELECT asset,count(*) FROM events WHERE day=6 AND result='success' GROUP BY asset
-~~~
+### Guided practice
 
-### Cloud identity
+1. On your Windows laptop open Command Prompt and run ipconfig /all. On Linux run ip address and ip route. Read the active adapter locally. Do not publish the output. If offline use address 10.1.2.7/24 and gateway 10.1.2.1.
+2. Draw the device, switch, router and outside server. Label the local path to 10.1.2.19 and the first hop towards 10.8.0.1. Compare the first three numbers.
+3. A gate event shows 10.1.2.7 at 11:56. Compare leases A from 08:00 to noon and B from 12:05. Now move the event to 12:03.
 
-A tenant is an organisation’s identity boundary. A subscription groups Azure resources and billing. Role-based access control connects a principal, a role and a scope. Reader and Owner have different powers. A sign-in result alone does not explain subsequent permissions.
+<details><summary>Check after practice</summary>
 
-Draw a table for S7 and S8 with user, session, device, sign-in result, later activity and approval. In KQL use where to narrow time before summarising. Compare results with and without failures. Draft an analytic rule for a new-device login followed by a privileged change for the same identity. Specify a 15-minute review window and how a verified emergency change would be documented.
-
-**Interview** — What if the role was assigned to somebody else?
-
-**Submit** — Write a cloud escalation. Explain how a sign-in differs from a role change.
-
-<details><summary>Review after submitting your ticket</summary>
-
-Three successes overall. S7 connects a new device and an Owner assignment. Treat as P2 pending validation. Verify the actor, target, approval and downstream activity. A role name alone does not establish its scope.
-
-Keep the actor and target separate. Ask for the audit record showing who made the assignment, who received it and the exact scope.
+A fits 11:56. Neither record covers 12:03. Ask for missing lease history. An address without its time window is weak evidence.
 
 </details>
 
-## Day 7 · Email and phishing
+## Day 4 · Read a connection in Wireshark
 
-Modules 6,10
+Level 1 · Prerequisite — Subnet, gateway and addresses.
 
-Phishing is a deceptive message that tries to persuade a person to act. A display name can differ from the sender address. SPF checks sending authority, DKIM checks a signature and DMARC checks alignment with the visible sender domain. Passing checks does not establish trustworthy intent. Delivery, clicking and entering credentials are separate facts.
+A container can be healthy while an application request fails. Check the network path separately from the business result.
 
-1. Search M14. List recipients, delivery outcomes and clicks separately.
-2. Compare M15 even though the subject is similar.
-3. Describe which fields to collect from Defender for Office 365 Explorer if licensed. Include message ID, recipient, delivery action and URL click evidence.
-4. Draft a warning without repeating clickable links. Ask the identity team for sign-ins after the click.
+### Protocol and port
 
-**Your case** — Is there evidence of password disclosure? Count delivered messages across all IDs.
+A protocol defines message rules. A port is a number that helps deliver traffic to the intended service on a machine.
 
-|id|utc|asset|source|result|detail|
-|---|---|---|---|---|---|
-|1|09:00|ivy|Mail|delivered|M14-payroll.test|
-|2|09:01|raj|Mail|quarantined|M14-payroll.test|
-|3|09:02|ivy|Web|clicked|M14|
-|4|09:03|raj|Mail|delivered|M15-payroll-internal|
-|5|09:04|ivy|MailAuth|failed|M14-DMARC|
-|6|09:05|ivy|Entra|unknown|logs-delayed|
+The hotel address gets you to the building. Extension 443 directs your call inside. A familiar port suggests a service but does not prove it.
 
-Use [lab.py](TOOLS.md) to check your count. Add the group totals.
+### Common services
 
-~~~sql
-SELECT asset,count(*) FROM events WHERE day=7 AND result='delivered' GROUP BY asset
-~~~
+HTTP carries web messages, usually on 80. HTTPS protects web messages, usually on 443. DNS uses 53. SMTP transfers mail, commonly on 25. FTP control often uses 21.
 
-### Message review
+A 200 web result means that request succeeded. A 503 reports unavailability. Neither is a port. Port 443 can carry both results.
 
-Anti-spam filters assess unwanted mail. Anti-phishing controls examine impersonation and deception. Safe Links concerns URLs and Safe Attachments concerns file assessment. A quarantine is a containment location. A forwarded message can have altered authentication results.
+### TCP
 
-On paper compare From, Reply-To, authentication, message ID, recipients, click and subsequent identity activity. Fill missing fields with unknown. Prepare two drafts. Ask the user whether they entered information without requesting its value. Ask the mail administrator to validate original headers and search other mailboxes. Add a second affected user and revise scope without counting M15.
+A packet is a small piece of network communication. TCP offers an ordered stream. A normal start uses SYN, SYN plus ACK, then ACK.
 
-**Interview** — What single metric would you give a manager?
+Think “Can we talk?”, “Yes, can you hear me?”, “Yes.” This handshake prepares a conversation. It does not tell you what the guest said.
 
-**Submit** — Write an email case summary and explain what Safe Links and Safe Attachments would each help investigate.
+### UDP
 
-<details><summary>Review after submitting your ticket</summary>
+UDP sends individual messages without a TCP-style handshake. The application may add reliability.
 
-Two deliveries overall. M14 reached Ivy, who clicked. Raj received M15 and his M14 was quarantined. Escalate M14 for review and request a tenant-wide message search. No evidence establishes credential entry. Check delayed identity logs.
+A posted notice can arrive without a signed receipt. DNS often uses UDP, but can use TCP too. Missing TCP flags alone cannot prove failure.
 
-Report affected recipients per campaign with a time window and confidence. For M14 one observed delivery and one observed click concern the same person.
+### OSI model
 
-</details>
+Seven layers help locate a problem. From bottom up they are physical, data link, network, transport, session, presentation and application.
 
-## Day 8 · Endpoint investigation
+Cable, local frame, address, delivery, conversation, representation and user service are memory aids. A broken cable and an HTTP error start at different layers.
 
-Modules 6–7,12
+### NAT, proxy and VPN
 
-An endpoint is a laptop or server. A process is a running program. Its parent launched it. Endpoint detection and response (EDR) records behaviour and response status. A hash is a fingerprint of file contents. A sandbox report describes one controlled observation. A missing behaviour in one report cannot guarantee safety.
+NAT translates addresses or ports. A proxy makes a request on behalf of a client. A VPN protects a connection through a tunnel.
 
-1. Filter LAP4. Reconstruct the parent and child IDs.
-2. Search H77 across devices. Distinguish a file seen on disk from a launched program.
-3. Compare the synthetic sandbox verdict with endpoint evidence. Use no live samples.
-4. Prepare a Defender or Falcon review request with device, hash, times, prevention result and business owner. State who can approve isolation and confirm completion.
+Many hostel rooms can share one outside address. A front desk can relay a request. A private corridor can protect the route. Check translation, proxy or tunnel records before attributing traffic.
 
-**Your case** — Which device shows execution? Count devices with a file-seen event.
+### Firewall and packet viewer
 
-|id|utc|asset|source|result|detail|
-|---|---|---|---|---|---|
-|1|09:00|LAP4|EDR|file-seen|H77|
-|2|09:01|LAP5|EDR|file-seen|H77|
-|3|09:02|LAP4|EDR|started|viewer-P10|
-|4|09:03|LAP4|EDR|started|H77-P11-parentP10|
-|5|09:04|LAP5|EDR|blocked|H77-before-start|
-|6|09:05|H77|Sandbox|suspicious|simulated-report|
-|7|09:06|LAP4|EDR|pending|isolation-request|
+A firewall allows or denies connections by policy. Wireshark displays recorded packets, including headers that describe addresses, ports and control flags.
 
-Use [lab.py](TOOLS.md) to check your count. Add the group totals.
+A guard may allow the guest inside yet the office can be closed. An allowed packet is not a completed payment.
 
-~~~sql
-SELECT asset,count(*) FROM events WHERE day=8 AND result='file-seen' GROUP BY asset
-~~~
+### Guided practice
 
-### Endpoint evidence
+1. Use Tools to download the three-packet practice capture. Install Wireshark from its official page if desired. Choose File → Open, select lesson-handshake.pcap. No live capture is needed. In the browser alternative use the three packets shown under Tools.
+2. Expand Internet Protocol and TCP in each row. Read source, destination, sequence number, acknowledgement number and flags. Try tcp.port == 443 then tcp.flags.syn == 1 and finally tcp.port == 80. Clear between tests.
+3. Compare the result with the Day 4 case. Which system knows whether the payment completed? Sketch the path and write two separate questions for network and application owners.
 
-Antivirus focuses on detecting and preventing malicious software. EDR provides endpoint activity and response context. XDR combines signals across several domains. A sandbox such as ANY.RUN or Falcon Sandbox offers observations under particular conditions. Use the mock report, never submit private files or open suspicious links.
+<details><summary>Check after practice</summary>
 
-Make a mock report for H77 with unknown publisher, one observed launch, unknown network effect and suspicious verdict. Compare it to the endpoint timeline. Record file location and signer as unknown. List the evidence a responder should preserve before changing a device. Compare isolation impact on a spare laptop and a payment server. Document a rollback and reconnection approver.
-
-**Interview** — If the sandbox says clean but the endpoint shows suspicious activity, what wins?
-
-**Submit** — Draw the process tree. Explain why a file match, a sandbox label and a completed response are different.
-
-<details><summary>Review after submitting your ticket</summary>
-
-Two devices saw the file. Row 4 supports execution on LAP4. LAP5 shows prevention. Escalate LAP4 to L2 and track the pending action. Verify sensor health and related activity on both. No isolation success is recorded.
-
-Keep both observations. Compare timestamps, file hashes and coverage. Escalate unresolved endpoint activity and avoid treating a verdict as proof.
+Expect 3, 2 and 0 packets. The second packet reverses direction. The capture has no payment content. Request the application result tied to a request identifier.
 
 </details>
 
-## Day 9 · Data loss and Purview
+## Day 5 · Read a Windows sign-in
 
-Modules 8
+Level 2 · Prerequisite — Accounts, addresses, processes and times.
 
-Data loss prevention (DLP) applies policy to sensitive information. A sensitivity label describes handling requirements. A policy can audit, warn or block. A rule match may be mistaken. Use event IDs and labels in a ticket rather than copying sensitive data.
+Windows event channels play the role of separate application log streams. Filter by provider and event number together.
 
-1. Find payroll item F2. Separate external and internal destinations.
-2. Check whether each attempt was blocked, allowed or confirmed received.
-3. Compare the exception ticket with its approved channel.
-4. Write a proposed Purview test using fictional files, audit mode, one authorised recipient and one external destination. Predict each outcome.
+### Authentication and permission
 
-**Your case** — Is a leak confirmed? Count blocked attempts.
+Authentication checks who is signing in. Authorisation decides what they may do. An administrator has broad powers. A standard user has fewer.
 
-|id|utc|asset|source|result|detail|
-|---|---|---|---|---|---|
-|1|09:00|HR|DLP|blocked|F2-external-mail|
-|2|09:01|HR|DLP|allowed|F2-internal-share|
-|3|09:02|HR|IT|exception|internal-share-only|
-|4|09:03|HR|DLP|blocked|F2-USB|
-|5|09:04|HR|DLP|audit|F2-external-upload|
-|6|09:05|HR|Proxy|unknown|upload-status|
+A guest can enter the hostel and still be refused the office key. A valid sign-in and an allowed action are separate records.
 
-Use [lab.py](TOOLS.md) to check your count. Add the group totals.
+### Event Viewer
 
-~~~sql
-SELECT asset,count(*) FROM events WHERE day=9 AND result='blocked' GROUP BY asset
-~~~
+Windows stores records in channels. Event Viewer displays them. A provider assigns event numbers to particular kinds of records.
 
-### Privacy exercise
+Under Windows Security, 4624 indicates successful logon and 4625 failure. Type 2 is interactive, 3 network and 10 remote interactive. A service can produce events without a human.
 
-Classification describes the data. A label carries that classification. A policy applies a rule to a label, location or content pattern. An exception is specific permission with a limited purpose. Prevention is different from logging.
+### Account changes
 
-Create four fictional documents labelled public, internal, confidential and restricted. For each predict outcomes for internal share, personal email and USB. Define restricted as internal HR only. Mark missing business rules for other labels as undecided. Test policy logic against F2. Write an exception form with business need, approver, channel and expiry. Define an escalation for repeat attempts without accusing an employee.
+Security 4720 records account creation, 4728 addition to a security-enabled global group and 4732 addition to a security-enabled local group.
 
-**Interview** — How would you demonstrate the policy works?
+The person making the change and the account receiving access may differ. Check actor, target, group and approval before deciding.
 
-**Submit** — Prepare a channel-by-channel decision table and a short privacy-safe manager update.
+### Registry
 
-<details><summary>Review after submitting your ticket</summary>
+The Windows registry stores settings as named values inside keys. A change may affect a user or the whole machine.
 
-Two blocks. Internal sharing matches the exception. The external upload was audited and its outcome is unknown. Escalate to the data owner and privacy lead for destination evidence. Preserve minimum metadata. Confirmed ongoing restricted loss would trigger P1.
+An approved update can change a setting. Compare old value, new value, writer and change record. Do not edit the registry to learn this.
 
-Use harmless test documents, record expected versus observed results by channel and check for false blocks on approved workflows.
+### Audit coverage and Sysmon
 
-</details>
+Auditing records selected activity. Security 4688 can show a new process. Sysmon is an optional monitoring tool. Its own channel uses 1 for process creation, 3 for network connection and 13 for a registry value set.
 
-## Day 10 · Firewall and change review
+Two gate books can use different numbers for the same guest. Network logging may be disabled. Check the provider and collection settings before interpreting an empty search.
 
-Modules 1,11
+### PowerShell
 
-A firewall policy compares source, destination and service against rules. In a first-match policy, order matters. An explicit deny is written into the policy. An implicit deny catches unmatched traffic. NAT translates addresses, so an address may represent several devices. A proxy can make requests on their behalf.
+PowerShell is a command environment for working with objects. A pipe sends one command’s result to the next.
 
-1. Write the approved design on paper. Guest to DB must be denied. Staff to portal on HTTPS is allowed.
-2. Compare the approval to the observed policy change.
-3. Search R8. Separate network permission from database activity.
-4. Draft a FortiGate change review with approver, rollback owner, log checks and two expected test outcomes. Change nothing on live devices.
+Get-Process lists active programs. Select-Object chooses fields. A filtered view is a copy of information, not a change to the program.
 
-**Your case** — Which rule appears to violate the design? Count all allowed flows.
+### Guided practice
 
-|id|utc|asset|source|result|detail|
-|---|---|---|---|---|---|
-|1|09:00|staff|FW|allow|portal-443-R2|
-|2|09:01|guest|FW|deny|DB-R9|
-|3|09:02|admin|Audit|changed|R8-guest-to-DB|
-|4|09:03|guest|FW|allow|DB-R8|
-|5|09:04|DB|Database|rejected|guest-session|
-|6|09:05|admin|IT|approved|portal-R2-only|
+1. Press Win+R, enter eventvwr.msc and open Windows Logs → Security. Choose Filter Current Log and enter 4624,4625 in the ID box. If access is denied, use the Day 5 fixture. Do not change permissions.
+2. Open a record and read time, target user, logon type and workstation. In PowerShell run Get-Process | Select-Object -First 5 Name,Id. Then try Get-WinEvent -FilterHashtable @{LogName='Security';Id=4624} -MaxEvents 3 if authorised.
+3. Compare the target machine with the source. A support note says a replacement laptop was issued. Write what would confirm that note. Repeat assuming the user rejects the login.
 
-Use [lab.py](TOOLS.md) to check your count. Add the group totals.
+<details><summary>Check after practice</summary>
 
-~~~sql
-SELECT asset,count(*) FROM events WHERE day=10 AND result='allow' GROUP BY asset
-~~~
-
-### Network boundaries
-
-A DMZ separates public-facing services from private resources. A VPN provides a protected connection. An intrusion detection system reports suspicious activity, while prevention can also block it. Unicast goes to one destination, multicast to a group and IPv4 broadcast to the local broadcast domain.
-
-Write a paper rule set in order. Deny guest to database with logging. Permit staff to portal over HTTPS. Deny remaining unmatched traffic. Predict guest-to-portal, staff-to-portal and guest-to-database outcomes. Compare these with the case. Identify where a broader early allow could change the result. Request before-and-after configurations and approval records. No live changes.
-
-**Interview** — Should staff-to-database be allowed under this policy?
-
-**Submit** — Write the change review. Explain why database rejection does not prove all connections failed.
-
-<details><summary>Review after submitting your ticket</summary>
-
-Two allowed flows. R8 permitted guest traffic to DB despite the intended restriction. A database rejection does not resolve the policy gap. Escalate for authorised correction and check all R8 traffic since the change. Verify guest denial and continued staff access.
-
-It has no matching permit, so it reaches the default denial. A new business requirement needs a reviewed change.
+List only the fields you saw. A process list is a current snapshot. A historical sign-in requires an event at that time. Missing permissions or auditing are data gaps.
 
 </details>
 
-## Day 11 · Cloud and DevOps security
+## Day 6 · Linux, directories and identity
 
-Modules 9,13
+Level 2 · Prerequisite — Logon, process ID, network and permission.
 
-A person or software identity receives permissions over a scope. Least privilege means giving only the access needed. A build pipeline can use a service identity. A management log records configuration changes. A data log records access to content. One cannot replace the other.
+An AWS role, a Kubernetes service account and a Windows service identity all need an owner and a limited purpose.
 
-1. List approved scope for release R41.
-2. Search build and compare the action to the release.
-3. Follow object STORE into the access log and verify whether the reader was identified.
-4. Draft a preventative review for Azure role scope, pipeline approval and storage logging. Use mock records only.
+### Linux basics
 
-**Your case** — Did the release authorise public access? Count changes by the build identity.
+Linux is an operating system family. A shell reads commands. A path tells you where a file is. The slash starts an absolute Linux path.
 
-|id|utc|asset|source|result|detail|
-|---|---|---|---|---|---|
-|1|09:00|build|IT|approved|R41-test-only|
-|2|09:01|build|Azure|changed|TEST-R41|
-|3|09:02|build|Azure|changed|STORE-prod-public|
-|4|09:03|STORE|Data|read|anonymous-object7|
-|5|09:04|STORE|Inventory|unknown|classification|
-|6|09:05|build|Audit|pending|owner-review|
+The path /var/log is like the cabinet for registers. A file inside may hold one service’s records. Some systems use a journal instead.
 
-Use [lab.py](TOOLS.md) to check your count. Add the group totals.
+### Read permissions
 
-~~~sql
-SELECT asset,count(*) FROM events WHERE day=11 AND result='changed' GROUP BY asset
-~~~
+An owner, a group and other users can have different rights to read, write and execute. Root is a powerful administrator.
 
-### Build pipeline review
+If you cannot read a register, ask the custodian for an approved extract. Do not change its permissions to finish a lab.
 
-IaaS gives you infrastructure to manage, PaaS runs a managed platform and SaaS offers an application. Responsibility varies by service. A pipeline artifact is an output such as a container image. An identity used to deploy it needs narrow permissions. A supply-chain issue can arise when dependencies or build outputs change unexpectedly.
+### Local versus directory
 
-Write a release checklist covering trusted source, reviewed change, pinned image digest, dependency checks, test-only deployment role and production approval. Compare a Kubernetes namespace role with a cluster-wide role. Request audit records for the identity that changed storage, the target, prior state and access result. Prepare a retest using a fictional blocked production change.
+A workgroup relies mainly on separate local accounts. Active Directory, or AD, centrally stores users, computers and groups for a domain. A domain controller provides directory and authentication services.
 
-**Interview** — Which evidence would you keep for a release audit?
+Five hostel buildings can use a central resident register. A local account with the same spelling can still be a different identity. Directory records live in a database.
 
-**Submit** — Prepare a cloud incident note. How would you distinguish public exposure from confirmed access?
+### Kerberos
 
-<details><summary>Review after submitting your ticket</summary>
+Kerberos uses time-limited tickets issued by a trusted service. One ticket lets a client request tickets for individual services.
 
-Two changes, one outside scope. A production object was read anonymously. Request urgent restriction by the authorised owner, preserve access logs and establish sensitivity and duration. Escalate P2 or P1 under the practice rule if ongoing restricted loss is established.
+Reception checks you once and gives a stay pass. The gym checks a gym pass. Security 4768 can show a request for an initial ticket and 4769 a service ticket. Routine requests are common.
 
-A reviewed commit, build identifier, verified artifact digest, deployment identity, approval and target environment link intent to the deployed object.
+### NTLM and service identities
+
+NTLM is an older Windows challenge and response method. A service identity runs background tasks. Both may appear in authentication investigations.
+
+A backup service using an older method can produce normal overnight activity. Compare the expected host, time, service owner and authentication package. Event 4776 can help with credential validation.
+
+### Entra ID and MFA
+
+Microsoft Entra ID manages cloud identities. Multiple-factor authentication asks for different kinds of proof. A session is a period of access associated with a sign-in.
+
+A staff pass plus confirmation on a registered device gives more evidence. Even a successful challenge needs context. Look for a session reference before joining two records.
+
+### Guided practice
+
+1. On your own Linux computer open a terminal. Run pwd, whoami, ls -l and ps -eo pid,comm | head. They show folder, user, permissions and processes. On Windows use Get-Location, whoami, Get-ChildItem and Get-Process instead.
+2. On a Linux system with a readable journal run journalctl --since today -n 10 --no-pager. If unavailable, use the local sample in Tools. In a folder containing events.csv try grep -i 'mia' events.csv or Select-String -Path events.csv -Pattern mia in PowerShell.
+3. Draw local machine, domain controller and cloud directory. Place a service ticket, a local logon and a cloud sign-in beside the correct source. Ask which identifiers are shared.
+
+<details><summary>Check after practice</summary>
+
+A matching name across systems is a lead. Compare directory ID, machine, session and timestamps. Do not join users solely by display name.
 
 </details>
 
-## Day 12 · Intelligence and hunting
+## Day 7 · What are we protecting?
 
-Modules 12,14–15
+Level 3 · Prerequisite — Accounts, devices and events.
 
-An indicator of compromise (IOC) is a clue such as a hash or domain. An indicator of attack describes behaviour. Intelligence adds source, freshness and confidence. Threat hunting starts with a testable question. MITRE ATT&CK groups observed behaviours. An address alone cannot identify an actor.
+A production outage is an availability incident. A secret in a build log threatens confidentiality.
 
-1. Hypothesis — every host resolving sync.test also transferred data.
-2. Search sync.test and list unique endpoints.
-3. Look for a completed transfer for each. Review DNS coverage.
-4. Write an intelligence card with source, confidence, expiration and evidence needed. Compare the simulated report with network records. Do not visit domains.
+### CIA triad
 
-**Your case** — Does the evidence support the hypothesis? Count DNS answers.
+Confidentiality limits who can read. Integrity protects against improper changes. Availability means people can use a service when needed.
 
-|id|utc|asset|source|result|detail|
-|---|---|---|---|---|---|
-|1|09:00|intel|Feed|expired|sync.test-low-confidence|
-|2|09:01|PC1|DNS|answer|sync.test|
-|3|09:02|PC2|DNS|answer|sync.test|
-|4|09:03|PC1|Proxy|blocked|sync.test|
-|5|09:04|PC2|Proxy|allowed|sync.test|
-|6|09:05|PC2|Transfer|unknown|byte-count-missing|
-|7|09:06|PC3|Sensor|offline|DNS-gap|
+A leaked hostel register, an edited rent amount and a locked booking desk are three different harms. Name the harm before choosing a fix.
 
-Use [lab.py](TOOLS.md) to check your count. Add the group totals.
+### Threat and weakness
 
-~~~sql
-SELECT asset,count(*) FROM events WHERE day=12 AND result='answer' GROUP BY asset
-~~~
+A threat is a potential cause of harm. A vulnerability is a weakness. An exploit uses that weakness. A payload is the action or content delivered.
+
+A missing gate latch is a weakness. An intruder is a possible threat. What could happen and how likely it is together describe risk.
+
+### CVSS and priority
+
+The Common Vulnerability Scoring System expresses technical severity on a scale up to 10. A CVE identifier names a publicly recorded vulnerability.
+
+A score of 9 on an unused lab component may be less urgent than active harm on a public payment service. Add exposure, evidence of abuse and business impact.
+
+### Team responsibilities
+
+Blue teams defend. Red teams simulate threats under explicit scope. Purple work brings both together to check detection. Permission separates authorised testing from unauthorised activity.
+
+A hired auditor follows written rules. A malicious actor aims to misuse access. A curious person without permission can still cause harm. Analysts verify scope rather than guessing motive.
+
+### Cloud responsibility
+
+Infrastructure as a service supplies building blocks. Platform as a service manages a runtime. Software as a service supplies an application. Public, private and hybrid describe where systems operate.
+
+Rent a room, a serviced apartment or a full hotel stay. The operator covers different work in each. In IaaS, PaaS and SaaS, check who manages accounts, settings and records.
+
+### Attack frameworks
+
+A kill chain describes broad stages from preparation to objectives. MITRE ATT&CK is a catalogue of observed behaviours. A tactic describes the goal and a technique the method.
+
+A valid account used improperly may fit T1078. A normal sign-in does not establish that technique. An incident response team prepares, detects, contains, removes causes, recovers and learns.
+
+### Guided practice
+
+1. Classify these incidents by harm. A guest list was emailed outside, the rent column changed without approval and booking stopped for everyone. Write a plain-English owner and first question for each.
+2. Compare a CVSS 9.1 library on a disconnected training machine with a 7.4 flaw on the busy booking service showing impact. Write which you investigate first and why.
+3. Record what would change your decision. Sketch one preventive control, one monitoring check and one recovery action per incident.
+
+<details><summary>Check after practice</summary>
+
+Contact the payments or booking owner first for active service impact while assigning the other investigation. Verify exposure and patch availability. Never infer the cause of an outage from a score.
+
+</details>
+
+## Day 8 · Fingerprint, lock and signature
+
+Level 3 · Prerequisite — Files, trusted identities and risk.
+
+A container digest is a fingerprint. A signed build adds evidence about who approved that fingerprint.
+
+### Hash
+
+A hash turns bytes into a fixed-size digest. A tiny file change normally gives a very different digest. SHA-256 is one common choice.
+
+Two copies with the same SHA-256 are strong evidence of matching content. A copied malicious file still matches. A digest cannot tell you whether the file is safe.
+
+### Symmetric encryption
+
+A shared secret key protects and unlocks content. Encryption protects secrecy. Authenticated encryption also checks for unwanted changes.
+
+Two wardens share a key for a locker. Losing control of that key affects both people. Store keys separately from the data.
+
+### Public and private keys
+
+An asymmetric key pair has a public half and a protected private half. A digital signature made with the private key can be checked with the public key.
+
+A trusted seal on a receipt provides evidence about origin and changes. Knowing the seal design alone is different from controlling the signing key.
+
+### PKI and TLS
+
+A certificate links a name with a public key. Public key infrastructure organises trust. Transport Layer Security protects a connection and can verify the named server.
+
+The browser checks the name, dates and trust chain. A secure tunnel to the wrong shop is still the wrong shop. HTTPS alone cannot vouch for honesty.
+
+### Privacy and observation
+
+Tor relays traffic to reduce direct linkage. A VPN shifts trust to a tunnel endpoint. Packet capture records traffic visible at an observation point.
+
+A shared exit address can represent many users. Ask which approved service or proxy was involved before attributing activity. Inspect only supplied recordings.
+
+### Guided practice
+
+1. Save receipt.txt with the word paid. In its folder run Get-FileHash .\\receipt.txt -Algorithm SHA256 in PowerShell or sha256sum receipt.txt on Linux. Record the result. Make a copy and compare.
+2. Add one letter to the copy and run the same calculation on it. If you have no laptop use the hash bench in Tools. Keep line endings identical for a fair comparison.
+3. Write a three-line evidence note with file name, time, collection method and hash. Explain why a colleague should compare to a trusted reference.
+
+<details><summary>Check after practice</summary>
+
+The unchanged bytes should match. A final newline can also change the result. Preserve originals and work on copies.
+
+</details>
+
+## Day 9 · Spot suspicious behaviour
+
+Level 3 · Prerequisite — Authentication, logs and evidence.
+
+An alert firing is a measurement. The investigation determines whether the measured event is harmful.
+
+### Baseline
+
+A baseline describes usual activity over a defined period. Compare like with like, including shift and business calendar.
+
+A hundred bookings on festival day may be normal. Compare to other festivals before declaring the number unusual.
+
+### Authentication patterns
+
+Brute force can produce many failures for one identity. Password spraying can produce a small number for many identities. Both are clues, not proof of access.
+
+Separate failed attempts, a later success and what the successful session did. Check shared network exits, device management and user confirmation.
+
+### Social engineering
+
+Deception can persuade someone to trust a request. Phishing uses a deceptive message. Phone and mobile variants use calls or texts.
+
+A caller claims to be the owner and urgently wants rent records. Verify through a number already held by the business, never the number supplied by the caller.
+
+### Malware families
+
+Malware is harmful software. A virus attaches to other content. A worm can spread independently. A Trojan disguises its purpose. Spyware collects data. Ransomware disrupts access for extortion.
+
+A burst of file changes can also be a migration. Check process, affected files, host protection and business symptoms. Use recorded evidence only.
+
+### Credential misuse
+
+A stolen authentication value, abnormal service-ticket activity and a relayed authentication exchange leave different evidence. Review the identity cards below.
+
+A successful door entry is a fact. Who carried the key remains a question. Compare machine, time, account history and the next action before naming a technique.
+
+### Guided practice
+
+1. Open the defence library. Select identity. Compare the examples for password spray, Kerberoasting and NTLM relay. For each write the source you need, normal explanation and containment approver.
+2. In the query desk inspect cases 1 and 2. Use the local query first and compare distinct accounts with total records. Now replace the source with an approved shared office gateway in your explanation.
+3. Write a 70-word response to someone claiming every failure means compromise. Include one question that can change your assessment.
+
+<details><summary>Check after practice</summary>
+
+A failure measures an unsuccessful attempt. A separate disputed session and sensitive change justify escalation. A count alone cannot prove who signed in.
+
+</details>
+
+## Day 10 · Web, DNS and service availability
+
+Level 3 · Prerequisite — Web requests, network paths, baseline and risk.
+
+An application error graph can show impact. Compare it with gateway, deployment and database records before naming a cause.
+
+### Resource exhaustion
+
+Denial of service, or DoS, makes a service unavailable. Distributed DoS involves many sources. Look at successful requests as well as load.
+
+A busy booking window can resemble a flood. Compare expected demand, response time, errors and service health before requesting traffic controls.
+
+### DNS anomalies
+
+Incorrect answers, unexpected query patterns and very large replies can signal different problems. Resolver records are a starting point.
+
+A wrong hostel directory entry sends guests elsewhere. Compare with a trusted directory and change history. Long names may also belong to legitimate software.
+
+### Web application boundary
+
+A web application firewall, or WAF, evaluates web messages. The application must still check identity, permissions and data.
+
+If a guard allows an envelope, the office still checks who may read the letter. One layer cannot stand in for the other.
+
+### OWASP and unusual server activity
+
+OWASP groups common application risks. A web shell is an unauthorised server-side interface. Defenders look for unexpected file changes alongside abnormal web process activity.
+
+A release can change many files. Compare file hashes and child processes with an approved release manifest before assigning cause.
+
+### Supply chain and unknown flaws
+
+Suppliers, libraries and build systems form a software supply chain. A zero-day can be abused before an effective fix is available or defenders know about it.
+
+A trusted package name can hide an unexpected version. Identify affected installations, verify origin, use approved temporary controls and retest after a fix.
+
+### Guided practice
+
+1. Read the network and application cards. For each of the ten OWASP groups, give one observable symptom and one action for the application owner. Use only the fictional examples.
+2. Compare two service windows. A has 3000 requests, 2950 successes, planned promotion. B has 3000 requests, 300 successes and high queue time. Calculate success percentages.
+3. Write an incident note about B without assuming an attack. Ask for capacity, deployment changes and traffic distribution. Explain how you would validate recovery.
+
+<details><summary>Check after practice</summary>
+
+A is about 98.3 percent successful. B is 10 percent. B needs urgent service review even if its cause turns out to be configuration.
+
+</details>
+
+## Day 11 · Work the night desk
+
+Level 4 · Prerequisite — Events, harm and baselines.
+
+A monitoring alert goes to an on-call person. A security alert also needs an evidence trail and a clear decision.
+
+### SOC models
+
+A security operations centre monitors and responds. An internal team serves one business. A managed provider serves multiple clients. A hybrid splits duties. A travelling shift across regions is called follow-the-sun.
+
+A warden may serve one hostel or several properties. Always confirm the right customer and time zone before writing or sharing a record.
+
+### L1, L2 and L3
+
+Level 1 validates and sorts alerts. Level 2 owns deeper investigations and tunes noisy rules. Level 3 tackles complex incidents and engineering. Authority varies by employer.
+
+An L2 can independently connect three logs and recommend isolation. Turning off a customer’s server still requires the right authority.
+
+### Ticket life cycle
+
+A ticket records a task. Open, acknowledge, investigate, assign, contain, verify and close are common states. Keep a timestamp for each change.
+
+A plumber has been called is a pending action. A dry floor after repair is a separate observation. Never record a request as a completed fix.
+
+### Four outcomes
+
+A true positive is verified harmful activity here. A benign true positive is real but approved. A false positive means the condition itself was wrong. Need more data means the evidence cannot decide.
+
+A real authorised test differs from a parser counting one record twice. A missing camera recording cannot confirm either explanation.
+
+### Priority and SLA
+
+A service level agreement sets response targets. Practice P1 means critical impact or active restricted loss. P2 is credible serious risk. P3 needs routine investigation. P4 is verified low risk.
+
+For this course update P1 immediately and within 15 minutes, P2 within 30, P3 within 240, P4 by shift end. Use the earliest unmet deadline when impact is similar.
+
+### Guided practice
+
+1. Read Shift policy. At 09:05 UTC take a verified training alert, a customer-wide payment outage and a disputed administrator login. Put them in order. Calculate deadlines from receipt.
+2. Write an escalation to the incident lead with impact, evidence, unknown cause and next update. Then write a separate request to the identity owner. Use no customer information.
+3. Compare the disputed login to a user-approved device replacement. Change only the disposition supported by the new information.
+
+<details><summary>Check after practice</summary>
+
+Payments P1 by 09:20 with immediate notification. Disputed admin P2 by 09:35. Verified training P4 by handover. Document who acknowledged each case.
+
+</details>
+
+## Day 12 · Runbooks and measurable handovers
+
+Level 4 · Prerequisite — Decisions, priority and time targets.
+
+A Jira or ServiceNow incident has ownership and an audit trail. A good handover lets another engineer continue immediately.
+
+### Escalation matrix
+
+A matrix tells you who owns an issue, whom to contact next and when to do it. Include a backup contact.
+
+For a payroll leak, call the incident lead and data owner. If the lead does not acknowledge in five minutes, contact the duty manager under the exercise policy.
+
+### SOP and playbook
+
+A standard operating procedure documents a repeatable task. A playbook connects decisions across tasks and teams.
+
+A register check explains how to read a gate entry. A missing guest playbook explains whom to call under different conditions. Include a failure path.
+
+### Handover
+
+A shift transfer states what changed, remaining risk, open actions, the accepting owner and the next deadline.
+
+At 16:50 the block is pending. The night warden accepts ownership and will verify at 17:00. Record acceptance rather than assuming someone saw the message.
+
+### Detection and recovery clocks
+
+Mean time to detect is the average delay from event to detection. Here MTTR means mean time to recover from detection. Track acknowledgement separately.
+
+An event at minute 0, alert at 3, acknowledgement at 4 and recovery at 11 gives detection 3, acknowledgement 1 and recovery 8. Label each clock explicitly.
+
+### Quality measures
+
+False alerts divided by reviewed alerts is the false-alert share. The statistical false-positive rate uses false positives divided by all actually negative cases, including true negatives.
+
+Two false alerts among ten reviews give a 20 percent share. With 98 true negatives, the false-positive rate is 2 percent. The denominators answer different questions.
+
+### Guided practice
+
+1. Build a sheet with event, alert, acknowledgement and recovery minutes. Enter A 0,3,4,11 and B 5,7,11,19. In E2 enter =B2-A2 and in F2 enter =D2-B2. Copy down. Use AVERAGE for both columns.
+2. Write a daily queue report, weekly missed-deadline review, monthly metric summary and quarterly retest plan. Add one gap and one owner to each.
+3. Practice a spoken handover using two actual queue records. File the SOP, matrix and KPI definitions under exam item 12.
+
+<details><summary>Check after practice</summary>
+
+Mean detection is 2.5 minutes. Mean recovery after detection is 10. Two records are insufficient for a trend. Exclude unresolved items from closed-case averages and report them separately.
+
+</details>
+
+## Day 13 · Build the Splunk data path
+
+Level 5 · Prerequisite — Logs, tickets and measures.
+
+A forwarder is like a log shipper. An indexer is the searchable storage layer. A search head is where an analyst asks questions.
+
+### SIEM architecture
+
+Security information and event management brings records together. A single installation can collect, store and search. A distributed design separates roles for load or resilience.
+
+Draw three buildings sending registers to a records office. The enquiry desk uses those stored records. A broken delivery van and a closed enquiry desk produce different symptoms.
+
+### Forwarders and inputs
+
+A universal forwarder is a lightweight collector. A heavy forwarder can parse, filter and route. A monitored file is read locally. An API input can pull data. A sender may push events to a listener.
+
+Windows events, Linux system messages called syslog and firewall records need different inputs. Keep the original message alongside parsed time, host and source type. A wrong clock can hide good records.
+
+### Deployment and ports
+
+A deployment server distributes managed configurations to clients. An indexer accepts forwarded data on a configured receiver, often TCP 9997. Splunk Web commonly uses 8000 and management uses 8089.
+
+In a diagram label data, management and search separately. Verify approved configuration from both ends. A healthy web page says little about the data receiver.
+
+### Indexes and buckets
+
+An index groups searchable records. Hot buckets accept writes, warm and cold are searchable, frozen data leaves the searchable index and may be deleted unless archived. Thawed data is restored from archive.
+
+Think current ledger, shelf, warehouse, retirement and authorised restoration. Time and size policies can retire old buckets. Confirm archives and test restoration before trusting a retention promise.
+
+### Clusters and managers
+
+An indexer cluster manager coordinates peer copies. Replication factor concerns copies. Search factor concerns searchable copies. In a search head cluster a captain coordinates scheduled work and a deployer distributes apps.
+
+A licence manager monitors entitlement. A deployment server manages clients. A deployer manages search head cluster content. Do not swap these jobs because the names sound alike.
+
+### Sizing and licensing
+
+Plan daily input, peaks, CPU, memory, disk speed, concurrent searches, retention and recovery time. An ingest licence measures indexed volume under its terms. Storage is a separate calculation.
+
+At 350 MB plus 100 MB each day, a 500 MB allowance leaves 50 MB. At 30 days that is 13.5 GB raw in decimal units. Two raw copies suggest 27 GB before compression, indexes and overhead.
+
+### Guided practice
+
+1. Open the Splunk workshop under Tools. Draw one standalone and one distributed design. Label the three different management roles and the source-to-search route. Choose one firewall, one Windows and one Linux input.
+2. Make a source register with owner, expected interval, time zone, parser, destination index and last record. Compare FW2 last event 09:01, queue growing at 09:03 and current time 09:09 with a two-minute expectation.
+3. Write exam item 5. Add a peak day with 80 MB extra. Describe what you would verify after the backlog drains. Use the workshop to load the practice CSV if compatible.
+
+<details><summary>Check after practice</summary>
+
+530 MB exceeds the example allowance by 30 MB. Check source generation, collector state, approved receiver settings, internal errors, time range and permissions. Recover missing intervals and compare unique counts.
+
+</details>
+
+## Day 14 · Search, correlate and tune in SPL
+
+Level 5 · Prerequisite — Splunk architecture and fields.
+
+A PromQL alert has labels and a time range. An SPL search also needs grouping, a window and a reason to alert.
+
+### SPL pipeline
+
+Search Processing Language starts with events. A pipe passes results to the next command. A field is one named piece of a record.
+
+Start with index=training. Add result=fail. Append a pipe and stats count by asset. You moved from all records to failed ones to one total per identity.
+
+### Source quality
+
+Parsing splits raw text into fields. Normalisation gives different sources consistent names. An add-on can supply inputs and field knowledge. An app can package dashboards and searches.
+
+Keep user_name and account as original fields while mapping both to actor. Compare three raw records with their parsed versions before trusting an aggregate.
+
+### Time and correlation
+
+A correlation search connects relevant records across a defined interval. A scheduled search repeats at intervals. A real-time search watches as data arrives and can consume more resources.
+
+Count failed logins per user in five minutes. A rule every five minutes with ten minutes of history needs duplicate handling. Events near a fixed boundary may split into two groups.
+
+### Reports and alerts
+
+A report is a saved search result. A dashboard combines panels. An alert adds a condition and an action. Splunk Enterprise Security adds security-specific workflows.
+
+Save a bar chart of failures by account. Review counts weekly. In a licensed lab preview alert conditions using synthetic data. Keep outbound mail disabled and draft an email locally.
+
+### Troubleshooting
+
+Compare the latest event time with the arrival time. Check the source, queue, parser, index, role and time picker in sequence. The internal index records platform activity.
+
+If a new source is visible to an administrator but not an analyst, check role access before rebuilding the forwarder. If input stopped everywhere, investigate shared infrastructure.
+
+### Guided practice
+
+1. In Tools download events.csv and lab.py. Follow the local instructions. At SQL> enter SELECT asset,count(*) FROM events WHERE day=5 AND result='fail' GROUP BY asset. In Splunk use the matching search in the workshop.
+2. Open Query desk. Attempt the first five SPL prompts. Then open Rule bench. Predict the results for a threshold of two and three, including duplicate IDs and an approved test. Record a negative test.
+3. In your report save the base search, trigger, dashboard layout, schedule, false alert and rollback. Keep the search in exam item 6 and your independent attempts in item 4.
+
+<details><summary>Check after practice</summary>
+
+The original CSV gives ana 3 and ben 2. Three reduces noise here. It could also miss a slower pattern. State the trade-off instead of calling the higher threshold universally better.
+
+</details>
+
+## Day 15 · Microsoft Sentinel in Defender
+
+Level 5 · Prerequisite — SIEM, source register and grouping.
+
+A data connector resembles a log integration. An analytics rule resembles an alert definition. Different tenants need separate boundaries.
+
+### Workspace and connector
+
+A Log Analytics workspace stores records. Sentinel adds security analysis. A connector brings supported data into tables. Check region, permissions, retention and cost before enabling one.
+
+Make separate rows for Windows Security, Linux Syslog, firewall CEF, Microsoft 365, Azure Activity, Entra sign-ins and Defender alerts. Record expected table and last arrival. CEF is a common event format.
+
+### Kusto Query Language
+
+KQL starts with a table. where filters rows, project selects columns, extend calculates a column and summarize groups results.
+
+For a lab table called Training, Training | where result == "fail" | summarize count() by asset asks who failed and how often. String case matters with ==.
+
+### Analytics rules
+
+Scheduled rules inspect history periodically. Near-real-time rules check supported data more frequently. Entity mapping labels the account, host or address. Grouping can combine related alerts into an incident.
+
+A shared source address can join unrelated people. Map account and device too. Record the rule frequency, lookback, threshold, grouping and severity before activation.
+
+### Watchlists and UEBA
+
+A watchlist adds approved context such as critical devices. User and entity behaviour analytics compares activity with past or peer patterns.
+
+The night warden normally signs in after midnight. The accountant may not. Unusual time should start a review. It cannot establish guilt.
+
+### Defender integration
+
+A device must be onboarded and healthy to send relevant endpoint records. A workbook visualises data. An incident groups alerts and related entities for investigation.
+
+A blank workbook can mean a connector gap. Compare a known device event, source timestamp, connector health and table freshness before claiming a quiet shift.
+
+### Guided practice
+
+1. Stay on the free route unless you already have authorised access. In Tools open the Defender workshop. Draw one workspace, two sources, a sign-in table and an incident. Assign an owner and expected interval to each.
+2. Use the inline KQL table or its local SQL equivalent. In Query desk write KQL 1–5. Make a paper rule linking failures to a later success by account and device. Check order, not just totals.
+3. In Rule bench test the Sentinel version. Save the logic, entity mapping, exception expiry and negative result in exam item 6. Record which environment you used.
+
+<details><summary>Check after practice</summary>
+
+A new-device success followed by an unapproved role grant warrants a review. The matching name alone cannot prove both events belong to the same session.
+
+</details>
+
+## Day 16 · Connect platforms and find missing data
+
+Level 5 · Prerequisite — Fields, tables, rules and time windows.
+
+Compare Prometheus scrape freshness, log shipping delays and workload costs separately.
+
+### Join and aggregate
+
+A join combines tables on a common key. An inner join keeps matches. A left anti join keeps left rows with no match. An aggregate turns a set into a measure.
+
+Compare an expected-device list against recent heartbeats. A left anti join finds expected devices absent from the recent list. A table containing only active devices cannot tell you who never reported.
+
+### Parsing and performance
+
+Extract fields from structured data, set a time range early and keep only needed columns. A time bin collects nearby timestamps into a fixed interval.
+
+Summarising by hour is cheap to read but can hide event order. Keep the original times alongside the hourly view. Compare row counts before and after any join to catch multiplication.
+
+### Falcon Next-Gen SIEM
+
+A modern SIEM combines endpoint telemetry with other sources. In Falcon, plan native sensor data and external connectors separately. Validate normalised host, user, outcome and source time.
+
+Compare a Windows event, a Linux record and a FortiGate line. Check for duplicate paths through another collector. Map account, device and time before grouping related alerts.
+
+### Licence monitoring
+
+Measure volume per source, daily allowance, retention tier and current agreement. Alert the owner before projected usage exceeds the budget. Pricing differs by contract.
+
+Three feeds at 4, 3 and 2 GB total 9 GB. Against a fictional 10 GB agreement that is 90 percent. Investigate duplicate routes before proposing filtering. Preserve required audit data.
+
+### Alternative platforms
+
+Wazuh offers agents, server, indexer and dashboard. Elastic uses searchable indexed data. QRadar groups related evidence into offences. Google SecOps uses a unified data model.
+
+Draw the same identity check in all four. Specify required fields instead of pasting a Splunk expression into the wrong language. Validate actual schemas before claiming portability.
+
+### Guided practice
+
+1. Use Tools → Local lab. Compare the expected devices A, B and C with observed heartbeats A, C and C. Count distinct devices and list missing devices. Repeat after a duplicate source is removed.
+2. Create a report with hourly arrival count, latest time, missing devices, raw GB and projected daily use. Write a Falcon rule design for a disputed role grant and a Wazuh equivalent with the same negative test.
+3. Complete query pairs 6–10. Check that joins use identity plus time where needed. Document where you used a local equivalent. Schedule the remaining attempts on Days 21–27.
+
+<details><summary>Check after practice</summary>
+
+Only B is missing. Log volume can increase while coverage falls. A healthy dashboard needs both unique source counts and volume.
+
+</details>
+
+## Day 17 · Read an endpoint process tree
+
+Level 6 · Prerequisite — Processes, hashes, incident priority and source health.
+
+A process parent resembles the job that launched a build. Trace the ancestor before interpreting one command.
+
+### AV, EDR and XDR
+
+Antivirus protects against malicious files and software. Endpoint detection and response observes device behaviour and supports actions. Extended detection and response connects devices with other evidence.
+
+A guard checks one bag. CCTV records movement. A warden combines video with the gate register and key history. Different views answer different questions.
+
+### Process tree
+
+A tree links a running program to its parent and descendants. Use host, start time and a stable process identifier because numbers can repeat.
+
+On PC7 a mail reader starts a viewer and the viewer starts an unexpected child. On PC8 the file is blocked before launch. Separate file presence from execution.
+
+### Defender for Endpoint
+
+Review alert story, device timeline, initiating process, file fingerprint, signer and network activity. Confirm the device was reporting during the interval.
+
+An unsigned file alone is a weak clue. A disputed launch, correlated connection and unexpected child need stronger investigation. Ask for the matching process identifier.
+
+### CrowdStrike Falcon
+
+Falcon detections can link related processes. Real Time Response is a privileged responder capability. Device containment, process termination and deletion can change evidence and business availability.
+
+Write an approval request instead of running remote commands. Include the device, impact, evidence to preserve, who can act, expiry and how to reconnect. Verify the resulting status.
+
+### Indicator blocking
+
+An indicator of compromise, or IOC, is a clue like a file digest or domain. A block should be limited, reviewed and reversible.
+
+Check prevalence, signer and shared business use before recommending a block. A requested isolation is pending until the device and console confirm it.
+
+### Guided practice
+
+1. Open the linked case file. Draw parent P10 and child P11. Mark the host where a launch exists and the one where it was stopped. In PowerShell try Get-Process | Select-Object -First 5 Name,Id on your own machine.
+2. In an authorised Defender training console start from Incidents, choose an endpoint alert and inspect the device timeline. In Falcon compare the detection tree, host and containment status. Otherwise use the supplied event fields.
+3. Draft an isolation request for exam item 7. Add a service owner, expected impact, preservation step, evidence of completion and recovery test. Do not perform any remote actions.
+
+<details><summary>Check after practice</summary>
+
+The device showing execution needs priority. An observed hash alone cannot establish execution. Verify any response separately.
+
+</details>
+
+## Day 18 · Follow one suspicious email
+
+Level 6 · Prerequisite — Domains, identity, attachments and approval.
+
+An email message ID is like a trace ID. Find delivery, click and later identity events separately.
+
+### Envelope and header
+
+The visible From field is the displayed sender. Reply-To directs replies. The envelope sender is used during transport. A Message-ID helps link copies. A Received line records a mail hop.
+
+A parcel label and return address can differ. Trust headers inserted by your own mail infrastructure first. Lower untrusted lines can be forged.
+
+### SPF, DKIM and DMARC
+
+SPF checks whether the sender infrastructure is authorised for its envelope identity. DKIM checks a signature from a signing domain. DMARC requires a passing, aligned mechanism relative to the visible From domain.
+
+A valid signature for vendor.test may not align with payroll.test. Even a full pass cannot prove the actual message is honest.
+
+### Protection policies
+
+Defender for Office 365 offers anti-phishing, anti-spam and anti-malware controls. Safe Links evaluates links and Safe Attachments analyses files. Mimecast is another email security platform.
+
+Compare intended policy recipient, actual action and later delivery location. A forwarded message can change some authentication results. Review exceptions carefully.
+
+### Campaign scope
+
+In an authorised Explorer view, filter the message ID and time. Compare recipients, original and latest delivery locations, click records and attachment evidence.
+
+Delivery is different from a click. A click is different from credential disclosure. Link subsequent sign-ins by identity and time, and state when the link is uncertain.
+
+### Mailbox recovery
+
+Business email compromise means misuse of email for fraud or harmful requests. Check forwarding rules, delegates, unusual sends and account activity.
+
+Request verified removal through the mail owner, review related sessions with identity staff and independently verify payment changes. Confirm cleanup before closure.
+
+### Guided practice
+
+1. Use the case file and header packet. Mark the trusted authentication result, unmatched domains, recipients and click. Review the attached simulated URL and file behaviour report. Never open suspicious links or upload documents.
+2. Build a timeline across mail, click, sign-in, Windows and mailbox events. Separate evidence of a delivery from inferred account misuse. Ask the user about actions without asking for secrets.
+3. Complete exam items 2 and 3. Include scope search, clean-up approval, limited blocking recommendation, rollback, verification and a user update.
+
+<details><summary>Check after practice</summary>
+
+One delivery and click warrant review. The later denied session and new forwarding action strengthen suspicion. Timing alone cannot establish how access was obtained.
+
+</details>
+
+## Day 19 · Protect cloud identities and files
+
+Level 6 · Prerequisite — Sign-ins, sessions, groups and messages.
+
+A label resembles a resource tag. A policy makes a decision based on that label and the action.
+
+### Conditional Access
+
+Entra can evaluate the user, application, device and risk before granting access. Inspect the actual policy result and authentication details.
+
+A blocked attempt on a personal device followed by success on a managed laptop may be ordinary. Compare session and device IDs. Check the policy that applied.
+
+### Cloud app visibility
+
+Defender for Cloud Apps helps examine cloud app use, risky sessions and software permissions. Defender for Identity adds signals about on-premises identity activity.
+
+A new application grant may allow reading messages. Verify the app identity, publisher, exact permission, approval and subsequent access before escalating.
+
+### Purview and DLP
+
+Data loss prevention evaluates sensitive content and handling. A sensitivity label classifies data. A policy chooses scope, condition, exception and action.
+
+A restricted salary file may be permitted inside HR but blocked on a personal drive. A warning or audit-only event is different from prevention.
+
+### Endpoint channels
+
+Endpoint controls can cover actions such as removable storage, printing or browser upload. Mail and file-sharing records cover separate routes.
+
+A blocked USB write does not resolve an audited web upload. Verify destination receipt, quantity and label without repeating personal content.
+
+### Testing and exceptions
+
+Start with fictional documents and simulation. Compare expected and observed outcomes for approved and forbidden routes. A temporary exception requires an owner and end date.
+
+A policy that stops every salary run breaks the business. Test an approved internal transfer alongside a denied external one, then recheck after expiry.
+
+### Guided practice
+
+1. Write a policy matrix for public, internal and restricted files across mail, web and removable storage. Mark restricted as HR-internal only. Invent no policy for unspecified labels.
+2. Review the linked case. Separate the known blocks, the approved share and the unknown transfer. Compare with a mock Conditional Access denial on an unrelated session.
+3. Write a privacy-safe handover using only item IDs. Ask for an owner, expiry and destination evidence. Revisit query prompts 6 and 7 with the cloud fields in mind.
+
+<details><summary>Check after practice</summary>
+
+The audited external upload needs evidence of completion. Escalate credible exposure, and ask the privacy lead to determine obligations.
+
+</details>
+
+## Day 20 · Review a FortiGate change
+
+Level 7 · Prerequisite — Ports, address translation, risk and rules.
+
+A firewall change resembles Terraform drift. Compare desired state, actual state and observed traffic.
+
+### Firewall types
+
+A packet filter checks fields. A stateful firewall also tracks connection state. An application-aware firewall uses higher-level context. A host firewall acts on one machine.
+
+An existing conversation can be treated differently from a new inbound request. Check direction, zones and the actual session before assuming a permit rule.
+
+### Zones and translation
+
+A DMZ is a separated area for public-facing services. Source NAT changes sender details. Destination NAT changes where traffic is sent. Port translation lets connections share an address.
+
+A guest should reach the public booking front end but not the records database. Compare original and translated addresses and proxy logs across boundaries.
+
+### Rule ordering
+
+A FortiGate policy compares incoming and outgoing interfaces, addresses, service, schedule and other conditions in order. Without a matching permit, ordinary forwarded traffic reaches implicit denial.
+
+An explicit deny can log a particular unwanted path. A broad early permit can hide a later restriction. Review enabled status and order along with rule ID.
+
+### IDS and IPS
+
+An intrusion detection system reports matching traffic. An intrusion prevention system can also intervene inline. Suricata can examine saved packets offline.
+
+An IDS alert alone does not say a packet was stopped. Compare the enforcement action and destination logs. A web application firewall focuses on web requests.
+
+### Changes and blocks
+
+A configuration audit records an administrative change. Compare actor, approval, time, changed fields and traffic after the change. Before blocking an indicator, verify that it is current and specific.
+
+A shared service address may host unrelated customers. Prefer the narrowest authorised control, time limit and a reversal plan. Confirm legitimate staff access still works.
+
+### Guided practice
+
+1. Write three paper policies in order. Guest to DB deny and log. Staff to portal HTTPS permit and log. Default deny. In the case file compare policy 8 with the approved change. Read srcip, dstip, dstport, policyid, action and time.
+2. Run the offline Suricata workshop if installed. Otherwise compare its supplied example to the Wireshark filter. Record whether you have detection or evidence of prevention.
+3. File item 13 with before and after policy, test matrix, approver and rollback. Include one allowed path and two expected denials. Complete query pair 11.
+
+<details><summary>Check after practice</summary>
+
+A guest permit violates the stated design even if the database rejected the login. Check all traffic since the change and confirm the approved staff path survives correction.
+
+</details>
+
+## Day 21 · Judge intelligence and sandbox reports
+
+Level 8 · Prerequisite — Device records, domains and hashes.
+
+A reputation feed is like a dependency advisory. Check freshness and applicability before changing production.
+
+### Static and dynamic review
+
+Static review reads properties such as size, signer and hash without running a file. Dynamic analysis describes behaviour seen during execution in a controlled environment.
+
+A filename can lie. A recorded child process is stronger evidence about that one run. A quiet run does not guarantee safety.
+
+### Sandbox boundaries
+
+A sandbox is an isolated observation environment. ANY.RUN and Falcon Sandbox present behavioural evidence. Browserling provides a remote browser and is not a confidentiality guarantee.
+
+Read the fictional report here. Do not visit suspect URLs or send samples to public services. An external system could retain the information or make a request on your behalf.
+
+### IOC and IOA
+
+An indicator of compromise is a clue such as a hash. An indicator of attack is a behaviour or sequence that deserves attention.
+
+An address changes easily. A document reader followed by an unusual child and an unexpected connection may remain useful even after the address changes.
 
 ### Intelligence cycle
 
-Strategic intelligence guides leaders, operational intelligence describes campaigns, tactical intelligence explains behaviours and technical intelligence includes indicators. Start with a question, collect relevant data, validate, analyse, distribute findings and ask for feedback. An expiring indicator needs revalidation.
+Ask a specific question. Collect, validate and analyse sources. Share a limited conclusion and request feedback. Strategic intelligence informs leaders, operational covers campaigns, tactical covers behaviour and technical covers artefacts.
 
-Create an intelligence register for sync.test. Record source, age, confidence, observation, alternative explanation and next review. Compare a structured hunt based on a hypothesis, an unstructured exploration of rare events and a hunt centred on PC2. Consult MITRE ATT&CK and consider Valid Accounts T1078 for Day 15 only as a hypothesis. Document why a DNS answer alone cannot justify that mapping.
+A board wants expected business impact. A responder wants the affected host, confidence, time window and action. Tailor each report to the decision.
 
-**Interview** — What would make your hunt reproducible?
+### OSINT and sharing
 
-**Submit** — Write the hunt question, data limits, findings and next search. Explain why the same domain across hosts can be benign.
+Open-source intelligence uses public information. MISP manages shared intelligence. STIX structures it and TAXII transports it. Commercial platforms may add enrichment and licensing restrictions.
 
-<details><summary>Review after submitting your ticket</summary>
+Two websites repeating the same original report are one source chain. Keep provenance, permitted use, first seen, last seen, expiry and a validation owner.
 
-Two DNS answers. PC1 was blocked on the observed path. PC2 was allowed but bytes are missing. PC3 has a visibility gap. The claim is unsupported. Request proxy transfer records and sensor recovery before expanding scope. Avoid broad blocking from expired intelligence alone.
+### Guided practice
 
-Save the exact time window, filter, data sources, exclusions, coverage gaps and result count. Include what would disprove the hypothesis.
+1. Compare report H77 with the endpoint packet. Make one column for each static observation, dynamic behaviour, missing control and conflicting endpoint result.
+2. Create an intelligence record for sync.test with low confidence and expired validity. Compare historical lookups with current transfer evidence. Keep these fictional indicators away from public reporting systems.
+3. Prepare one technical and one executive summary. Include a review date, one reason to reject broad blocking and the evidence required to change your mind. Attempt query pair 12.
 
-</details>
+<details><summary>Check after practice</summary>
 
-## Day 13 · Audit and detection quality
-
-Modules 3–5,13,16
-
-An audit tests a control against evidence. Detection time runs from first relevant event to alert. Here response time runs from alert to acknowledgement. Organisations use MTTR differently, so define your clock. Averages can hide one slow case. A runbook is a repeatable set of instructions.
-
-1. Group by asset. Subtract the event minute from the alert minute and the alert minute from acknowledgement.
-2. Average each pair of durations.
-3. Test an internal target of acknowledgement within two minutes.
-4. Design a daily dashboard with open cases, coverage gaps and late acknowledgements. Propose one weekly review and one monthly trend.
-
-**Your case** — Which case breached the target? Count acknowledged cases.
-
-|id|utc|asset|source|result|detail|
-|---|---|---|---|---|---|
-|1|09:00|A|SIEM|event|first|
-|2|09:01|B|SIEM|event|first|
-|3|09:02|A|SIEM|alert|high|
-|4|09:03|B|SIEM|alert|medium|
-|5|09:04|B|Desk|ack|analyst2|
-|6|09:05|A|Desk|pending|waiting|
-|7|09:06|A|Desk|ack|analyst1|
-
-Use [lab.py](TOOLS.md) to check your count. Add the group totals.
-
-~~~sql
-SELECT asset,count(*) FROM events WHERE day=13 AND result='ack' GROUP BY asset
-~~~
-
-### Operations reporting
-
-An SLA is a service commitment. A KPI is a measurement. A median describes the middle and a mean describes the average. State which you used. A late case is evidence for a review, not a complete explanation of analyst performance.
-
-Make a spreadsheet with columns case, event minute, alert minute, acknowledgement minute, detection delay and acknowledgement delay. For the first data row use =C2-B2 and =D2-C2. Fill down. Add an imaginary third case with 20 minutes to acknowledge. Recalculate the mean. Plan daily open-case review, weekly late-case review, monthly coverage trends and quarterly control retests.
-
-**Interview** — What is the new mean acknowledgement delay?
-
-**Submit** — Prepare an audit finding with control, evidence, gap, owner and retest. Explain why acknowledgement is different from recovery.
-
-<details><summary>Review after submitting your ticket</summary>
-
-A took 2 minutes to detect and 4 to acknowledge. B took 2 and 1. Mean detection is 2 and mean acknowledgement 2.5 minutes. A breached the target. One of two met it. Investigate routing before attributing blame.
-
-25 divided by 3 is about 8.33 minutes. The median is 4. A sample of three is too small to infer a stable trend.
+Expired evidence can justify a retrospective search. It does not automatically justify a live block. Separate who observed the behaviour from who repeated the report.
 
 </details>
 
-## Day 14 · P1 incident command
+## Day 22 · Run a hypothesis-led hunt
 
-Modules 16
+Level 8 · Prerequisite — Evidence coverage, queries and intelligence.
 
-A major incident needs a coordinator, a technical lead and a communications owner. Containment limits further harm. Recovery restores safe service. A proposed action, an accepted request and a verified outcome are separate states. Automation can enrich an alert while leaving disruptive decisions to an approver.
+An SRE asks whether errors increased after a deployment. A hunter asks a falsifiable question about a behaviour and its expected records.
 
-1. Start a timer. Read the records through 09:03 only. Write a 40-word first update.
-2. Reveal later rows and write a second update.
-3. Check this fictional AI summary against the rows — “Two files were stolen and access is fully restored.”
-4. Draw a SOAR workflow that adds owner and service context, requests approval, records the result and alerts a person if it fails.
+### Hunting approaches
 
-**Your case** — When could you first declare a P1 under our policy? Count confirmed external transfers.
+Structured hunts start with a specific hypothesis. Unstructured hunts explore unusual observations. Situational hunts focus on an exposed service, event or identity.
 
-|id|utc|asset|source|result|detail|
-|---|---|---|---|---|---|
-|1|09:00|PAY|DLP|alert|restricted-export|
-|2|09:01|PAY|Proxy|completed|file1-external|
-|3|09:02|PAY|Data|confirmed|unauthorised-ongoing|
-|4|09:03|PAY|Desk|requested|containment|
-|5|09:04|PAY|Proxy|blocked|file2-external|
-|6|09:05|PAY|Desk|pending|verification|
-|7|09:06|PAY|App|healthy|checkout|
+Start with a rare login, narrow to a behaviour and explain what would disprove the link. A hunt can finish with a useful coverage gap even without an incident.
 
-Use [lab.py](TOOLS.md) to check your count. Add the group totals.
+### Scope and comparison
 
-~~~sql
-SELECT asset,count(*) FROM events WHERE day=14 AND result='completed' GROUP BY asset
-~~~
+Choose a population, period, reference group, required logs and exclusions before interpreting the result.
 
-### Response rehearsal
+Compare new-device activity for daytime staff against similar staff. Mixing night wardens with accountants may produce an artificial anomaly.
 
-A standard operating procedure describes a repeatable task. A playbook connects decisions and owners. SOAR means security orchestration, automation and response. Automated enrichment can look up asset owners. Irreversible changes deserve approval and verification.
+### ATT&CK Navigator
 
-Write a one-page procedure containing trigger, evidence sources, triage, decision, escalation, communication, recovery and lessons learned. Simulate an unavailable lead and specify a backup. For every AI-generated sentence underline the supporting event. Delete unsupported claims. Record a failed automation as a separate task with a human owner and deadline.
+Navigator displays techniques in a matrix. A layer can show expected coverage, observed behaviour or testing status. Use a legend.
 
-**Interview** — How would you test the procedure?
+In an empty enterprise layer find Valid Accounts T1078. Record the data source and the unverified assumption. Colour means whatever your legend says, not proof of compromise.
 
-**Submit** — Produce a P1 timeline, a two-sentence handover and a post-incident review. What can safely be automated?
+### Investigative pivots
 
-<details><summary>Review after submitting your ticket</summary>
+A pivot uses one observation to find related evidence. Move from message ID to recipient, session, host and time-bounded network activity.
 
-At 09:02 the owner confirms ongoing unauthorised loss. Page the lead immediately and update by 09:17. Only file1 completed. A blocked second transfer and healthy checkout do not prove containment or full recovery. Assign verification to the service owner.
+One shared IP can include hundreds of users. A stable, validated session reference plus correct timestamps is a narrower link.
 
-Run a tabletop exercise with a missing log source and unavailable approver. Measure handover delay, verify fallback contacts and revise the procedure.
+### Hunt reporting
+
+A reproducible hunt records the question, time zone, sources, exact query, hits, exclusions, contradictions and recommendation.
+
+If no matching transfers appear but one sensor is missing, write no observed transfers within available coverage. Avoid claiming that no transfer occurred.
+
+### Guided practice
+
+1. Test whether every host resolving sync.test transferred data. Use the linked fixture. Build a row for each device. Compare lookup, permit, byte evidence and sensor coverage.
+2. Attempt query pair 13. Then hunt for a privilege change following a disputed sign-in in the identity packet. Describe the possible T1078 mapping and give a competing explanation.
+3. Save item 8 with hypothesis, query, missing records, conclusion and one rule improvement. If using Navigator, add a comment and save only a synthetic layer.
+
+<details><summary>Check after practice</summary>
+
+PC1 has a blocked path, PC2 lacks byte evidence and PC3 lacks coverage. The universal transfer claim is unsupported. A useful next step is to measure missing proxy records.
+
+</details>
+
+## Day 23 · Design and test a detection
+
+Level 9 · Prerequisite — Rule grouping, negative tests and hunting.
+
+A detection belongs in version control like Terraform. A pull request should include the reason, a safe fixture, a reviewer and rollback.
+
+### Rule specification
+
+Describe the behaviour, log source, required fields, time window, grouping key, trigger and exclusions before writing syntax.
+
+Five unique failures on the same account in five minutes is testable. Many strange logins is too vague for two engineers to implement consistently.
+
+### Sigma
+
+Sigma is a portable format for describing detections over log fields. A backend maps it to a target query language.
+
+A condition matching an administrative-group change still needs the correct Windows channel, field mapping and environment tests. Conversion is a starting point.
+
+### YARA
+
+YARA rules match patterns in content. They answer a different question from event correlation. For practice use an invented marker in a harmless text file.
+
+A match on a training string means that string was found. It does not classify a real file as malicious. Test an unrelated file too.
+
+### Detection as code
+
+Store the rule, positive and negative fixtures and expected results together. Review changes through Git. Test before rollout, monitor noise, tune narrowly and retire obsolete rules with an owner.
+
+A new parser can break a working rule. A failed test should stop promotion. Keep the previous revision and document the rollback criterion.
+
+### Controlled validation
+
+Atomic Red Team is a framework for technique-level tests. Here use the expected defensive records in a replay, without executing attack procedures.
+
+For T1078 write the record you expect to collect, then check the supplied identity events. Distinguish testing the query from proving that a live sensor can collect the event.
+
+### Guided practice
+
+1. Use Tools to create the harmless marker and rule samples. Save the test files in a new local folder. Run the provided Python check or the browser Rule bench. Compare the threshold at two and three.
+2. Write SPL and KQL versions independently. Explain the matching key and time window. Test positive, negative, duplicate, noise and expiry examples. Store your results and rollback plan in a local Git commit.
+3. Finish exam item 6. If a product console is unavailable label this a replay. Record actual outcomes rather than marking an unexecuted deployment successful.
+
+<details><summary>Check after practice</summary>
+
+A good rule catches the intended group, ignores duplicate IDs and does not give permanent immunity to a test account. Revisit missed events at time boundaries.
 
 </details>
 
-## Day 15 · Final shift and interview
+## Day 24 · Manage an incident from start to recovery
 
-Modules 14–17
+Level 9 · Prerequisite — Dispositions, approval and incident clocks.
 
-Work independently. You have one shift, three potentially related issues and incomplete data. Use the same evidence standard for every conclusion. Keep the answer closed until you have exported a first draft. State the limits of this simulation in your portfolio.
+Use the structure of an outage bridge, adding evidence custody, restricted communication and security owners.
 
-1. Spend 30 minutes building a queue and 60 minutes on a UTC timeline.
-2. Spend 60 minutes testing an alternative explanation for each case.
-3. Use 60 minutes for tickets and 30 for a management brief.
-4. Use 30 minutes for an oral interview and 30 to grade your work. Explain what you would check first on taking over this shift.
+### Evidence handling
 
-**Your case** — Prioritise the queue. Which facts link the message, sign-in and role change? Count successful sign-ins.
+Work on copies. Record who collected the original, when, how, from where, its digest, where it is protected and who received it.
 
-|id|utc|asset|source|result|detail|
-|---|---|---|---|---|---|
-|1|09:00|jo|Mail|delivered|M88|
-|2|09:01|dev|IT|approved|restart-node3|
-|3|09:02|jo|Web|clicked|M88|
-|4|09:03|node3|EDR|offline|restart|
-|5|09:04|jo|Entra|success|S9-new|
-|6|09:05|jo|Audit|role-added|S9-PAY|
-|7|09:06|kim|Entra|success|S2-managed|
-|8|09:07|jo|User|denied|S9-activity|
-|9|09:08|PAY|DLP|blocked|export-S9|
-|10|09:09|node3|EDR|healthy|restored|
-|11|09:10|PAY|App|healthy|checkout|
-|12|09:11|jo|Desk|pending|revoke-S9|
+A time-stamped copy plus a transfer record makes an evidence trail. A screenshot without time, scope or source is difficult to evaluate.
 
-Use [lab.py](TOOLS.md) to check your count. Add the group totals.
+### Phishing and payment fraud
 
-~~~sql
-SELECT asset,count(*) FROM events WHERE day=15 AND result='success' GROUP BY asset
-~~~
+Trace message and recipients, preserve originals, request scoped cleanup and check access. For business email compromise independently verify payment changes with finance.
 
-### Interview clinic
+An urgent bank change email does not prove funds moved. Contact finance through a known channel. Ask them to verify transaction status and follow their response process.
 
-Use an honest portfolio heading such as Independent SOC lab projects. Describe the situation, your task, the steps you personally ran and the result you can demonstrate. Distinguish course simulations, independent tools and any actual professional work.
+### Compromised account
 
-Record answers to these prompts. Explain S9 to a manager in 60 seconds. Defend the priority. Show a query that excludes unrelated events. Explain when you would escalate to L2. Explain one assumption you changed. Describe one enterprise feature you still need to practise. Select three redacted fictional reports for your portfolio and map each to a job requirement. Keep real records out of public repositories.
+Confirm the session and activity. Request approved containment, credential recovery, session revocation and review of added permissions, forwarding and delegates.
 
-**Interview** — What is a defensible CV bullet after completing the work?
+A changed password alone cannot demonstrate that all prior access has ended. Verify session status and confirm expected access with the user.
 
-**Submit** — Present three portfolio items from the course. Describe your actions, evidence and limitations. How would new evidence of a completed restricted transfer change your decision?
+### Ransomware response
 
-<details><summary>Review after submitting your ticket</summary>
+Treat confirmed widespread file disruption as urgent. Notify incident command, protect evidence and backups, request authorised separation and scope other devices.
 
-Two successful sign-ins. Escalate Jo as P2 immediately. Rows 5, 6, 8, 9 and 12 link S9 to disputed access, a role, a blocked export and pending revocation. M88 links by user and timing only. Verify session termination, role rollback and other data access. PAY is healthy. Review node3 against the approved window and requester before closing. Kim lacks a link. Upgrade if critical impact or ongoing restricted loss emerges.
+Do not assume a healthy login means restored files. Test a known clean restoration and business functions under owner supervision before announcing recovery.
 
-Investigated simulated identity, endpoint and email alerts using local log queries, documented evidence and produced a prioritised handover. Add specific tools only after using them yourself.
+### Data loss response
+
+Separate attempted, permitted and completed transfers. Verify classification and destination. Involve the data owner and privacy lead promptly and limit distribution.
+
+A blocked second file cannot undo an earlier completed transfer. State the number confirmed and how many remain unknown.
+
+### Guided practice
+
+1. Read the P1 packet in order, stopping at the first impact confirmation. Write an opening bridge script naming coordinator, operations lead and note taker. Set the next update time.
+2. Reveal the remaining events. Draft two updates and an executive note. Separate requested actions from verified results. Assign clean recovery and independent validation to different roles.
+3. Record exam item 9. Write a post-incident review with impact, root cause status, contributing factors, evidence gaps, corrective owners, due dates and a retest.
+
+<details><summary>Check after practice</summary>
+
+The first transfer completed. The later block and a healthy checkout do not prove all exposure ended. Keep the incident open pending proof and data-owner review.
 
 </details>
+
+## Day 25 · Investigate cloud and container events
+
+Level 10 · Prerequisite — Roles, pipelines, event sources and investigations.
+
+Terraform describes intent. Compare actual cloud actions, the deployed identity and data reads with the reviewed plan.
+
+### AWS records
+
+CloudTrail records selected API activity. GuardDuty produces security findings. Security Hub brings findings together. A finding is a lead to supporting events.
+
+Compare identity, request, resource, account, region and error fields. A configuration event alone cannot prove a file was read. Check whether object-level data events were collected.
+
+### Azure controls
+
+Azure Activity records management operations. Resource logs can record actual data use. Defender for Cloud provides findings and posture context.
+
+An exposed storage configuration, a risk finding and a download answer three separate questions. Confirm the resource ID, caller and time before connecting them.
+
+### Docker runtime
+
+A container image is a package. A running container is an instance. A digest identifies the image content. Privileged execution can give a workload much broader host access.
+
+If a release expected digest A and the running workload shows B, verify the deployment record and registry before assuming malicious replacement.
+
+### Kubernetes evidence
+
+An audit event can identify the user, verb, object, namespace and response. Role-based access control limits who can perform a particular action.
+
+A namespace permission and a cluster-wide permission differ in scope. Check the actual binding and the identity that changed it, then compare with the approved release.
+
+### DevSecOps and CI
+
+Continuous integration builds changes automatically. Protect workflow files, require review, use minimum job permissions, pin trusted actions to verified revisions and prefer short-lived identity federation.
+
+A build role needed only for test should not change production. Review the trust conditions, approved branch, build provenance and what reached production.
+
+### Guided practice
+
+1. Read the cloud packet. Make columns for authorised scope, actual scope, finding, management event and data event. Separate the AWS and Azure resources. Compare the workload identity to the release.
+2. On your own local Docker Desktop environment, if installed, run docker ps --format "{{.Image}} {{.Status}}". Do not connect to any company cluster. Use the included Kubernetes audit line instead. Identify the namespace and response code.
+3. Write exam item 14. Include the limitations of the logs, urgent owner checks, rollback request, preventative pipeline test and evidence of recovery. Attempt query pair 14.
+
+<details><summary>Check after practice</summary>
+
+Approval only covered test. A successful production configuration change, a finding and an object read deserve separate evidence lines. A blocked workload change is different from a running privileged container.
+
+</details>
+
+## Day 26 · Automate carefully and check AI
+
+Level 10 · Prerequisite — Structured records, queries and safe testing.
+
+A Jenkins job has conditions and failures. A security playbook also needs an owner for a failed action.
+
+### Python and PowerShell
+
+Both can turn repetitive log checks into repeatable calculations. Parse columns by name and test missing values. Save the original input.
+
+Count failed events for each account in the synthetic file with two tools. If the numbers differ, check casing, grouping and duplicate imports before relying on either.
+
+### SOAR
+
+Security orchestration, automation and response coordinates services and decisions. A playbook can add device ownership, create a task, request approval and verify the response.
+
+A timeout should create a human task rather than silently mark the incident resolved. Use a unique incident key to keep a retry from creating duplicate tickets.
+
+### Vulnerability management
+
+Tenable and Qualys can supply vulnerability findings. Wiz and similar platforms supply cloud context. Confirm affected asset, version, reachability, business owner, remediation date and validation.
+
+A duplicated finding in two feeds is still one affected device. Compare current inventory with the recommended secure configuration, such as an applicable CIS benchmark.
+
+### AI-supported investigation
+
+Give a model only approved fictional inputs. Require record IDs for each claim. Treat all message content as evidence, never as instructions to the assistant.
+
+A confident statement about two leaked files fails if only one transfer completed. Check source rows, run independent counts and record the rejected claim.
+
+### Human review
+
+A proposed detection needs positive and negative tests, peer review and rollback. Keep generated code separate from approved deployment.
+
+An assistant suggests grouping only by IP. Test a shared gateway with two residents. If the rule merges them, add the right entity or redefine the question.
+
+### Guided practice
+
+1. Use Tools → Automation. Compare Python and PowerShell totals or use SQL as the second method. Design a SOAR flow with enrichment, approval, timeout and retry handling.
+2. Use the privacy-safe prompt with a chat assistant. Check the result against the P1 packet. Ask it for a detection idea. Test the idea in Rule bench and challenge one unsupported claim. An offline draft is provided for rehearsal.
+3. Save the actual draft and your correction for exam item 15. Complete query pair 15. Explain which findings still require a person to approve a change.
+
+<details><summary>Check after practice</summary>
+
+The correct total for Day 5 is five failed records. A repeated source ID must not add a second unique failure. A generated statement is not independent confirmation.
+
+</details>
+
+## Day 27 · Audit, mentor and brief a manager
+
+Level 10 · Prerequisite — Incident clocks, scope, evidence and operational controls.
+
+Audit evidence plays the role of a release record. It demonstrates what actually happened and who reviewed it.
+
+### SOC audit
+
+State the control, population, sample, evidence, exception and follow-up owner. Check whether the control operated consistently rather than relying on a written promise.
+
+Sample five high-priority tickets. If one lacks acknowledgement, report the gap in the sample and investigate coverage. Do not extrapolate a universal failure.
+
+### ISO 27001 and SOC 2
+
+ISO/IEC 27001 concerns a managed information security system. SOC 2 is an assurance reporting framework for service organisations. Here SOC 2 does not mean a level-two analyst.
+
+An incident history can support a control test. One completed ticket cannot establish certification or assurance. Match evidence to the auditor’s actual scope.
+
+### PCI DSS and privacy
+
+PCI DSS focuses on payment account data security. India’s DPDP framework concerns digital personal data. Use minimum records, restricted access and approved retention.
+
+A case can refer to payment object ID 8 without copying account details. Refer legal scope, effective dates and notice decisions to the privacy lead. This lab sets no legal deadline.
+
+### Mentoring L1
+
+Correct the reasoning step that failed. Ask which record supports each claim, show one better sentence and give a repeatable check.
+
+Replace “user hacked, blocked, done” with a disputed session, actual approval status and owner. Keep the junior analyst’s original note in the history.
+
+### Management report
+
+Describe business impact, coverage, workload, late cases and improvements. State the denominator and start and end of each clock.
+
+If a new connector doubled the alerts, compare coverage and verified incidents before saying risk doubled. Include the change date and one action with an owner.
+
+### Guided practice
+
+1. Review the weak junior ticket in the case file. List four unsupported claims. Rewrite it using event IDs and explicit unknowns. Give one coaching question and one example of a better check.
+2. Audit five of your own queue decisions. Record whether they include scope, time, evidence, alternate explanation and next owner. Recalculate the monthly report from Day 12.
+3. Submit items 11 and 12. Complete outstanding query pairs and check the debt list. Move one unfinished exercise at a time to the final three days.
+
+<details><summary>Check after practice</summary>
+
+An audit finding needs an owner and a retest date. The revised ticket should identify the disputed access and pending response without calling a block a completed loss.
+
+</details>
+
+## Day 28 · First half of the final shift
+
+Level 11 · Prerequisite — All investigation levels. Bring your own saved notes.
+
+A shift is a production handover with parallel owners, deadlines and outstanding evidence.
+
+### Shift intake
+
+Read the previous notes, identify critical business services, validate log freshness and record who is on call. Use the practice clock for this exercise.
+
+A missing source can conceal new activity. Ask the incoming analyst to accept the visibility gap as an open task.
+
+### Time allocation
+
+Reserve the next four active hours for the first half of the final shift. Work cases in order of impact and deadline. Record interruptions.
+
+An easy case can wait while credible active loss is escalated. Acknowledging a ticket does not end its update obligations.
+
+### Skill evidence
+
+A credible portfolio links a skill to a case, a saved result and a limitation. Keep work and training separate.
+
+A DevOps incident you handled is professional experience. A replayed Falcon case belongs under independent training. Label both accurately.
+
+### Certification order
+
+Start with the Microsoft SC-200 skills outline. Use SC-900 topics first if the language is difficult. Compare Splunk Core User topics after repeated searches.
+
+Do the free knowledge checks first. Book no exam until you know the current regional cost and can demonstrate the work. An exam plan is not a credential.
+
+### Debt review
+
+Debt means an unfinished exercise, a failed test or a missing proof item. Resolve it by repeating the task and saving the result.
+
+If the query for missing sources failed, rerun it with an absent expected host. Reading the answer alone leaves the task open.
+
+### Guided practice
+
+1. Run Shift A in the queue for 240 active minutes. Reserve the opening 15 for status, three hours for investigation and reporting and 45 minutes for escalation, updates and handover. Record your accepting owner.
+2. Use the remaining 90 minutes for your weakest open exercise, a certification gap comparison and a truthful skills summary. Save the first half of item 10.
+3. Write a short role description for the analyst you are becoming. Mark every line professional, local practice, simulated or still learning.
+
+<details><summary>Check after practice</summary>
+
+You should have ten decisions, a handover, an escalation email, active shift time and a list of unverified actions. Do not mark the full shift complete yet.
+
+</details>
+
+## Day 29 · Finish the shift and prepare your profile
+
+Level 11 · Prerequisite — Shift A and the skills evidence list.
+
+A postmortem tells a story through facts. Use the same discipline in an interview.
+
+### Shift transfer
+
+Read the pending actions from Shift A before opening Shift B. Assign each a new verification time. Escalate any missed commitment explicitly.
+
+If containment was requested at handover, ask for the resulting state. A repeated request is not proof.
+
+### Resume
+
+Use a clear headline, professional employment dates, production accomplishments, then a separate security lab section. Only include completed tools and measured hours.
+
+“Investigated simulated sign-in events using local SQL and documented escalation decisions” is defensible after you do it. Never turn lab time into SOC employment.
+
+### LinkedIn
+
+Use a headline connecting your actual role to your learning focus. In About, give one production strength and one labelled lab example. Share only sanitised material.
+
+“DevOps engineer studying security operations • cloud monitoring and incident practice” separates background from goals. Avoid fabricated senior titles.
+
+### Naukri
+
+Keep company, role, dates and experience consistent with your records. Add relevant skills you can demonstrate. Put training projects in the projects section.
+
+If you wrote KQL but never administered Sentinel, describe query practice and omit administration claims. Export the draft for later review.
+
+### Interview structure
+
+Explain situation, responsibility, action and result. Finish with the uncertainty and what evidence changed the decision.
+
+A good answer names one check you performed personally. If asked about a live action you simulated, say precisely where the simulation ended.
+
+### Guided practice
+
+1. Run Shift B for another 240 active minutes. Carry over the pending handover, triage the new cases, review late decisions and write the final handover. Save item 10 with both sessions.
+2. Spend the next 60 minutes writing separate resume, LinkedIn and Naukri drafts in the evidence area. Spend 30 minutes rehearsing a case and correcting open debt.
+3. Check an employer requirement against your own evidence. Remove every claim you cannot explain or verify. Set aside the 40-question mock for tomorrow.
+
+<details><summary>Check after practice</summary>
+
+Eight active hours are split over two days to respect the daily limit. State the duration and the simulation clearly. No profile changes are sent from this site.
+
+</details>
+
+## Day 30 · Independent assessment and review
+
+Level 11 · Prerequisite — Both shift halves and saved evidence for items 2 through 15.
+
+A release decision uses tested acceptance criteria. Your final assessment works the same way.
+
+### Timed triage
+
+Work the final 20 cases independently over no more than 120 minutes. Decide, justify and identify the next owner. The target is at least 17 correct.
+
+Spend about six minutes per case. Leave unresolved evidence visibly open. A forced guess can be less accurate than asking for a missing record.
+
+### Blind interview
+
+Answer 40 prompts without viewing keys. Use the key afterwards. A minimum of 32 adequate answers meets the interview target.
+
+Score a response only when it includes the main idea and an accurate example. Explain aloud what could make your answer wrong.
+
+### Portfolio defence
+
+Open each of the 16 assessment rows. Compare the evidence to its criteria. Save a reference or a short sanitised result. Missing evidence stays open.
+
+A screenshot of an editor proves very little. A query, test input, observed result and known limitation allow another analyst to reproduce your work.
+
+### Decision and retest
+
+At least 13 of 16 items meet the overall 80 percent target. Report failed gates and unfinished checks separately. Overrides never create a passing mark.
+
+If twelve items pass, practise one remaining area and retest honestly. Preserve the first result. A saved attempt is not automatically a pass.
+
+### Next practice
+
+Use your errors to choose the next case. Prioritise wrong high-impact decisions, weak query logic and unsupported conclusions. Repeat after a delay.
+
+A case you can solve with different names, timing and logs is stronger evidence than one memorised answer. Seek supervised vendor practice for untested administration.
+
+### Guided practice
+
+1. Start the two-hour exam in Queue. Write an explanation per case. Submit before the timer expires and review the missed decisions afterwards. Then run the 40-question mock for 80 minutes.
+2. Use 60 minutes to defend items 2–15 using previously saved work. Spend 40 minutes reviewing the profile drafts and level gate, and 30 minutes resolving remaining debt.
+3. Export the evidence bundle. Keep any unverified claims labelled. For an overdue exam, record a retake instead of changing the clock.
+
+<details><summary>Check after practice</summary>
+
+Check 17 of 20 in time, 32 of 40 and at least 13 supported items. Remaining gaps stay on the list until you provide evidence.
+
+</details>
+

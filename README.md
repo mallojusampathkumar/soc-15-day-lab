@@ -1,57 +1,28 @@
-# SOC 15 • Learn to investigate a security alert
+# Shift Academy · 30 days of security operations
 
-**15 days · 5 hours daily · 30 optional minutes · beginner to supervised practice**
+[Start at Level 0](https://mallojusampathkumar.github.io/soc-15-day-lab/) · [Market requirements](https://mallojusampathkumar.github.io/soc-15-day-lab/#market) · [Cost and certification guide](https://mallojusampathkumar.github.io/soc-15-day-lab/#tools/6)
 
-You are the first analyst on shift for a fictional booking service. Your first customer says the booking page is down. Find out what happened, decide who needs to act and explain what remains unknown.
+A personal study plan using fictional evidence. Work through the levels in order. The core path uses local tools and needs no paid service. Before signing up for an optional cloud environment read the cost guide. Never publish personal or company data here.
 
-[Start Day 1](WORKBOOK.md#day-1--read-your-first-network-log) · [Shift rules](SHIFT.md) · [Laptop instructions](TOOLS.md) · [Download the course ZIP](https://github.com/mallojusampathkumar/soc-15-day-lab/archive/refs/heads/main.zip)
+| Days | Focus |
+|---|---|
+| 1–6 | Computers, internet, networking, Windows, Linux and identity |
+| 7–12 | Defensive evidence, incident decisions, escalation, metrics |
+| 13–16 | Splunk, Sentinel, other SIEM platforms and query writing |
+| 17–22 | Endpoint, email, data, cloud identity, firewalls, intelligence, hunting |
+| 23–27 | Detection testing, incident command, cloud, automation and audit |
+| 28–30 | Two four-hour shift sessions, career drafts, timed queue, mock interview and debt review |
 
-## Start in ten minutes
+## What the checks mean
 
-1. **Phone** — Open [WORKBOOK.md](WORKBOOK.md) and scroll to Day 1. Use a private notes app. You can read all lessons and answer keys directly on GitHub.
-2. **Laptop** — Download and extract the ZIP. Open **index.html** in your browser. No server, card or account required. GitHub's file viewer displays source code. Open the extracted file to run the interactive desk.
-3. Read the [shift handbook](SHIFT.md). Copy the ticket template. In Day 1 type phone7 into the search field. Read each matching record. Clear the filter, then try result=deny. Check the total. Explain whether the denied device was the one reporting the booking problem.
-4. Finish the second exercise. Export your ticket privately before revealing the worked answer. Score the reasoning yourself. The app checks counts automatically. For detailed feedback, share only the fictional ticket and exercise with a tutor.
-5. Follow [the laptop workshop](TOOLS.md) for Python, SQLite, Wireshark, SPL and KQL. All 104 entries in [events.csv](events.csv) are synthetic. The packet file is generated locally by [lab.py](lab.py).
+- 12 levels with five-question knowledge gates. Four correct answers pass. An override remains visible as debt.
+- 260 simulated tickets include 50 guided checks, 190 variations on operational scenarios and 20 separately written exam cases. No client systems are connected.
+- 15 pairs of SPL and KQL writing tasks, local CSV filters, offline SQL and a rule replay. The browser does not run vendor query engines.
+- 424 interview prompts include two perspectives on each concept and 100 case questions. Mock answers, evidence quality and tool use are self-reviewed. Timed decisions are scored by the application.
+- The evidence target is 13 of 16 items. Use the separate gate and timed scores as additional checks. Record actual hours and completed tool work only. This is independent lab practice.
 
-## Your learning plan
+## Files and privacy
 
-Work through [the full workbook](WORKBOOK.md) in order. Each day has a case, a second exercise, a query, interview practice and an answer key. Use [100 short drills](DRILLS.md) for additional practice. Those are separate prompts without event datasets.
+Use the hosted site or download the whole repository and open index.html with the academy folder alongside it. The [workbook](WORKBOOK.md) is also available to read separately. Shift policy and tools on the site are the current versions. Earlier CSV, Python and Markdown materials remain available for the [previous edition](https://mallojusampathkumar.github.io/soc-15-day-lab/academy/legacy.html). Its progress remains separate.
 
-|Day|Skill|Evidence to save|
-|---|---|---|
-|1|Networking and packet reading|Connection diagram and service ticket|
-|2|Windows and identity|Account timeline|
-|3|Triage and impact|Prioritised queue|
-|4|Splunk log collection|Missing-source procedure|
-|5|SPL and rule tuning|Detection test sheet|
-|6|Sentinel, KQL and Entra ID|Session investigation|
-|7|Defender for Office 365|Phishing report|
-|8|Defender, Falcon and sandbox reports|Process tree and response request|
-|9|Purview and data protection|Policy test matrix|
-|10|FortiGate policy review|Change review|
-|11|Azure, CI/CD and Kubernetes|Release audit|
-|12|Threat intelligence and hunting|Hypothesis and evidence register|
-|13|SOC audit and performance|Metrics sheet|
-|14|Critical incident and AI fact checking|Escalation and handover|
-|15|Independent shift|Three tickets, manager briefing and mock interview|
-
-**Daily budget** — 45 minutes learning, 60 guided practice, 45 querying, 60 second exercise, 60 reporting and 30 review. Take breaks separately. Add 30 minutes for interview practice if available. The final shift replaces the usual schedule. Total planned practice is 75–82.5 hours.
-
-**Checkpoints** — On Day 5 explain why a detection fires and demonstrate its negative test. On Day 10 separate attempted, blocked and successful actions. On Day 15 score at least 8/10 on two independent tickets using [the rubric](SHIFT.md). Repeat weak exercises. These are practice targets, not a professional certification.
-
-## Why these roles and exercises
-
-A small sample of Indian job descriptions informed the exercises. Openings can expire. Check actual experience requirements before applying.
-
-- [Wipro • Cyber Security Analyst L2](https://careers.wipro.com/job/Gurugram-CYBER-SECURITY-ANALYST-L2-LUX/214573-en_US/) includes log review, triage and incident documentation. Practise these on days 1–5 and 13.
-- [Nemetschek India • Hyderabad SOC role](https://jobs.smartrecruiters.com/NemetschekSE2/744000161235387) asks for 3–5 years and includes Falcon, Sentinel, escalation and shift handover. Practise those decisions on days 6–8 and 14–15.
-- [Microsoft security operations analyst outline](https://learn.microsoft.com/en-us/certifications/resources/study-guides/sc-200) provides a further checklist for monitoring, investigation and threat hunting.
-
-Search for SOC Analyst L1, Junior Security Operations Analyst and Security Monitoring Analyst. Cloud operations experience can also support a move toward cloud security monitoring. Treat L2 and detection engineering as longer-term benchmarks. Compare three job listings with your evidence and mark each skill as read, simulated, run in a lab or used at work.
-
-## Scope
-
-The workbook maps the 17 course modules by number. It prioritises defensive investigation. It does not replicate every vendor administration practical or teach offensive execution. Paid products are represented by fictional records, design exercises and optional query examples. The browser filter is a teaching tool. SQL runs locally. Vendor queries require compatible authorised tools. Never publish real logs or claim employment for simulated cases.
-
-For a separate hosted version, a repository administrator can [enable GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) using Settings → Pages → Deploy from a branch → main → /(root) → Save. The workbook and extracted app work without Pages.
+No backend or sign-in. Anyone can view the lessons and inspect the source, including answer keys. Notes stay in the current browser profile while storage is available. Export a JSON backup after study, keep it private and only import your own backup. Timers use the local clock. These are study checks, not proctored examinations.
